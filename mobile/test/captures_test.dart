@@ -59,7 +59,7 @@ Future<void> _photos(WidgetTester t) async {
 
 Future<void> _capturer(WidgetTester t, String nom) async {
   await _photos(t);
-  await expectLater(find.byType(MaterialApp), matchesGoldenFile('../docs/captures/$nom.png'));
+  await expectLater(find.byType(MaterialApp), matchesGoldenFile('../../docs/captures/$nom.png'));
 }
 
 void main() {

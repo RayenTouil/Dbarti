@@ -10,6 +10,9 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
     steps:
       - uses: actions/checkout@v4
 
@@ -46,5 +49,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Dbarti-apk
-          path: Dbarti.apk
+          path: mobile/Dbarti.apk
           if-no-files-found: error

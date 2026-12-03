@@ -127,22 +127,22 @@ assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJo
 | « − » privé | membre préfixé par `_` |
 
 **Diagrammes** (dans [docs/diagrammes](docs/diagrammes)) :
-[cas d'utilisation](docs/diagrammes/cas_utilisation.png) ·
-[classes, vue d'ensemble](docs/diagrammes/classes_vue_ensemble.png) ·
-[classes, diagramme complet](docs/diagrammes/diagramme_classes_complet.png) ·
-[compte et profil](docs/diagrammes/classes_compte_profil.png) ·
-[recettes et planning](docs/diagrammes/classes_recettes_planning.png) ·
-[courses et achat](docs/diagrammes/classes_courses_achat.png) ·
-[services et systèmes externes](docs/diagrammes/classes_services_externes.png)
+[cas d'utilisation](docs/diagrammes/v1/cas_utilisation.png) ·
+[classes, vue d'ensemble](docs/diagrammes/v1/classes_vue_ensemble.png) ·
+[classes, diagramme complet](docs/diagrammes/v1/diagramme_classes_complet.png) ·
+[compte et profil](docs/diagrammes/v1/classes_compte_profil.png) ·
+[recettes et planning](docs/diagrammes/v1/classes_recettes_planning.png) ·
+[courses et achat](docs/diagrammes/v1/classes_courses_achat.png) ·
+[services et systèmes externes](docs/diagrammes/v1/classes_services_externes.png)
 
 **Séquences** :
-[1 S'authentifier](docs/diagrammes/sequence_1_authentification.png) ·
-[2 Questionnaire](docs/diagrammes/sequence_2_questionnaire.png) ·
-[3 Générer le planning](docs/diagrammes/sequence_3_planning.png) ·
-[4 Remplacer un repas](docs/diagrammes/sequence_4_remplacer_repas.png) ·
-[5 Liste de courses](docs/diagrammes/sequence_5_liste_courses.png) ·
-[6 Faire ses courses](docs/diagrammes/sequence_6_faire_courses.png) ·
-[7 Mise à jour du catalogue](docs/diagrammes/sequence_7_catalogue.png)
+[1 S'authentifier](docs/diagrammes/v1/sequence_1_authentification.png) ·
+[2 Questionnaire](docs/diagrammes/v1/sequence_2_questionnaire.png) ·
+[3 Générer le planning](docs/diagrammes/v1/sequence_3_planning.png) ·
+[4 Remplacer un repas](docs/diagrammes/v1/sequence_4_remplacer_repas.png) ·
+[5 Liste de courses](docs/diagrammes/v1/sequence_5_liste_courses.png) ·
+[6 Faire ses courses](docs/diagrammes/v1/sequence_6_faire_courses.png) ·
+[7 Mise à jour du catalogue](docs/diagrammes/v1/sequence_7_catalogue.png)
 
 ### Principes
 
