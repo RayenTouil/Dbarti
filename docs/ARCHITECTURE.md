@@ -76,7 +76,7 @@ Le diagramme ne dit pas tout ce qu'une base de données doit stocker. Voici les 
 | Allergene | 6 valeurs | FRUITS_A_COQUE, SESAME | sécurité : ils existent déjà dans l'application |
 | TypeEquipement | 5 valeurs | CASSEROLE, POELE, ROBOT_CUISEUR, COCOTTE_MINUTE | l'écran 09 du prototype en montre 9 |
 
-Les ajouts Allergene et TypeEquipement attendent l'accord de l'équipe.
+Ces ajouts ont été acceptés le 3 décembre 2026.
 
 ## 4. Les 7 séquences
 
@@ -164,8 +164,8 @@ Environ **0,10 à 0,15 $** : 25 000 tokens nouveaux, 80 000 relus dans le cache,
 ## 7. Règles de santé
 
 - `calculerBesoin()` : Mifflin-St Jeor × activité, arrondi à 10 kcal, puis ajusté selon l'objectif. Yasmine = 2 090 kcal.
-- **Plancher proposé** : 1 200 kcal (femme) et 1 500 kcal (homme). La version 1.1.0 pouvait descendre à 710 kcal.
-- **Moins de 18 ans** : aucun déficit calorique.
+- **Pas de plancher de calories ni de blocage selon l'âge** (décision du 3 décembre 2026).
+- Un avertissement **non bloquant** « parlez-en à votre médecin » s'affiche si le besoin calculé est très bas (moins de 1 200 kcal pour une femme, 1 500 pour un homme), ou si une personne de moins de 18 ans choisit la perte de poids. Il ne change pas le calcul.
 - Objectif glycémie : « parlez-en à votre médecin ».
 - Rappel partout où l'IA parle : « Dbarti ne remplace pas un médecin ou un nutritionniste ».
 - Le consentement dit clairement que les contraintes alimentaires, sans l'identité, sont envoyées à un service d'IA.
