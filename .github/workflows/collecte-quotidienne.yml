@@ -12,6 +12,10 @@ on:
     - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
+      semer:
+        description: 'Première mise en route : envoyer les 22 recettes de départ'
+        type: boolean
+        default: false
       recettes_initiales:
         description: 'Nombre de recettes Wikibooks à ajouter (0 : aucune)'
         default: '0'
@@ -50,6 +54,10 @@ jobs:
           curl -fsSL https://ollama.com/install.sh | sh
           ollama pull qwen3:8b
           echo "DBARTI_IA=ollama" >> "$GITHUB_ENV"
+
+      - name: Recettes de départ (première mise en route)
+        if: github.event_name == 'workflow_dispatch' && inputs.semer
+        run: npm run semer
 
       - name: Prix Carrefour
         run: npm run prix
