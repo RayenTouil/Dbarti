@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       semer:
-        description: 'Mise en route : envoyer les ingrédients et les 541 recettes (relancer après une modification)'
+        description: 'Mise en route : envoyer les ingrédients, les 741 recettes et les photos (relancer après une modification)'
         type: boolean
         default: false
       recettes_initiales:
