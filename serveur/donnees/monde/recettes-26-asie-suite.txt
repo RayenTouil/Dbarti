@@ -1,0 +1,100 @@
+# Asie (suite)
+Nouilles dan dan simplifiées | AS | dj,di | 25 | 4 | pl,po,ca | Chine | dan dan noodles
+nouilles 300 g, viande-hachee 250 g, tahini 40 g, sauce-soja 40 ml, piment-poudre 3 g, ail 2 p, epinard 150 g
+Faites revenir la viande avec l’ail. {6} | Mélangez tahini, sauce soja et piment. | Faites cuire nouilles et épinards. {5} | Assemblez.
+
+Poulet au citron à la chinoise | AS | dj,di | 30 | 4 | pl,po,ca | Chine | lemon chicken
+poulet 600 g, maizena 50 g, citron 2 p, miel 40 g, sauce-soja 20 ml, huile-tournesol 60 ml, riz 300 g
+Enrobez le poulet de fécule et faites-le dorer. {10} | Faites chauffer citron, miel et sauce soja. {3} | Enrobez le poulet. | Servez avec le riz.
+
+Brocoli sauté à l’ail | AS | dj,di | 15 | 4 | pl,po,ca | Chine | garlic broccoli
+brocoli 2 p, ail 4 p, sauce-soja 20 ml, huile-tournesol 20 ml, riz 300 g
+Faites blanchir le brocoli. {3} | Faites-le sauter avec l’ail. {4} | Ajoutez la sauce soja. | Servez avec le riz.
+
+Gâteau de riz aux œufs à la vapeur | AS | pd,di | 20 | 2 | pl,ca | Chine | steamed egg
+oeuf 4 p, sauce-soja 10 ml, oignon-vert 1 p, huile-sesame 5 ml, riz 150 g
+Battez les œufs avec 300 ml d’eau tiède. | Faites cuire à la vapeur. {12} | Ajoutez sauce soja, huile et oignon. | Servez avec le riz.
+
+Riz sauté au kimchi simplifié | AS | dj,di | 20 | 2 | po | Corée | kimchi fried rice
+riz 200 g, chou 0.2 p, piment-poudre 3 g, vinaigre 15 ml, oeuf 2 p, sauce-soja 15 ml, huile-sesame 10 ml
+Faites sauter le chou avec piment et vinaigre. {5} | Ajoutez le riz et la sauce soja. {4} | Faites cuire les œufs au plat. {3} | Servez dessus.
+
+Soupe de tofu coréenne | AS | dj,di | 25 | 4 | pl,ca | Corée | sundubu
+tofu 400 g, crevette 150 g, oeuf 2 p, oignon 1 p, piment-poudre 5 g, ail 2 p, sauce-soja 20 ml, riz 300 g
+Faites revenir ail, oignon et piment. {4} | Ajoutez 800 ml d’eau et crevettes. {6} | Ajoutez le tofu et cassez les œufs. {5} | Servez avec le riz.
+
+Bœuf aux légumes à la coréenne | AS | dj,di | 30 | 4 | pl,po,ca | Corée | korean beef bowl
+viande-hachee 400 g, sauce-soja 40 ml, sucre 15 g, ail 3 p, gingembre 10 g, carotte 2 p, concombre 1 p, riz 300 g
+Faites revenir la viande avec ail et gingembre. {8} | Ajoutez sauce soja et sucre. {3} | Préparez carottes et concombre en lanières. | Servez sur le riz.
+
+Udon sautées aux légumes | AS | dj,di | 20 | 4 | pl,po,ca | Japon | yaki udon
+nouilles 350 g, chou 0.25 p, carotte 2 p, champignon 150 g, oignon-vert 3 p, sauce-soja 40 ml
+Faites cuire les nouilles. {5} | Faites sauter les légumes. {6} | Ajoutez nouilles et sauce soja. {3} | Servez chaud.
+
+Katsu de poulet au curry | AS | dj,di | 40 | 4 | pl,po,ca | Japon | chicken katsu curry
+poulet 600 g, chapelure 100 g, oeuf 1 p, farine 30 g, curry-poudre 8 g, pomme-de-terre 2 p, carotte 2 p, riz 300 g, huile-tournesol 80 ml
+Préparez une sauce curry aux légumes. {25} | Panez et faites dorer le poulet. {10} | Coupez-le en tranches. | Servez sur le riz avec la sauce.
+
+Soba froides | AS | dj | 15 | 4 | pl,ca | Japon | cold soba
+nouilles 300 g, sauce-soja 50 ml, oignon-vert 3 p, gingembre 10 g, sesame 10 g, concombre 1 p
+Faites cuire et rincez les nouilles à l’eau froide. {5} | Préparez une sauce soja allongée d’eau avec le gingembre. | Ajoutez concombre et oignon. | Servez froid.
+
+Gyoza aux légumes | AS | dj,di | 50 | 4 | pl,po | Japon | gyoza
+farine 250 g, chou 0.25 p, champignon 150 g, oignon-vert 3 p, gingembre 10 g, sauce-soja 30 ml, huile-sesame 10 ml
+Préparez une pâte fine et découpez des ronds. | Garnissez de légumes hachés. | Faites dorer puis cuire à la vapeur dans la poêle couverte. {8} | Servez avec la sauce soja.
+
+Curry massaman au poulet | AS | dj,di | 50 | 4 | pl,ca | Thaïlande | massaman curry
+poulet 500 g, pomme-de-terre 3 p, lait-coco 400 ml, cacahuete 50 g, oignon 1 p, curry-poudre 8 g, cannelle 2 g, sauce-poisson 20 ml, riz 300 g
+Faites revenir l’oignon et les épices. {5} | Ajoutez lait de coco, poulet et pommes de terre. {30} | Ajoutez cacahuètes et sauce de poisson. | Servez avec le riz.
+
+Larb de poulet | AS | dj,di | 20 | 4 | pl,po | Thaïlande | larb
+poulet 500 g, citron-vert 2 p, sauce-poisson 30 ml, menthe 15 g, coriandre 15 g, oignon 1 p, piment 1 p, laitue 1 p, riz 300 g
+Faites cuire le poulet haché. {6} | Ajoutez citron, sauce de poisson, oignon et piment. | Ajoutez les herbes. | Servez dans la laitue avec le riz.
+
+Soupe de nouilles au poulet thaïe | AS | dj,di | 30 | 4 | pl,ca | Thaïlande | khao soi
+nouilles 300 g, poulet 400 g, lait-coco 400 ml, curry-poudre 8 g, oignon 1 p, citron-vert 1 p, coriandre 15 g
+Faites revenir le curry avec l’oignon. {4} | Ajoutez lait de coco, eau et poulet. {15} | Faites cuire les nouilles. {5} | Servez avec citron et coriandre.
+
+Bò lúc lắc | AS | dj,di | 25 | 4 | pl,po,ca | Vietnam | shaking beef
+boeuf 600 g, ail 3 p, sauce-soja 30 ml, sucre 10 g, oignon 1 p, tomate 2 p, laitue 1 p, riz 300 g
+Faites mariner le bœuf en cubes. {10} | Saisissez-le à feu très vif avec l’ail. {4} | Ajoutez l’oignon. {2} | Servez sur la salade avec tomates et riz.
+
+Canh chua | AS | dj,di | 30 | 4 | pl,ca | Vietnam | sour fish soup
+poisson-blanc 400 g, ananas 200 g, tomate 2 p, germes-soja 150 g, citron-vert 2 p, sauce-poisson 30 ml, coriandre 15 g, riz 300 g
+Faites bouillir 1,2 L d’eau avec ananas et tomates. {8} | Ajoutez le poisson. {6} | Ajoutez germes, sauce de poisson et citron. | Servez avec le riz.
+
+Riz cassé au poulet grillé | AS | dj,di | 40 | 4 | pl,po,ca | Vietnam | com tam
+riz 300 g, cuisse-poulet 4 p, sauce-soja 30 ml, miel 20 g, ail 3 p, oeuf 4 p, concombre 1 p, tomate 2 p
+Faites mariner le poulet. {15} | Faites-le griller. {15} | Faites cuire riz et œufs au plat. {15} | Servez avec concombre et tomate.
+
+Soto ayam | AS | dj,di | 45 | 4 | pl,ca | Indonésie | soto ayam
+poulet 500 g, nouilles-riz 200 g, curcuma 3 g, gingembre 15 g, ail 3 p, germes-soja 150 g, oeuf 4 p, citron-vert 1 p
+Faites cuire le poulet avec curcuma, gingembre et ail. {25} | Effilochez-le. | Faites cuire nouilles et œufs. {10} | Servez dans le bouillon avec germes et citron.
+
+Tofu à la sauce soja sucrée | AS | dj,di | 25 | 4 | pl,po | Indonésie | tofu kecap
+tofu 400 g, sauce-soja 40 ml, sucre 25 g, ail 3 p, piment 1 p, oignon 1 p, riz 300 g
+Faites dorer le tofu. {8} | Ajoutez ail, oignon et piment. {3} | Ajoutez sauce soja et sucre. {3} | Servez avec le riz.
+
+Roti canai au curry de lentilles | AS | dj,di | 50 | 4 | pl,ca,po | Malaisie | roti canai
+farine 300 g, ghee 40 g, lentilles 200 g, curry-poudre 6 g, lait-coco 200 ml, oignon 1 p
+Préparez une pâte souple et laissez reposer. {20} | Faites un curry de lentilles au lait de coco. {20} | Étalez la pâte finement, pliez et faites cuire au ghee. {5} | Servez ensemble.
+
+Mee goreng mamak | AS | dj,di | 25 | 4 | pl,po | Malaisie | mee goreng mamak
+nouilles 300 g, tofu 150 g, oeuf 2 p, pomme-de-terre 1 p, tomate 2 p, chou 0.2 p, ketchup 30 g, sauce-soja 30 ml
+Faites cuire les nouilles. {5} | Faites sauter tofu, légumes et pomme de terre cuite. {6} | Ajoutez nouilles, œufs et sauces. {3} | Servez chaud.
+
+Arroz caldo | AS | pd,di | 45 | 4 | pl,ca | Philippines | arroz caldo
+riz 150 g, poulet 300 g, gingembre 20 g, ail 4 p, oignon 1 p, sauce-poisson 20 ml, oeuf 4 p, oignon-vert 2 p
+Faites revenir ail, gingembre et oignon. {4} | Ajoutez poulet, riz et 1,5 L d’eau. {35} | Assaisonnez. | Servez avec œufs durs et oignon vert.
+
+Silog, petit-déjeuner philippin | AS | pd | 20 | 2 | pl,ca,po | Philippines | silog breakfast
+riz 150 g, ail 3 p, oeuf 2 p, poulet 150 g, sauce-soja 15 ml, tomate 1 p
+Faites sauter le riz cuit avec l’ail. {5} | Faites griller le poulet à la sauce soja. {8} | Faites cuire les œufs au plat. {3} | Servez avec la tomate.
+
+Kaya toast | AS | pd | 15 | 2 | pl,ca | Singapour | kaya toast
+pain-mie 4 p, lait-coco 100 ml, oeuf 2 p, sucre 40 g, beurre 15 g
+Faites épaissir lait de coco, sucre et un œuf au bain-marie. {10} | Faites griller le pain. | Tartinez de beurre et de cette crème. | Servez avec l’autre œuf mollet.
+
+Bánh xèo | AS | dj,di | 35 | 4 | po | Vietnam | banh xeo
+farine 200 g, lait-coco 200 ml, curcuma 2 g, crevette 250 g, germes-soja 150 g, oignon 1 p, laitue 1 p, menthe 10 g
+Mélangez farine, lait de coco, eau et curcuma. | Faites sauter crevettes et oignon, versez la pâte. {4} | Ajoutez les germes, pliez la crêpe. | Servez avec la salade et la menthe.

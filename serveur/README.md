@@ -5,17 +5,17 @@ Pas de serveur à payer : Firebase reste en formule **Spark**, les tâches tourn
 
 | Quoi | Commande | Quand |
 |---|---|---|
-| Envoyer les ingrédients et les 541 recettes (22 de départ + 519 du monde) | `npm run semer` | une fois, puis après chaque modification des fichiers |
-| Chercher une photo libre pour les recettes sans photo | `npm run photos -- --max=600` | une fois, puis 60 par nuit |
+| Envoyer les ingrédients et les 741 recettes (22 de départ + 719 du monde) | `npm run semer` | une fois, puis après chaque modification des fichiers |
+| Donner une photo libre à chaque ingrédient et à chaque recette | `npm run photos -- --max=2000` | une fois, puis 80 recherches par nuit |
 | Lire les prix de carrefour.tn | `npm run prix` | chaque nuit à 3 h |
 | Ajouter 5 recettes du monde (Wikibooks) | `npm run recettes:du-jour` | chaque nuit, après les prix |
 | Remplir la base au début (Wikibooks) | `npm run recettes:initiales -- --max=300` | à la main, autant de fois qu'on veut |
 
-## Les 519 recettes du monde (`donnees/monde/`)
+## Les 719 recettes du monde (`donnees/monde/`)
 
 Écrites par l'équipe dans un format court, lisible et modifiable sans programmer (voir l'en-tête de
-`src/recettes/monde.ts`) : 8 cuisines, plus de 60 pays, 129 petits-déjeuners, 136 végétaliennes,
-237 sans gluten. Les calories, les régimes et les allergènes sont calculés par le code depuis
+`src/recettes/monde.ts`) : 8 cuisines, plus de 70 pays, 171 petits-déjeuners, 176 végétaliennes,
+331 sans gluten. Les calories, les régimes et les allergènes sont calculés par le code depuis
 `ingredients.txt`. Les tests vérifient chaque fichier (ingrédient inconnu, calories impossibles, doublon).
 
 **À faire par une personne de l'équipe, une seule fois :** relire les allergènes des ingrédients de
@@ -94,4 +94,7 @@ npm run verifier    # types TypeScript + tests (aucun appel réseau, aucune clé
   leur adresse sur carrefour.tn.
 - **Wikibooks** : licence CC BY-SA 4.0. La source est enregistrée et affichée sur chaque recette ; une recette
   adaptée garde la même licence.
-- **Photos des plats** : Wikimedia Commons, seulement sous licence libre, avec l'auteur.
+- **Photos des plats et des ingrédients** : Wikimedia Commons, seulement sous licence libre, avec l'auteur,
+  affichés dans l'application. Chaque ingrédient a un nom anglais (dernière colonne de `ingredients.txt`)
+  pour la recherche. Un plat sans photo trouvée prend celle de son ingrédient principal (le plus lourd,
+  les épices en dernier) ; sa vraie photo est encore cherchée la nuit suivante.

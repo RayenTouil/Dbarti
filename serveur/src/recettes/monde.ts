@@ -1,7 +1,7 @@
 // Recettes du monde écrites par l'équipe (fichiers donnees/monde/*.txt), dans un format court.
 //
 // ingredients.txt : une ligne par ingrédient
-//   id | Nom | rayon | kcal pour 100 g | allergènes (séparés par des virgules) | origine | grammes par pièce
+//   id | Nom | rayon | kcal pour 100 g | allergènes | origine | grammes par pièce | nom anglais (pour la photo)
 //   origine : vg végétal, vi viande, po poisson, fm fruits de mer, oe œuf, la laitier, mi miel
 //   Une ligne qui commence par « ✓ » a été vérifiée par une personne ; sinon l'ingrédient est « à vérifier ».
 //
@@ -31,7 +31,7 @@ export function lireIngredients(texte: string): Ingredient[] {
     const ligne = brute.trim();
     if (!ligne || ligne.startsWith('#')) continue;
     const verifie = ligne.startsWith('✓');
-    const [id, nom, rayon, kcal, allergenes, origine, piece] = champs(verifie ? ligne.slice(1) : ligne);
+    const [id, nom, rayon, kcal, allergenes, origine, piece, nomPhoto] = champs(verifie ? ligne.slice(1) : ligne);
     const declares = (allergenes ?? '').split(',').map((a) => a.trim()).filter(Boolean);
     const inconnus = declares.filter((a) => !(ALLERGENES as readonly string[]).includes(a));
     if (!id || !nom || !rayon || !kcal || !origine || !ORIGINES[origine] || inconnus.length) {
@@ -43,6 +43,7 @@ export function lireIngredients(texte: string): Ingredient[] {
       allergenes: [...new Set([...(declares as Allergene[]), ...allergenesDuNom(nom)])],
       categorie: ORIGINES[origine],
       ...(piece ? { grammesParPiece: Number(piece) } : {}),
+      ...(nomPhoto ? { nomPhoto } : {}),
       // Toujours écrit (vrai ou faux) : cocher « ✓ » puis relancer `npm run semer` lève le blocage.
       aVerifier: !verifie,
     });

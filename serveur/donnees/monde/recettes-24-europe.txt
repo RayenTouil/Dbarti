@@ -1,0 +1,100 @@
+# Italie, France et Europe (suite)
+Spaghetti alla puttanesca | IT | dj,di | 25 | 4 | pl,ca,po | Italie | puttanesca
+spaghetti 400 g, tomate-concassee 600 g, olives-noires 80 g, capres 20 g, anchois 30 g, ail 3 p, huile-olive 40 ml
+Faites fondre ail et anchois dans l’huile. {3} | Ajoutez tomates, olives et câpres. {12} | Mélangez avec les pâtes cuites. | Servez aussitôt.
+
+Pâtes au fromage et poivre | IT | dj,di | 15 | 4 | pl,ca | Italie | cacio e pepe
+spaghetti 400 g, parmesan 120 g, poivre 4 g
+Faites cuire les pâtes. {10} | Mélangez le fromage avec un peu d’eau de cuisson. | Ajoutez les pâtes et le poivre. | Remuez jusqu’à obtenir une sauce crémeuse.
+
+Lasagnes aux légumes | IT | dj,di | 80 | 6 | pl,ca,po,fo | Italie | vegetable lasagna
+lasagne 300 g, courgette 2 p, aubergine 1 p, poivron 1 p, tomate-concassee 600 g, ricotta 250 g, mozzarella 125 g, parmesan 50 g
+Faites revenir les légumes. {12} | Ajoutez les tomates. {10} | Alternez pâtes, légumes et ricotta. | Couvrez de fromage et faites cuire à 190 °C. {35}
+
+Soupe de poisson à l’italienne | IT | dj,di | 40 | 4 | pl,ca | Italie | cacciucco
+poisson-blanc 400 g, moule 400 g, crevette 200 g, tomate-concassee 400 g, ail 3 p, piment 1 p, pain-complet 4 p, huile-olive 40 ml
+Faites revenir ail et piment. {2} | Ajoutez tomates et eau. {12} | Ajoutez poisson et fruits de mer. {8} | Servez sur le pain grillé.
+
+Poulet au parmesan | IT | dj,di | 40 | 4 | po,fo | Italie | chicken parmesan
+poulet 600 g, chapelure 80 g, oeuf 1 p, tomate-concassee 300 g, mozzarella 125 g, parmesan 40 g, spaghetti 300 g
+Panez le poulet et faites-le dorer. {10} | Couvrez de sauce tomate et de fromage. | Faites gratiner. {12} | Servez avec les pâtes.
+
+Riz aux légumes et au parmesan | IT | dj,di | 35 | 4 | pl,ca | Italie | rice vegetables parmesan
+riz 300 g, carotte 2 p, courgette 1 p, petits-pois 100 g, bouillon 1 p, parmesan 40 g, beurre 20 g
+Faites revenir les légumes. {6} | Ajoutez riz et bouillon. {18} | Ajoutez beurre et parmesan. | Servez crémeux.
+
+Torta salata aux épinards | IT | dj,di | 50 | 6 | po,fo | Italie | spinach pie
+pate-feuilletee 1 p, epinard 500 g, ricotta 250 g, oeuf 2 p, parmesan 40 g
+Faites tomber les épinards. {5} | Mélangez avec ricotta, œufs et parmesan. | Garnissez la pâte. | Faites cuire au four à 190 °C. {35}
+
+Hachis aux lentilles et légumes | FR | dj,di | 50 | 4 | pl,ca,fo | France | lentil shepherds pie
+lentilles-vertes 250 g, carotte 2 p, champignon 200 g, oignon 1 p, pomme-de-terre 6 p, lait 150 ml, beurre 30 g
+Faites cuire lentilles et légumes. {25} | Préparez une purée. {20} | Montez dans un plat. | Faites dorer. {15}
+
+Poisson meunière | FR | dj,di | 20 | 4 | po | France | sole meuniere
+poisson-blanc 600 g, farine 40 g, beurre 50 g, citron 1 p, persil 15 g, pomme-de-terre 4 p
+Faites cuire les pommes de terre. {20} | Farinez le poisson et faites-le dorer au beurre. {6} | Ajoutez citron et persil au beurre. | Servez ensemble.
+
+Navarin d’agneau | FR | dj,di | 100 | 4 | pl,ca | France | navarin
+agneau 700 g, carotte 3 p, navet 2 p, pomme-de-terre 4 p, petits-pois 150 g, oignon 1 p, concentre-tomate 20 g
+Faites dorer l’agneau et l’oignon. {10} | Ajoutez concentré et eau. {45} | Ajoutez carottes, navets et pommes de terre. {30} | Ajoutez les petits pois. {8}
+
+Coq au vin sans vin | FR | dj,di | 90 | 4 | pl,ca | France | coq au vin
+cuisse-poulet 4 p, champignon 250 g, oignon 2 p, carotte 2 p, bouillon 2 p, concentre-tomate 20 g, thym 2 g, farine 20 g
+Faites dorer le poulet. {10} | Ajoutez oignons, carottes et farine. {5} | Mouillez de bouillon avec le concentré et le thym. {50} | Ajoutez les champignons. {15}
+
+Croque-madame végétarien | FR | dj | 20 | 2 | fo | France | croque madame
+pain-mie 4 p, emmental 80 g, tomate 1 p, oeuf 2 p, beurre 15 g
+Garnissez le pain de fromage et de tomate. | Faites dorer au four. {10} | Faites cuire des œufs au plat. {3} | Posez-les sur les croques.
+
+Crêpes salées complètes | FR | dj,di | 25 | 4 | po | France | savory crepe
+farine 200 g, oeuf 6 p, lait 400 ml, emmental 100 g, champignon 200 g, beurre 20 g
+Préparez une pâte à crêpes. | Faites cuire les crêpes. {2} | Garnissez d’un œuf, de champignons et de fromage. {3} | Repliez les bords.
+
+Velouté de champignons | FR | dj,di | 30 | 4 | pl,ca,mx | France | mushroom soup
+champignon 500 g, oignon 1 p, pomme-de-terre 1 p, creme 100 g, beurre 20 g
+Faites revenir oignon et champignons. {8} | Ajoutez pomme de terre et eau. {15} | Mixez. | Ajoutez la crème.
+
+Salade lyonnaise végétarienne | FR | dj | 20 | 4 | pl,po | France | lyonnaise salad
+laitue 2 p, oeuf 4 p, pain-mie 3 p, vinaigre 20 ml, moutarde 10 g, huile-olive 40 ml
+Faites dorer le pain en croûtons. {5} | Pochez les œufs. {4} | Préparez une vinaigrette moutardée. | Assemblez la salade.
+
+Pommes de terre sarladaises | FR | dj,di | 35 | 4 | po | France | sarladaise potatoes
+pomme-de-terre 6 p, ail 4 p, persil 20 g, huile-tournesol 50 ml
+Coupez les pommes de terre en rondelles. | Faites-les dorer. {25} | Ajoutez ail et persil. | Servez chaud.
+
+Spätzle au fromage | FR | dj,di | 35 | 4 | pl,ca,po | Allemagne | kasespatzle
+farine 300 g, oeuf 3 p, lait 100 ml, emmental 150 g, oignon 2 p, beurre 30 g
+Mélangez farine, œufs et lait. | Faites tomber de petits morceaux de pâte dans l’eau bouillante. {3} | Alternez pâtes et fromage. | Couvrez d’oignons dorés au beurre.
+
+Salade de pommes de terre allemande | FR | dj | 30 | 4 | pl,ca | Allemagne | german potato salad
+pomme-de-terre 6 p, oignon 1 p, vinaigre 30 ml, moutarde 10 g, bouillon 1 p, huile-tournesol 30 ml
+Faites cuire les pommes de terre. {20} | Coupez-les en rondelles tièdes. | Arrosez de bouillon chaud, vinaigre, moutarde et huile. | Ajoutez l’oignon.
+
+Goulash de pois chiches | FR | dj,di | 40 | 4 | pl,ca | Hongrie | chickpea goulash
+pois-chiche 500 g, pomme-de-terre 3 p, oignon 2 p, poivron 1 p, paprika 8 g, tomate-concassee 300 g
+Faites revenir oignons et paprika. {5} | Ajoutez pommes de terre, poivron et tomates. {20} | Ajoutez pois chiches. {10} | Servez chaud.
+
+Soupe de chou polonaise | FR | dj,di | 50 | 4 | pl,ca | Pologne | cabbage soup
+chou 0.5 p, pomme-de-terre 3 p, carotte 2 p, oignon 1 p, tomate-concassee 200 g, aneth 10 g
+Faites revenir l’oignon. {4} | Ajoutez légumes, tomates et eau. {40} | Ajoutez l’aneth. | Servez chaud.
+
+Pommes de terre au four façon suédoise | FR | dj,di | 60 | 4 | fo | Suède | hasselback potatoes
+pomme-de-terre 8 p, beurre 40 g, chapelure 20 g, ail 2 p
+Entaillez les pommes de terre en éventail. | Badigeonnez de beurre à l’ail. | Saupoudrez de chapelure. | Faites cuire au four à 210 °C. {50}
+
+Saumon gravlax et pommes de terre | FR | dj | 15 | 4 | pl,ca | Norvège | salmon potatoes
+saumon 400 g, pomme-de-terre 6 p, aneth 10 g, citron 1 p, fromage-frais 100 g
+Faites cuire les pommes de terre. {20} | Faites cuire le saumon à la poêle. {6} | Mélangez fromage, aneth et citron. | Servez ensemble.
+
+Soupe de pois cassés finlandaise | FR | dj,di | 70 | 4 | pl,ca | Finlande | pea soup
+pois-casses 300 g, oignon 1 p, carotte 1 p, moutarde 10 g, pain-complet 4 p
+Faites cuire les pois cassés avec oignon et carotte. {60} | Assaisonnez. | Servez avec la moutarde. | Accompagnez de pain.
+
+Pain d’épices du matin | FR | pd | 60 | 8 | fo | France | gingerbread
+farine 250 g, miel 200 g, lait 150 ml, oeuf 1 p, cannelle 3 g, gingembre 5 g, levure 10 g
+Faites tiédir le miel et le lait. | Ajoutez farine, épices, œuf et levure. | Versez dans un moule. | Faites cuire au four à 160 °C. {50}
+
+Œufs pochés aux épinards et pain | FR | pd | 15 | 2 | pl,ca | France | poached eggs spinach
+oeuf 4 p, epinard 200 g, pain-complet 4 p, beurre 10 g
+Faites tomber les épinards au beurre. {3} | Pochez les œufs. {4} | Faites griller le pain. | Montez pain, épinards et œufs.

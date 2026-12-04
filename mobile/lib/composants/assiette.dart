@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../modeles/ingredient.dart';
 import '../modeles/recette.dart';
 import '../theme/couleurs.dart';
 
@@ -178,4 +179,27 @@ class Carreau extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// La photo d'un ingrédient, en petit carré arrondi ; rien s'il n'en a pas.
+class PhotoIngredient extends StatelessWidget {
+  const PhotoIngredient(this.ingredient, {super.key, required this.taille});
+  final Ingredient ingredient;
+  final double taille;
+
+  @override
+  Widget build(BuildContext context) => switch (ingredient.photoUrl) {
+        final url? when url.isNotEmpty => ClipRRect(
+            borderRadius: BorderRadius.circular(taille / 3),
+            child: Image(
+              image: imageDe(url),
+              width: taille,
+              height: taille,
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+              errorBuilder: (_, _, _) => SizedBox.square(dimension: taille),
+            ),
+          ),
+        _ => const SizedBox.shrink(),
+      };
 }

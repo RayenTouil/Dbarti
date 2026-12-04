@@ -64,7 +64,7 @@ jobs:
 
       - name: Photos libres des recettes (Wikimedia Commons)
         if: always()
-        run: npm run photos -- --max=${{ github.event_name == 'workflow_dispatch' && inputs.semer && '600' || '60' }}
+        run: npm run photos -- --max=${{ github.event_name == 'workflow_dispatch' && inputs.semer && '2000' || '80' }}
 
       - name: Recettes du jour
         if: always()

@@ -9,6 +9,8 @@ class Ingredient {
     required double kcalPour100g,
     List<Allergene> allergenes = const [],
     bool estLocal = true,
+    this.photoUrl,
+    this.creditPhoto,
   })  : _id = id,
         _nom = nom,
         _rayon = rayon,
@@ -22,6 +24,10 @@ class Ingredient {
   final double _kcalPour100g;
   final List<Allergene> _allergenes;
   final bool _estLocal;
+
+  /// Photo libre (Wikimedia Commons) et son crédit « auteur, licence », si elle existe.
+  final String? photoUrl;
+  final String? creditPhoto;
 
   String get id => _id;
   String get nom => _nom;
@@ -40,6 +46,11 @@ class Ingredient {
             enumDepuisNom(Allergene.values, a as String),
         ],
         estLocal: j['estLocal'] as bool? ?? true,
+        photoUrl: j['photoUrl'] as String?,
+        creditPhoto: switch (j['photo']) {
+          {'licence': final String licence} && final Map p => '${p['auteur'] ?? 'auteur inconnu'}, $licence',
+          _ => null,
+        },
       );
 
   @override

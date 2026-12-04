@@ -1,0 +1,100 @@
+# Maghreb, Moyen-Orient (suite)
+Tajine de kefta aux pommes de terre | OR | dj,di | 50 | 4 | pl,ca | Maroc | kefta potato tagine
+viande-hachee 500 g, pomme-de-terre 4 p, tomate 3 p, oignon 1 p, cumin 4 g, paprika 4 g, persil 20 g, huile-olive 30 ml
+Formez des boulettes épicées. | Faites une sauce tomate avec l’oignon. {10} | Ajoutez pommes de terre et boulettes. {30} | Parsemez de persil.
+
+Tajine de poisson à la chermoula | OR | dj,di | 50 | 4 | pl,ca | Maroc | fish tagine
+poisson-blanc 600 g, pomme-de-terre 3 p, tomate 3 p, poivron 1 p, coriandre 20 g, ail 3 p, cumin 4 g, paprika 4 g, citron 1 p, huile-olive 40 ml
+Faites mariner le poisson dans la chermoula. {20} | Rangez pommes de terre, poivron et tomates. | Posez le poisson dessus. | Faites cuire à couvert. {30}
+
+Tajine de légumes aux pois chiches | OR | dj,di | 50 | 4 | pl,ca | Maroc | vegetable tagine
+carotte 3 p, courgette 2 p, pomme-de-terre 2 p, pois-chiche 300 g, oignon 1 p, ras-el-hanout 5 g, olives 50 g, huile-olive 40 ml
+Faites revenir l’oignon avec les épices. {5} | Ajoutez légumes et un peu d’eau. {30} | Ajoutez pois chiches et olives. {10} | Servez chaud.
+
+Briouates au fromage | OR | dj,di | 30 | 4 | pl,po | Maroc | briouat cheese
+brick 8 p, fromage-frais 200 g, persil 15 g, oeuf 1 p, huile-tournesol 150 ml
+Mélangez fromage, œuf et persil. | Pliez en triangles dans les feuilles. | Faites frire. {3} | Égouttez.
+
+Soupe de fèves à l’huile d’olive | OR | pd,dj | 50 | 4 | pl,ca | Maroc | fava soup
+feves 300 g, ail 3 p, cumin 4 g, huile-olive 40 ml, paprika 3 g
+Faites cuire les fèves avec l’ail. {40} | Écrasez en soupe épaisse. | Ajoutez cumin et paprika. | Arrosez d’huile.
+
+Harcha | OR | pd | 30 | 6 | po | Maroc | harcha
+semoule 300 g, beurre 80 g, lait 200 ml, sucre 30 g, levure 8 g, miel 60 g
+Mélangez semoule, sucre, levure et beurre fondu. | Ajoutez le lait. | Formez des galettes épaisses. | Faites cuire à la poêle et servez avec le miel. {12}
+
+Bissara aux pois cassés | OR | dj,di | 50 | 4 | pl,ca | Maroc | split pea bissara
+pois-casses 300 g, ail 3 p, cumin 4 g, paprika 3 g, huile-olive 40 ml
+Faites cuire les pois cassés avec l’ail. {40} | Écrasez. | Ajoutez les épices. | Arrosez d’huile.
+
+Mechoui d’épaule d’agneau au four | OR | dj,di | 180 | 6 | fo | Maroc | mechoui lamb
+agneau 1200 g, beurre 50 g, cumin 6 g, paprika 5 g, ail 4 p
+Frottez l’agneau de beurre aux épices et à l’ail. | Faites-le cuire au four à 160 °C en arrosant. {150} | Augmentez le four pour dorer. {15} | Servez avec du cumin.
+
+Couscous berbère aux légumes et lben | OR | dj,di | 40 | 4 | pl,ca | Algérie | couscous lben
+couscous 350 g, courgette 2 p, carotte 2 p, petits-pois 150 g, lben 600 ml, beurre 30 g
+Faites cuire les légumes à la vapeur. {20} | Faites gonfler le couscous au beurre. {10} | Mélangez. | Servez avec le lben frais.
+
+Chtitha poulet | OR | dj,di | 50 | 4 | pl,ca | Algérie | chtitha chicken
+cuisse-poulet 4 p, pois-chiche 200 g, ail 4 p, paprika 5 g, piment-poudre 3 g, carvi 2 g, huile-olive 40 ml
+Faites revenir le poulet avec ail et épices. {10} | Ajoutez eau et pois chiches. {30} | Laissez réduire. {5} | Servez avec du pain.
+
+Tlitli | OR | dj,di | 60 | 4 | pl,ca | Algérie | tlitli
+langues-oiseau 300 g, cuisse-poulet 4 p, pois-chiche 150 g, oignon 1 p, concentre-tomate 30 g, cannelle 2 g, oeuf 4 p
+Faites cuire le poulet avec oignon, concentré et cannelle. {35} | Faites cuire les pâtes dans le bouillon. {12} | Ajoutez les pois chiches. | Servez avec les œufs durs.
+
+Chorba beïda | OR | dj,di | 45 | 4 | pl,ca | Algérie | white chorba
+poulet 300 g, vermicelle 100 g, pois-chiche 150 g, oignon 1 p, oeuf 2 p, citron 1 p, persil 15 g
+Faites cuire poulet, oignon et pois chiches. {25} | Ajoutez les vermicelles. {6} | Liez avec les œufs battus et le citron hors du feu. | Parsemez de persil.
+
+Mtewem | OR | dj,di | 60 | 4 | pl,ca | Algérie | mtewem
+viande-hachee 400 g, agneau 300 g, pois-chiche 150 g, ail 8 p, cannelle 2 g, huile-olive 30 ml
+Préparez des boulettes à l’ail. | Faites revenir l’agneau. {10} | Ajoutez eau, ail et pois chiches. {30} | Ajoutez les boulettes. {15}
+
+Koshari de lentilles et riz rapide | OR | dj,di | 35 | 4 | pl,ca | Égypte | quick koshari
+riz 200 g, lentilles-vertes 150 g, macaroni 120 g, tomate-concassee 300 g, oignon 2 p, cumin 3 g, huile-tournesol 40 ml
+Faites cuire lentilles et riz ensemble. {25} | Faites cuire les pâtes. {9} | Faites frire les oignons. {12} | Servez avec la sauce tomate au cumin.
+
+Hawawshi | OR | dj,di | 40 | 4 | fo | Égypte | hawawshi
+pain-pita 4 p, viande-hachee 400 g, oignon 1 p, poivron 1 p, piment 1 p, cumin 3 g
+Mélangez viande, oignon, poivron, piment et cumin. | Garnissez les pains. | Faites cuire au four à 200 °C. {20} | Servez chaud.
+
+Mahshi de courgettes à l’égyptienne | OR | dj,di | 60 | 4 | pl,ca | Égypte | mahshi
+courgette 6 p, riz 150 g, tomate 2 p, oignon 1 p, persil 20 g, menthe 5 g, concentre-tomate 30 g
+Évidez les courgettes. | Farcissez de riz aux herbes et tomates. | Faites cuire dans une sauce tomate. {40} | Servez chaud.
+
+Feteer | OR | pd | 50 | 6 | fo | Égypte | feteer meshaltet
+farine 400 g, beurre 120 g, miel 80 g
+Préparez une pâte souple. | Étalez très finement, beurrez et pliez plusieurs fois. | Faites cuire au four à 200 °C. {25} | Servez avec le miel.
+
+Boulgour au poulet et aux amandes | OR | dj,di | 50 | 4 | pl,ca | Liban | freekeh chicken
+boulgour 300 g, poulet 500 g, oignon 1 p, cannelle 2 g, amande 40 g, beurre 20 g
+Faites cuire le poulet avec l’oignon et la cannelle. {25} | Faites cuire le boulgour dans le bouillon. {15} | Effilochez le poulet. | Servez avec les amandes grillées.
+
+Kafta au four et pommes de terre | OR | dj,di | 50 | 4 | fo | Liban | kafta potatoes
+viande-hachee 500 g, oignon 1 p, persil 20 g, pomme-de-terre 4 p, tomate 3 p, cannelle 1 g
+Formez une galette de kafta dans un plat. | Couvrez de pommes de terre et tomates en tranches. | Ajoutez un peu d’eau. | Faites cuire au four à 190 °C. {40}
+
+Riz au vermicelle libanais | OR | dj,di | 25 | 4 | pl,ca | Liban | vermicelli rice
+riz 300 g, vermicelle 60 g, beurre 30 g
+Faites dorer les vermicelles dans le beurre. {3} | Ajoutez le riz et l’eau. {15} | Laissez reposer. {5} | Servez avec un ragoût.
+
+Fasolia à la tomate | OR | dj,di | 40 | 4 | pl,ca | Syrie | green beans tomato
+haricot-vert 600 g, tomate 3 p, oignon 1 p, ail 3 p, huile-olive 50 ml
+Faites revenir oignon et ail. {5} | Ajoutez haricots et tomates. {30} | Laissez fondre. | Servez tiède.
+
+Shish taouk | OR | dj,di | 40 | 4 | po | Liban | shish tawook
+poulet 600 g, yaourt 1 pot, citron 1 p, ail 3 p, paprika 3 g, pain-pita 4 p, tomate 2 p
+Faites mariner le poulet. {20} | Faites griller les brochettes. {12} | Servez dans le pain. | Ajoutez les tomates.
+
+Lentilles et blettes au citron | OR | dj,di | 40 | 4 | pl,ca | Liban | adas bi hamod
+lentilles-vertes 250 g, blette 400 g, pomme-de-terre 2 p, ail 4 p, coriandre 20 g, citron 2 p, huile-olive 40 ml
+Faites cuire lentilles et pommes de terre. {25} | Ajoutez les blettes. {8} | Ajoutez ail, coriandre et citron revenus dans l’huile. | Servez tiède.
+
+Ghormeh sabzi | OR | dj,di | 120 | 4 | pl,ca | Iran | ghormeh sabzi
+boeuf 500 g, haricots-rouges 300 g, persil 80 g, coriandre 40 g, oignon 1 p, citron-vert 1 p, curcuma 3 g, riz-basmati 300 g
+Faites revenir viande et oignon au curcuma. {10} | Faites revenir les herbes hachées. {10} | Mijotez avec eau, haricots et citron. {90} | Servez avec le riz.
+
+Ash reshteh | OR | dj,di | 70 | 6 | pl,ca | Iran | ash reshteh
+haricots-rouges 200 g, pois-chiche 200 g, lentilles-vertes 100 g, nouilles 150 g, epinard 300 g, persil 40 g, oignon 2 p, yaourt 2 pot
+Faites cuire légumineuses et herbes. {40} | Ajoutez les nouilles. {10} | Faites frire les oignons. {12} | Servez avec le yaourt et les oignons.

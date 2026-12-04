@@ -38,6 +38,10 @@ export interface Ingredient {
   /** Ajouté par la collecte : ses allergènes attendent la vérification d'une personne. */
   aVerifier?: boolean;
   estLocal?: boolean;
+  /** Nom anglais, pour chercher une photo libre. */
+  nomPhoto?: string;
+  photoUrl?: string;
+  photo?: { auteur?: string; licence: string; page: string };
 }
 
 export interface Ligne {

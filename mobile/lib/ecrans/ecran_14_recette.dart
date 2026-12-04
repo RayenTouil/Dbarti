@@ -147,9 +147,15 @@ class _EcranRecetteState extends State<EcranRecette> {
     final parties = [
       if (s != null) 'Recette : ${s['nom']}${s['licence'] == null ? '' : ' (${s['licence']})'}.',
       if (p != null) 'Photo : ${p['auteur'] ?? 'auteur inconnu'}, ${p['licence'] ?? ''}.',
+      if (!_etapes && _creditsIngredients().isNotEmpty) 'Photos des ingrédients (Wikimedia Commons) : ${_creditsIngredients().join(' ; ')}.',
     ];
     return parties.isEmpty ? null : parties.join(' ');
   }
+
+  Iterable<String> _creditsIngredients() => {
+        for (final l in _recette.lignes)
+          if (l.ingredient.creditPhoto case final c?) '${l.ingredient.nom} : $c',
+      };
 
   Widget _ingredients() => Bloc(
         child: Column(
@@ -183,6 +189,7 @@ class _EcranRecetteState extends State<EcranRecette> {
                 child: Row(
                   spacing: 12,
                   children: [
+                    PhotoIngredient(l.ingredient, taille: 36),
                     Expanded(child: Text(l.ingredient.nom, style: Textes.corps)),
                     Text(formaterQuantite(l.quantite, l.unite), style: Textes.corpsFort),
                   ],
