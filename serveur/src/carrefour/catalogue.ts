@@ -1,7 +1,7 @@
 // Enregistre une collecte : tous les produits dans `produits`, et ceux qui servent aux recettes
 // dans `catalogues/<enseigne>/produits` (la seule partie lue par l'application).
-import { trouverIngredient, type UniteRecette } from '../commun/correspondance.js';
-import { lireContenu } from '../commun/conditionnement.js';
+import { contenuPourRecette, trouverIngredient, type UniteRecette } from '../commun/correspondance.js';
+import { lireContenu, texteConditionnement } from '../commun/conditionnement.js';
 import type { Doc, Stockage } from '../commun/stockage.js';
 import type { Ingredient, Produit, Recette } from '../commun/types.js';
 
@@ -44,7 +44,7 @@ export async function enregistrerCatalogue(
 ): Promise<Bilan> {
   const liste = [...ingredients];
   for (const p of produits) {
-    p.ingredient = trouverIngredient(p.libelle, p.categories, lireContenu(p.libelle, p.conditionnement === '1 kg'), liste, unites);
+    p.ingredient = trouverIngredient(p.libelle, p.categories, lireContenu(p.libelle, p.conditionnement === '1 kg'), liste, unites, p.marque);
     if (p.conditionnement === null) p.ingredient = null;
   }
   if (ia) {
@@ -65,12 +65,29 @@ export async function enregistrerCatalogue(
   await stockage.ecrire(tous, changes.map((p) => [p.reference, { ...p, enseigne }] as const));
   await stockage.ecrire(tous, disparus.map((id) => [id, { disponible: false }] as const));
   const relies = changes.filter((p) => p.ingredient !== null || connus.get(p.reference)?.ingredient);
-  await stockage.ecrire(catalogue, relies.map((p) => [p.reference, { ...p, id: p.reference, enseigne }] as const));
+  // Dans le catalogue lu par l'application, le contenu est dans l'unité des recettes
+  // (1 kg de tomates → « 8 pièces ») ; le conditionnement vendu reste dans `vendu`.
+  const parId = new Map(liste.map((i) => [i.id, i]));
+  const pourApplication = (p: Produit) => {
+    const c = p.ingredient && p.conditionnement ? lireContenu(p.conditionnement) : null;
+    const r = c && p.ingredient ? contenuPourRecette(c, unites.get(p.ingredient), parId.get(p.ingredient)) : null;
+    const texte = !r ? p.conditionnement
+      : p.ingredient && unites.get(p.ingredient) === 'pot' ? `${r.quantite} pot${r.quantite > 1 ? 's' : ''}`
+      : texteConditionnement(r);
+    return { ...p, id: p.reference, enseigne, vendu: p.conditionnement, conditionnement: texte };
+  };
+  await stockage.ecrire(catalogue, relies.map((p) => [p.reference, pourApplication(p)] as const));
   await stockage.ecrire(catalogue, disparus.filter((id) => connus.get(id)?.ingredient).map((id) => [id, { disponible: false }] as const));
   await stockage.definir(`catalogues/${enseigne}`, {
     dateMiseAJour: new Date().toISOString(),
     nbProduits: produits.length,
     nbRelies: produits.filter((p) => p.ingredient !== null).length,
+    // Pour améliorer les règles : des noms de produits alimentaires que rien ne relie encore.
+    exemplesNonRelies: produits
+      .filter((p) => !p.ingredient && p.disponible && /march|cremerie|epicerie/i.test(p.rayon.normalize('NFD').replace(/[̀-ͯ]/g, '')))
+      .filter((_, k) => k % 7 === 0)
+      .slice(0, 300)
+      .map((p) => p.libelle),
   });
   return { lus: produits.length, relies: produits.filter((p) => p.ingredient).length, ecrits: changes.length + disparus.length, disparus: disparus.length };
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { lireContenu, texteConditionnement } from './conditionnement.js';
-import { trouverIngredient } from './correspondance.js';
+import { contenuPourRecette, trouverIngredient } from './correspondance.js';
 import type { Ingredient } from './types.js';
 
 const lire = (nom: string, poids = false) => {
@@ -56,5 +56,47 @@ describe('produit → ingrédient', () => {
     assert.equal(trouver('Brosse WC', false, ['Entretien et Nettoyage']), null);
     assert.equal(trouver('Œufs en chocolat 100g'), null);
     assert.equal(trouver('Tomates cerises'), null); // ni poids ni pièces dans le nom
+  });
+});
+
+describe('produit → ingrédient : noms réels du magasin', () => {
+  const ingredients: Ingredient[] = [
+    { id: 'tomate', nom: 'Tomates fraîches', rayon: 'Fruits et légumes', kcalPour100g: 18, grammesParPiece: 120 },
+    { id: 'tomate-cerise', nom: 'Tomates cerises', rayon: 'Fruits et légumes', kcalPour100g: 18, grammesParPiece: 15 },
+    { id: 'concentre-tomate', nom: 'Concentré de tomate', rayon: 'Épicerie', kcalPour100g: 80 },
+    { id: 'pomme', nom: 'Pommes', rayon: 'Fruits et légumes', kcalPour100g: 52, grammesParPiece: 150 },
+    { id: 'pomme-de-terre', nom: 'Pommes de terre', rayon: 'Fruits et légumes', kcalPour100g: 77 },
+    { id: 'oignon', nom: 'Oignon', rayon: 'Fruits et légumes', kcalPour100g: 40, grammesParPiece: 110 },
+    { id: 'lentilles', nom: 'Lentilles corail', rayon: 'Épicerie', kcalPour100g: 350 },
+    { id: 'yaourt', nom: 'Yaourt nature', rayon: 'Crèmerie', kcalPour100g: 60 },
+    { id: 'riz', nom: 'Riz', rayon: 'Épicerie', kcalPour100g: 350 },
+  ];
+  const unites = new Map<string, 'g' | 'pièce' | 'pot'>([
+    ['tomate', 'pièce'], ['tomate-cerise', 'g'], ['pomme', 'pièce'], ['pomme-de-terre', 'pièce'], ['oignon', 'pièce'], ['yaourt', 'pot'],
+  ]);
+  const trouver = (nom: string, poids = false, marque?: string) =>
+    trouverIngredient(nom, ['Le marché'], lireContenu(nom, poids), ingredients, unites, marque);
+
+  it('pluriel, marque et mots vides du début ignorés', () => {
+    assert.equal(trouver('Oignons rouges', true), 'oignon');
+    assert.equal(trouver('Lentilles 1kg'), 'lentilles');
+    assert.equal(trouver('Carrefour Bio Riz basmati 1kg'), 'riz');
+    assert.equal(trouver('Sicam Double concentré de tomate 400g', false, 'Sicam'), 'concentre-tomate');
+    assert.equal(trouver('Tomates cerises 250g'), 'tomate-cerise');
+    assert.equal(trouver('Yaourt nature 4x125g'), 'yaourt');
+  });
+
+  it('vendu au kilo, compté en pièces dans les recettes : accepté si le poids d’une pièce est connu', () => {
+    assert.equal(trouver('Tomates rondes', true), 'tomate');
+    assert.equal(trouver('Pommes Golden', true), 'pomme');
+    // Les recettes comptent les pommes de terre en pièces sans poids connu : refusé, et jamais « pomme ».
+    assert.equal(trouver('Pommes de terre', true), null);
+    assert.deepEqual(contenuPourRecette({ quantite: 1000, unite: 'g' }, 'pièce', ingredients[0]), { quantite: 8, unite: 'pièce' });
+    assert.deepEqual(contenuPourRecette({ quantite: 500, unite: 'g' }, 'pot'), { quantite: 4, unite: 'pièce' });
+  });
+
+  it('un produit transformé reste refusé, sauf si l’ingrédient l’est lui-même', () => {
+    assert.equal(trouver('Tomates séchées sauce 200g'), null);
+    assert.equal(trouver('Riz au lait chocolat 4x100g'), null);
   });
 });

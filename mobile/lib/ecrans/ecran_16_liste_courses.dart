@@ -168,8 +168,8 @@ class _LigneArticle extends StatelessWidget {
     if (a.dejaALaMaison) return 'Déjà à la maison';
     if (a.aAcheterAilleurs()) return 'À acheter ailleurs · ${formaterQuantite(a.quantite, a.unite)}';
     final p = a.produit!, n = a.nbConditionnements;
-    if (n <= 1) return p.conditionnement;
-    if (!p.conditionnement.startsWith('1 ')) return '$n × ${p.conditionnement}';
+    if (n <= 1) return p.vendu;
+    if (p.vendu != p.conditionnement || !p.conditionnement.startsWith('1 ')) return '$n × ${p.vendu}';
     return formaterQuantite(p.contenu.quantite * n, p.contenu.unite);
   }
 
