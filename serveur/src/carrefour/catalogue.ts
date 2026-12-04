@@ -44,7 +44,7 @@ export async function enregistrerCatalogue(
 ): Promise<Bilan> {
   const liste = [...ingredients];
   for (const p of produits) {
-    p.ingredient = trouverIngredient(p.libelle, p.categories, lireContenu(p.libelle, p.conditionnement === '1 kg'), liste, unites, p.marque);
+    p.ingredient = trouverIngredient(p.libelle, p.categories, p.conditionnement ? lireContenu(p.conditionnement) : null, liste, unites, p.marque);
     if (p.conditionnement === null) p.ingredient = null;
   }
   if (ia) {
@@ -74,7 +74,8 @@ export async function enregistrerCatalogue(
     const texte = !r ? p.conditionnement
       : p.ingredient && unites.get(p.ingredient) === 'pot' ? `${r.quantite} pot${r.quantite > 1 ? 's' : ''}`
       : texteConditionnement(r);
-    return { ...p, id: p.reference, enseigne, vendu: p.conditionnement, conditionnement: texte };
+    const { site: _site, ...publie } = p;
+    return { ...publie, id: p.reference, enseigne, vendu: p.conditionnement, conditionnement: texte };
   };
   await stockage.ecrire(catalogue, relies.map((p) => [p.reference, pourApplication(p)] as const));
   await stockage.ecrire(catalogue, disparus.filter((id) => connus.get(id)?.ingredient).map((id) => [id, { disponible: false }] as const));
@@ -82,6 +83,11 @@ export async function enregistrerCatalogue(
     dateMiseAJour: new Date().toISOString(),
     nbProduits: produits.length,
     nbRelies: produits.filter((p) => p.ingredient !== null).length,
+    sansConditionnement: produits.filter((p) => !p.conditionnement).length,
+    avecPoidsFiche: produits.filter((p) => p.site?.poids).length,
+    venduAuPoids: Object.fromEntries(
+      [...produits.reduce((m, p) => m.set(p.site?.venduAuPoids ?? '?', (m.get(p.site?.venduAuPoids ?? '?') ?? 0) + 1), new Map<string, number>())].slice(0, 20),
+    ),
     // Pour améliorer les règles : des noms de produits alimentaires que rien ne relie encore.
     exemplesNonRelies: produits
       .filter((p) => !p.ingredient && p.disponible && /march|cremerie|epicerie/i.test(p.rayon.normalize('NFD').replace(/[̀-ͯ]/g, '')))

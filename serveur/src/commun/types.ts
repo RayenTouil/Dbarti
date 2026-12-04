@@ -98,6 +98,8 @@ export interface Produit {
   disponible: boolean;
   /** Ingrédient des recettes auquel le produit correspond, ou null. */
   ingredient: string | null;
+  /** Valeurs brutes du site (vendu au poids, poids de la fiche), pour vérifier les règles. */
+  site?: { venduAuPoids: string; poids: number | null };
 }
 
 /** Le profil enregistré par l'application (utilisateurs/{uid}.profil). */

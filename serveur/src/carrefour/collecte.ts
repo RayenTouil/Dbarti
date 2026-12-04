@@ -1,7 +1,7 @@
 // Collecte du catalogue de carrefour.tn : les produits alimentaires, rayon par rayon.
 // Le site publie ses produits par une API GraphQL (Magento) ; on lit les mêmes listes que ses pages,
 // lentement (une page à la fois, avec une pause), et seulement les rayons d'aliments.
-import { lireContenu, texteConditionnement } from '../commun/conditionnement.js';
+import { lireContenu, texteConditionnement, type Contenu } from '../commun/conditionnement.js';
 import type { Produit } from '../commun/types.js';
 
 /** Envoie une requête GraphQL et renvoie le JSON de la réponse. */
@@ -20,7 +20,8 @@ export const RAYONS_ALIMENTAIRES: ReadonlyArray<{ uid: string; nom: string }> = 
   { uid: 'Mzc1Ng==', nom: 'Boissons' },
 ];
 
-const REQUETE = `query Produits($uid: String!, $page: Int!, $taille: Int!) {
+/** Champs d'un produit ; [poids] ajoute le poids de la fiche (Magento : `weight`, en kg). */
+const requeteProduits = (poids: boolean) => `query Produits($uid: String!, $page: Int!, $taille: Int!) {
   products(filter: { category_uid: { eq: $uid } }, pageSize: $taille, currentPage: $page) {
     total_count
     page_info { total_pages }
@@ -31,7 +32,7 @@ const REQUETE = `query Produits($uid: String!, $page: Int!, $taille: Int!) {
       small_image { url }
       price_range { minimum_price { final_price { value } } }
       categories { name }
-      extraData { sold_by_weight_attribute brand { title } }
+      extraData { sold_by_weight_attribute brand { title } }${poids ? ' ... on PhysicalProductInterface { weight }' : ''}
     }
   }
 }`;
@@ -44,6 +45,7 @@ interface ProduitSite {
   price_range: { minimum_price: { final_price: { value: number } } };
   categories?: Array<{ name: string }> | null;
   extraData?: { sold_by_weight_attribute?: unknown; brand?: { title?: string } | null } | null;
+  weight?: number | null;
 }
 
 interface PageSite {
@@ -54,8 +56,17 @@ interface PageSite {
 const vrai = (v: unknown) => v === true || v === 1 || v === '1' || v === 'true' || v === 'Oui';
 
 /** Un produit du site, dans la forme de la base (sans l'ingrédient, choisi ensuite). */
+/**
+ * Poids de la fiche produit, quand le nom n'en dit rien (« Lentilles rouges »).
+ * Magento l'enregistre en kg ; une valeur de 30 ou plus est sans doute en grammes.
+ */
+export function contenuDuPoids(poids: number | null | undefined): Contenu | null {
+  if (!poids || !(poids > 0)) return null;
+  return { quantite: Math.round(poids < 30 ? poids * 1000 : poids), unite: 'g' };
+}
+
 export function lireProduit(p: ProduitSite, rayon: string): Produit {
-  const contenu = lireContenu(p.name, vrai(p.extraData?.sold_by_weight_attribute));
+  const contenu = lireContenu(p.name, vrai(p.extraData?.sold_by_weight_attribute)) ?? contenuDuPoids(p.weight);
   const photo = p.small_image?.url;
   return {
     reference: p.sku,
@@ -68,6 +79,8 @@ export function lireProduit(p: ProduitSite, rayon: string): Produit {
     ...(p.extraData?.brand?.title ? { marque: p.extraData.brand.title } : {}),
     disponible: p.stock_status !== 'OUT_OF_STOCK',
     ingredient: null,
+    // Données brutes du site, pour vérifier les règles (collection privée).
+    site: { venduAuPoids: String(p.extraData?.sold_by_weight_attribute ?? ''), poids: p.weight ?? null },
   };
 }
 
@@ -79,10 +92,17 @@ export async function collecterCarrefour(
   { rayons = RAYONS_ALIMENTAIRES, taille = 48, pauseMs = 1500, journal = (_: string) => {} } = {},
 ): Promise<Produit[]> {
   const produits = new Map<string, Produit>();
+  let avecPoids = true;
   for (const rayon of rayons) {
     let total = 1;
     for (let page = 1; page <= total; page++) {
-      const r = (await requete({ query: REQUETE, variables: { uid: rayon.uid, page, taille } })) as PageSite;
+      let r = (await requete({ query: requeteProduits(avecPoids), variables: { uid: rayon.uid, page, taille } })) as PageSite;
+      if (avecPoids && r.errors?.length) {
+        // Le site ne donne pas le poids : on continue sans lui.
+        journal(`Poids indisponible (${r.errors[0]!.message}) : collecte sans le poids.`);
+        avecPoids = false;
+        r = (await requete({ query: requeteProduits(false), variables: { uid: rayon.uid, page, taille } })) as PageSite;
+      }
       if (r.errors?.length) throw new Error(`Carrefour : ${r.errors[0]!.message}`);
       const liste = r.data?.products;
       total = Math.min(liste?.page_info?.total_pages ?? 1, 250);

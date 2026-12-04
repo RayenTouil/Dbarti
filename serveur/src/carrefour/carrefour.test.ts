@@ -50,6 +50,27 @@ describe('collecte carrefour.tn', () => {
     await assert.rejects(collecterCarrefour(requete, { pauseMs: 0 }), /Carrefour : Internal/);
   });
 
+  it('nom sans poids : le poids de la fiche produit sert (kg, ou g si grand)', () => {
+    assert.equal(lireProduit(produitSite('4', 'Lentilles rouges', 4.2, { weight: 0.5 }), 'Épicerie').conditionnement, '500 g');
+    assert.equal(lireProduit(produitSite('5', 'Pois chiches', 3.9, { weight: 400 }), 'Épicerie').conditionnement, '400 g');
+    assert.equal(lireProduit(produitSite('6', 'Merguez', 9, { weight: 0 }), 'Épicerie').conditionnement, null);
+    // Le poids dans le nom reste prioritaire.
+    assert.equal(lireProduit(produitSite('7', 'Riz 1Kg', 3, { weight: 1.02 }), 'Épicerie').conditionnement, '1 kg');
+  });
+
+  it('si le site refuse le champ du poids, la collecte continue sans lui', async () => {
+    const requetes: string[] = [];
+    const requete: Requete = async ({ query }) => {
+      requetes.push(query);
+      return query.includes('PhysicalProductInterface')
+        ? { errors: [{ message: 'Cannot query field "weight"' }] }
+        : { data: { products: { page_info: { total_pages: 1 }, items: [produitSite('1', 'Riz 1Kg', 3)] } } };
+    };
+    const p = await collecterCarrefour(requete, { rayons: [{ uid: 'A', nom: 'Épicerie' }, { uid: 'B', nom: 'Autre' }], pauseMs: 0 });
+    assert.equal(p.length, 1);
+    assert.deepEqual(requetes.map((q) => q.includes('PhysicalProductInterface')), [true, false, false]);
+  });
+
   it('produit en rupture : indisponible', () => {
     assert.equal(lireProduit(produitSite('3', 'Riz 1Kg', 3, { stock_status: 'OUT_OF_STOCK' }), 'Épicerie').disponible, false);
   });
