@@ -21,6 +21,7 @@ class Recette {
     required List<LigneIngredient> lignes,
     required List<EtapeRecette> etapes,
     List<Equipement> equipements = const [],
+    Map<String, dynamic> origine = const {},
   })  : assert(lignes.isNotEmpty && etapes.isNotEmpty),
         _id = id,
         _titre = titre,
@@ -32,7 +33,8 @@ class Recette {
         _cuisine = cuisine,
         _lignes = List.of(lignes),
         _etapes = List.of(etapes)..sort((a, b) => a.ordre.compareTo(b.ordre)),
-        _equipements = List.unmodifiable(equipements);
+        _equipements = List.unmodifiable(equipements),
+        _origine = Map.unmodifiable(origine);
 
   final String _id;
   final String _titre;
@@ -45,6 +47,7 @@ class Recette {
   final List<LigneIngredient> _lignes;
   final List<EtapeRecette> _etapes;
   final List<Equipement> _equipements;
+  final Map<String, dynamic> _origine;
 
   String get id => _id;
   String get titre => _titre;
@@ -57,6 +60,11 @@ class Recette {
   List<LigneIngredient> get lignes => List.unmodifiable(_lignes);
   List<EtapeRecette> get etapes => List.unmodifiable(_etapes);
   List<Equipement> get equipements => _equipements;
+
+  /// D'où vient la recette et sa photo : `source` {nom, url, licence}, `photo` {auteur, licence, page},
+  /// `statut` (« verifiee » ou « a_verifier » quand un ingrédient attend la vérification de ses allergènes).
+  Map<String, dynamic> get origine => _origine;
+  bool get aVerifier => _origine['statut'] == 'a_verifier';
 
   /// Vrai si au moins un ingrédient porte un des allergènes donnés.
   bool contientAllergene(List<Allergene> allergies) => _lignes.any(
@@ -108,6 +116,10 @@ class Recette {
           for (final t in (j['equipements'] as List? ?? const []))
             r.equipement(enumDepuisNom(TypeEquipement.values, t as String)),
         ],
+        origine: {
+          for (final k in const ['source', 'photo', 'statut'])
+            if (j[k] != null) k: j[k],
+        },
       );
 
   Map<String, dynamic> versJson() => {
@@ -122,6 +134,7 @@ class Recette {
         'lignes': [for (final l in _lignes) l.versJson()],
         'etapes': [for (final e in _etapes) e.versJson()],
         'equipements': [for (final e in _equipements) e.type.name],
+        ..._origine,
       };
 
   @override

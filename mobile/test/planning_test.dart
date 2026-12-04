@@ -21,8 +21,11 @@ class AgentEnPanne implements AgentIA {
   AgentIALocal get _local => AgentIALocal(_depot);
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p) =>
-      enPanne ? Future.error(ErreurAgentIA('Pas de réponse de l’agent IA.')) : _local.composerMenus(p);
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0}) =>
+      enPanne ? Future.error(ErreurAgentIA('Pas de réponse de l’agent IA.')) : _local.composerMenus(p, variante: variante);
+
+  @override
+  bool get secours => false;
 
   @override
   Future<List<Adaptation>> adapterRecette(Recette r, List<Equipement> manquants) => _local.adapterRecette(r, manquants);

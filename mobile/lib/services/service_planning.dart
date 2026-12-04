@@ -30,6 +30,7 @@ class ServicePlanning extends ChangeNotifier {
   Depassement? _depassement;
   Future<PlanningSemaine>? _generation;
   int _platsRemplaces = 0;
+  int _variante = 0;
   Map<Repas, String> _remplacements = {};
 
   bool get enCours => _enCours;
@@ -39,6 +40,9 @@ class ServicePlanning extends ChangeNotifier {
 
   /// Écart au budget et repas les plus chers, si le panier dépasse le budget.
   Depassement? get depassement => _depassement;
+
+  /// Vrai si la dernière semaine a été composée sans l'IA (serveur injoignable).
+  bool get sansIA => _agent.secours;
 
   /// Nombre de plats changés par la dernière revérification (message de l'écran Profil).
   int get platsRemplaces => _platsRemplaces;
@@ -61,7 +65,7 @@ class ServicePlanning extends ChangeNotifier {
     _erreur = null;
     notifyListeners();
     try {
-      final menus = await _agent.composerMenus(p); // 5 : composerMenus(profil)
+      final menus = await _agent.composerMenus(p, variante: _variante++); // 5 : composerMenus(profil)
       if (menus.length != PlanningSemaine.nombreDeRepas) {
         throw ErreurAgentIA('L’agent IA n’a pas proposé 21 repas.');
       }

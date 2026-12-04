@@ -18,6 +18,9 @@ class AgentIALocal implements AgentIA {
 
   final DepotDonnees _depot;
 
+  /// Les recettes et ingrédients où l'agent choisit.
+  DepotDonnees get depot => _depot;
+
   Map<String, dynamic> get _savoir => _depot.connaissancesAgent;
 
   /// Types de repas où une recette peut être servie.
@@ -27,15 +30,21 @@ class AgentIALocal implements AgentIA {
       ];
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p) async {
+  bool secours = false;
+
+  @override
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0}) async {
     final lundi = lundiDe(maintenant());
     final semaines = _savoir['semainesTypes'] as Map<String, dynamic>;
     final semaine = (semaines[p.regime.name] ?? semaines['aucun']) as Map<String, dynamic>;
     final repas = <Repas>[];
     for (var jour = 0; jour < 7; jour++) {
       for (final type in TypeRepas.values) {
-        final rotation = [for (final id in semaine[type.name] as List) _depot.recette(id as String)];
-        final recette = _choisir(rotation, jour, p);
+        // Première semaine : la semaine type. Ensuite : toutes les recettes de la base, décalées.
+        final rotation = variante == 0
+            ? [for (final id in semaine[type.name] as List) _depot.recette(id as String)]
+            : _toutes(type, variante);
+        final recette = _choisir(rotation, variante == 0 ? jour : jour * 3 + type.index, p);
         repas.add(Repas(
           jour: lundi.add(Duration(days: jour)),
           type: type,
@@ -45,6 +54,14 @@ class AgentIALocal implements AgentIA {
       }
     }
     return repas;
+  }
+
+  /// Toutes les recettes servies à ce repas, dans un ordre qui dépend de la variante.
+  List<Recette> _toutes(TypeRepas type, int variante) {
+    final l = [for (final r in _depot.recettes) if (typesDe(r).contains(type)) r]..sort((a, b) => a.id.compareTo(b.id));
+    if (l.isEmpty) return l;
+    final decalage = (variante * 7) % l.length;
+    return [...l.sublist(decalage), ...l.sublist(0, decalage)];
   }
 
   /// Le plat prévu ce jour-là s'il respecte le régime et le temps maximal ;

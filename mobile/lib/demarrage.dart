@@ -2,8 +2,9 @@ import 'package:flutter/services.dart' show AssetBundle;
 
 import 'donnees/base_de_donnees.dart';
 import 'donnees/depot_donnees.dart';
+import 'donnees/source_donnees.dart';
 import 'externes/agent_ia.dart';
-import 'externes/agent_ia_claude.dart';
+import 'externes/agent_ia_serveur.dart';
 import 'externes/agent_ia_local.dart';
 import 'externes/identite.dart';
 import 'externes/outil_collecte.dart';
@@ -40,9 +41,11 @@ class Dependances {
     AgentIA? agent,
     Identite? identite,
     AssetBundle? bundle,
+    SourceDonnees? source,
+    AppelServeur? serveur,
     bool collecter = true,
   }) async {
-    final depot = await DepotDonnees.charger(bundle: bundle);
+    final depot = await DepotDonnees.charger(bundle: bundle, source: source);
 
     // Catalogues mis à jour lors d'une collecte précédente.
     for (final e in depot.enseignes) {
@@ -63,11 +66,8 @@ class Dependances {
       () => auth.utilisateurCourant?.profil?.enseigne?.siteWeb ?? depot.enseignes.first.siteWeb,
     );
     final courses = ServiceCourses(base, auth, livraison, depot);
-    // Agent IA : local par défaut ; Claude seulement si une clé est passée avec --dart-define.
-    final agentIA = agent ??
-        (AgentIAClaude.cleCompilee.isNotEmpty
-            ? AgentIAClaude(depot, cle: AgentIAClaude.cleCompilee)
-            : AgentIALocal(depot));
+    // Agent IA : celui du serveur (Claude, clé gardée sur le serveur) ; sinon l'agent local.
+    final agentIA = agent ?? (serveur != null ? AgentIAServeur(depot, serveur) : AgentIALocal(depot));
     final planning = ServicePlanning(agentIA, auth, courses, depot);
     final profil = ServiceProfil(auth, depot)..apresEnregistrement = planning.reverifier;
 

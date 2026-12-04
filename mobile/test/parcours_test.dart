@@ -268,8 +268,11 @@ class _AgentEnPanne implements AgentIA {
   bool panne = false;
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p) async =>
-      panne ? throw ErreurAgentIA('L’IA ne répond pas.') : local.composerMenus(p);
+  bool get secours => false;
+
+  @override
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0}) async =>
+      panne ? throw ErreurAgentIA('L’IA ne répond pas.') : local.composerMenus(p, variante: variante);
 
   @override
   Future<List<Adaptation>> adapterRecette(Recette r, List<Equipement> manquants) => local.adapterRecette(r, manquants);

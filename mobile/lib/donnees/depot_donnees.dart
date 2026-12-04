@@ -1,14 +1,14 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import 'package:flutter/services.dart' show AssetBundle;
 
 import '../modeles/catalogue.dart';
 import '../modeles/enseigne.dart';
 import '../modeles/enumerations.dart';
 import '../modeles/equipement.dart';
 import '../modeles/ingredient.dart';
+import '../modeles/produit.dart';
 import '../modeles/recette.dart';
 import '../modeles/referentiel.dart';
+import 'source_donnees.dart';
 
 /// Charge les données de démonstration de `assets/donnees/*.json`
 /// (recettes, ingrédients, enseignes, catalogues) et les met à disposition par identifiant.
@@ -26,34 +26,64 @@ class DepotDonnees implements Referentiel {
   /// Base de connaissances de l'agent IA local (agent_ia.json).
   Map<String, dynamic> get connaissancesAgent => _connaissancesAgent;
 
-  static Future<DepotDonnees> charger({AssetBundle? bundle}) async {
-    final b = bundle ?? rootBundle;
-    Future<dynamic> lire(String nom) async => jsonDecode(await b.loadString('assets/donnees/$nom'));
-
-    final d = DepotDonnees._();
-    for (final j in await lire('ingredients.json') as List) {
-      final i = Ingredient.depuisJson(j as Map<String, dynamic>);
+  /// Charge les données communes depuis [source] (par défaut : les fichiers de l'application).
+  /// Une recette ou un produit illisible (ingrédient inconnu) est ignoré, sans bloquer le reste.
+  static Future<DepotDonnees> charger({AssetBundle? bundle, SourceDonnees? source}) async {
+    final donnees = await (source ?? SourceFichiers(bundle: bundle)).charger();
+    final d = DepotDonnees._().._connaissancesAgent = _savoir(donnees);
+    for (final j in donnees.ingredients.values) {
+      final i = Ingredient.depuisJson(j);
       d._ingredients[i.id] = i;
     }
-    for (final j in await lire('recettes.json') as List) {
-      final r = Recette.depuisJson(j as Map<String, dynamic>, d);
-      d._recettes[r.id] = r;
+    for (final j in donnees.recettes.values) {
+      if (j['statut'] == 'retiree') continue;
+      try {
+        final r = Recette.depuisJson(j, d);
+        d._recettes[r.id] = r;
+      } on Object {
+        continue;
+      }
     }
-    final catalogues = await lire('catalogues.json') as Map<String, dynamic>;
-    for (final j in await lire('enseignes.json') as List) {
-      final e = j as Map<String, dynamic>;
+    for (final e in donnees.enseignes.values) {
       final id = e['id'] as String;
       d._enseignes[id] = Enseigne(
         id: id,
         nom: e['nom'] as String,
         siteWeb: e['siteWeb'] as String,
-        livraisonDisponible: e['livraisonDisponible'] as bool,
+        livraisonDisponible: e['livraisonDisponible'] as bool? ?? false,
         description: e['description'] as String? ?? '',
-        catalogue: Catalogue.depuisJson(catalogues[id] as Map<String, dynamic>, d),
+        catalogue: _catalogue(donnees.catalogues[id], d),
       );
     }
-    d._connaissancesAgent = await lire('agent_ia.json') as Map<String, dynamic>;
     return d;
+  }
+
+  static Catalogue _catalogue(Map<String, dynamic>? j, Referentiel r) {
+    final produits = <Produit>[];
+    for (final p in (j?['produits'] as List? ?? const [])) {
+      try {
+        produits.add(Produit.depuisJson(p as Map<String, dynamic>, r));
+      } on Object {
+        continue; // ingrédient inconnu ou conditionnement illisible
+      }
+    }
+    return Catalogue(dateMiseAJour: DateTime.tryParse(j?['dateMiseAJour'] as String? ?? '') ?? DateTime(2026), produits: produits);
+  }
+
+  /// Connaissances de l'agent local : le fichier agent_ia.json, complété par les champs
+  /// des recettes ajoutées en ligne (types de repas, méthodes sans appareil, ingrédient local).
+  static Map<String, dynamic> _savoir(DonneesCommunes donnees) {
+    final savoir = {...donnees.connaissancesAgent};
+    for (final cle in ['typesDeRepas', 'methodes', 'ingredientsLocaux']) {
+      savoir[cle] = {...?savoir[cle] as Map<String, dynamic>?};
+    }
+    for (final r in donnees.recettes.values) {
+      final id = r['id'] as String;
+      if (r['typesRepas'] case final List<dynamic> t) (savoir['typesDeRepas'] as Map<String, dynamic>)[id] = t;
+      if (r['methodes'] case final Map<String, dynamic> m) (savoir['methodes'] as Map<String, dynamic>)[id] = m;
+      if (r['ingredientLocal'] case final String l) (savoir['ingredientsLocaux'] as Map<String, dynamic>)[id] = l;
+    }
+    return savoir;
   }
 
   @override

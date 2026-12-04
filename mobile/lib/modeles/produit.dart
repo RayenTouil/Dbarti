@@ -11,12 +11,14 @@ class Produit {
     required double prixDT,
     required String rayon,
     required Ingredient ingredient,
+    String? photoUrl,
   })  : _reference = reference,
         _libelle = libelle,
         _conditionnement = conditionnement,
         _prixDT = prixDT,
         _rayon = rayon,
-        _ingredient = ingredient;
+        _ingredient = ingredient,
+        _photoUrl = photoUrl;
 
   final String _reference;
   final String _libelle;
@@ -24,6 +26,7 @@ class Produit {
   final double _prixDT;
   final String _rayon;
   final Ingredient _ingredient;
+  final String? _photoUrl;
 
   String get reference => _reference;
   String get libelle => _libelle;
@@ -31,6 +34,9 @@ class Produit {
   double get prixDT => _prixDT;
   String get rayon => _rayon;
   Ingredient get ingredient => _ingredient;
+
+  /// Photo du produit sur le site de l'enseigne (lien, l'image n'est pas copiée).
+  String? get photoUrl => _photoUrl;
 
   /// Contenu d'un conditionnement, dans l'unité des recettes : « 1 kg » → 1000 g.
   ({double quantite, String unite}) get contenu => contenuDuConditionnement(_conditionnement);
@@ -42,6 +48,7 @@ class Produit {
         prixDT: (j['prixDT'] as num).toDouble(),
         rayon: j['rayon'] as String,
         ingredient: r.ingredient(j['ingredient'] as String),
+        photoUrl: j['photoUrl'] as String?,
       );
 
   Map<String, dynamic> versJson() => {
@@ -51,6 +58,7 @@ class Produit {
         'prixDT': _prixDT,
         'rayon': _rayon,
         'ingredient': _ingredient.id,
+        if (_photoUrl != null) 'photoUrl': _photoUrl,
       };
 }
 

@@ -20,6 +20,9 @@ abstract class BaseDeDonnees {
   static const listes = 'listes';
   static const achats = 'achats';
   static const catalogues = 'catalogues';
+
+  /// Copie locale des recettes, ingrédients et prix lus en ligne.
+  static const referentiel = 'referentiel';
 }
 
 /// Implémentation de l'application : Hive (fichiers locaux, sans serveur).
@@ -39,6 +42,7 @@ class BaseDeDonneesHive implements BaseDeDonnees {
       BaseDeDonnees.listes,
       BaseDeDonnees.achats,
       BaseDeDonnees.catalogues,
+      BaseDeDonnees.referentiel,
     ]) {
       boites[nom] = await Hive.openBox<String>(nom);
     }
