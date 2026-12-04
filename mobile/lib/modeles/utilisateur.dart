@@ -1,12 +1,12 @@
 import '../outils/horloge.dart';
-import '../outils/securite.dart';
+import '../outils/securite.dart' show nouvelIdentifiant;
 import '../outils/validation.dart';
 import 'planning_semaine.dart';
 import 'profil_nutritionnel.dart';
 import 'referentiel.dart';
 
-/// Utilisateur — le compte. Le mot de passe n'est jamais stocké en clair :
-/// seule son empreinte salée (PBKDF2) est gardée dans motDePasseHache.
+/// Utilisateur — le compte. Le mot de passe est confié au service d'identité (Firebase) :
+/// il n'est jamais enregistré avec le compte.
 /// Compositions : « possède » 1 ◆— 0..1 ProfilNutritionnel ; « génère » 1 ◆— 0..* PlanningSemaine.
 class Utilisateur {
   Utilisateur({required bool consentementSante, String? id})
@@ -16,7 +16,6 @@ class Utilisateur {
   final String _id;
   String _nomComplet = '';
   String _email = '';
-  String _motDePasseHache = '';
   DateTime _dateInscription = maintenant();
   final bool _consentementSante;
   ProfilNutritionnel? _profil;
@@ -26,7 +25,6 @@ class Utilisateur {
   String get id => _id;
   String get nomComplet => _nomComplet;
   String get email => _email;
-  String get motDePasseHache => _motDePasseHache;
   DateTime get dateInscription => _dateInscription;
   bool get consentementSante => _consentementSante;
   ProfilNutritionnel? get profil => _profil;
@@ -57,23 +55,25 @@ class Utilisateur {
   void oublierPlannings() => _plannings.clear();
 
   /// Remplit le compte. Faux si le nom, l'e-mail ou le mot de passe ne respecte pas les règles.
+  /// Le mot de passe est seulement vérifié ici ; il n'est pas gardé.
   bool creerCompte(String nom, String email, String motDePasse) {
     if (erreurNom(nom) != null || erreurEmail(email) != null || erreurMotDePasse(motDePasse) != null) {
       return false;
     }
     if (!_consentementSante) return false;
-    _nomComplet = nom.trim();
-    _email = email.trim().toLowerCase();
-    _motDePasseHache = hacherMotDePasse(motDePasse);
+    remplir(nom, email);
     _dateInscription = maintenant();
     return true;
   }
 
-  /// Vrai si l'e-mail et le mot de passe correspondent au compte.
-  bool seConnecter(String email, String motDePasse) {
-    _connecte = email.trim().toLowerCase() == _email && verifierMotDePasse(motDePasse, _motDePasseHache);
-    return _connecte;
+  /// Nom et adresse, sans vérification (compte retrouvé sans ses données).
+  void remplir(String nom, String email) {
+    _nomComplet = nom.trim();
+    _email = email.trim().toLowerCase();
   }
+
+  /// Le service d'identité a accepté l'e-mail et le mot de passe.
+  void seConnecter() => _connecte = true;
 
   void seDeconnecter() => _connecte = false;
 
@@ -89,7 +89,6 @@ class Utilisateur {
     final u = Utilisateur(consentementSante: j['consentementSante'] as bool, id: j['id'] as String)
       .._nomComplet = j['nomComplet'] as String
       .._email = j['email'] as String
-      .._motDePasseHache = j['motDePasseHache'] as String
       .._dateInscription = DateTime.parse(j['dateInscription'] as String)
       .._profil = j['profil'] == null
           ? null
@@ -102,7 +101,6 @@ class Utilisateur {
         'id': _id,
         'nomComplet': _nomComplet,
         'email': _email,
-        'motDePasseHache': _motDePasseHache,
         'dateInscription': _dateInscription.toIso8601String(),
         'consentementSante': _consentementSante,
         'profil': _profil?.versJson(),

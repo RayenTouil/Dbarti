@@ -1,3 +1,4 @@
+import 'package:dbarti/externes/identite.dart';
 import 'package:dbarti/modeles/enumerations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -75,13 +76,14 @@ void main() {
     });
 
     test('au démarrage, une semaine enregistrée qui n’est plus sûre est corrigée', () async {
-      final d = await preparer();
+      final identite = IdentiteMemoire();
+      final d = await preparer(identite: identite);
       final u = await inscrireYasmine(d);
       await d.planning.genererSemaine(u);
       u.profil!.allergies = [Allergene.gluten]; // comme un planning enregistré par l'ancienne version
       await d.auth.enregistrer(u);
 
-      final d2 = await preparer(base: d.base);
+      final d2 = await preparer(base: d.base, identite: identite);
       final repas = d2.planning.planning!.repas;
       expect(repas.where((r) => r.recette.contientAllergene([Allergene.gluten])), isEmpty);
     });

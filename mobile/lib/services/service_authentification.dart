@@ -1,20 +1,22 @@
 import 'package:flutter/foundation.dart';
 
 import '../donnees/base_de_donnees.dart';
+import '../externes/identite.dart';
 import '../modeles/catalogue.dart';
 import '../modeles/planning_semaine.dart';
 import '../modeles/referentiel.dart';
 import '../modeles/utilisateur.dart';
+import '../outils/validation.dart';
 
 /// «contrôleur» ServiceAuthentification — cas « Créer un compte » et « S'authentifier » (séquence 1).
+/// Le mot de passe est confié au service d'identité (Firebase) ; la base ne garde que le compte et le profil.
 class ServiceAuthentification extends ChangeNotifier {
-  ServiceAuthentification(this._base, this._referentiel);
+  ServiceAuthentification(this._base, this._referentiel, this._identite);
 
   final BaseDeDonnees _base;
   final Referentiel _referentiel;
+  final Identite _identite;
   Utilisateur? _courant;
-
-  static const _cleSession = 'session';
 
   Utilisateur? get utilisateurCourant => _courant;
 
@@ -24,49 +26,55 @@ class ServiceAuthentification extends ChangeNotifier {
     if (!consentement) {
       throw ErreurAuthentification('Cochez la case pour accepter l’utilisation de vos données de santé.');
     }
-    if (await _chercher(email) != null) {
-      throw ErreurAuthentification('Un compte existe déjà avec cette adresse. Connectez-vous.');
-    }
-    final u = Utilisateur(consentementSante: consentement);
-    if (!u.creerCompte(nom, email, motDePasse)) {
+    final adresse = _normaliser(email);
+    final verifie = Utilisateur(consentementSante: true);
+    if (!verifie.creerCompte(nom, adresse, motDePasse)) {
       throw ErreurAuthentification('Vérifiez votre nom, votre adresse e-mail et votre mot de passe.');
     }
-    u.seConnecter(email, motDePasse);
+    final uid = await _appeler(() => _identite.creerCompte(adresse, motDePasse));
+    final u = Utilisateur(consentementSante: true, id: uid)..creerCompte(nom, adresse, motDePasse);
+    u.seConnecter();
     await enregistrer(u);
-    await _base.definirReglage(_cleSession, u.id);
     _courant = u;
     notifyListeners();
     return u;
   }
 
-  /// Séquence 1, messages 5 à 13 : cherche le compte, puis l'utilisateur vérifie le mot de passe.
-  /// Renvoie null si les identifiants sont incorrects.
+  /// Séquence 1, messages 5 à 13. Renvoie null si les identifiants sont incorrects.
   Future<Utilisateur?> connecter(String email, String motDePasse) async {
-    final u = await _chercher(email); // 6-7 : chercher(email)
-    if (u == null || !u.seConnecter(email, motDePasse)) return null; // 8-9 : seConnecter, résultat
-    await _base.definirReglage(_cleSession, u.id);
+    final uid = await _appeler(() => _identite.connecter(_normaliser(email), motDePasse));
+    if (uid == null) return null; // 13 : « E-mail ou mot de passe incorrect »
+    // Compte connu de l'identité mais sans données (supprimées) : il refait le questionnaire.
+    final adresse = _normaliser(email);
+    final u = await _charger(uid) ?? (Utilisateur(consentementSante: true, id: uid)..remplir(adresse.split('@').first, adresse));
+    u.seConnecter();
     _courant = u;
     notifyListeners();
     return u; // 10 : utilisateur (et profilComplet via u.profil?.estComplet())
   }
 
-  /// Au démarrage : reprend la session enregistrée, s'il y en a une.
+  /// Au démarrage : reprend le compte resté connecté sur ce téléphone.
   Future<Utilisateur?> restaurerSession() async {
-    final id = await _base.reglage(_cleSession);
-    if (id == null) return null;
-    final j = await _base.lire(BaseDeDonnees.utilisateurs, id);
-    if (j == null) return null;
-    final u = Utilisateur.depuisJson(j, _referentiel);
-    await _chargerPlannings(u);
-    _courant = u;
+    final uid = _identite.uidCourant;
+    if (uid == null) return null;
+    _courant = await _charger(uid);
+    _courant?.seConnecter();
     notifyListeners();
-    return u;
+    return _courant;
+  }
+
+  /// « Mot de passe oublié » : envoie un lien, sans dire si l'adresse a un compte.
+  Future<void> reinitialiserMotDePasse(String email) async {
+    final adresse = _normaliser(email);
+    final erreur = erreurEmail(adresse);
+    if (erreur != null) throw ErreurAuthentification(erreur);
+    await _appeler(() => _identite.envoyerLienMotDePasse(adresse));
   }
 
   void seDeconnecter() {
     _courant?.seDeconnecter();
     _courant = null;
-    _base.definirReglage(_cleSession, null);
+    _identite.deconnecter();
     notifyListeners();
   }
 
@@ -74,12 +82,11 @@ class ServiceAuthentification extends ChangeNotifier {
   Future<void> supprimerCompte() async {
     final u = _courant;
     if (u == null) return;
+    for (final boite in [BaseDeDonnees.plannings, BaseDeDonnees.listes, BaseDeDonnees.achats, BaseDeDonnees.utilisateurs]) {
+      await _base.supprimer(boite, u.id);
+    }
+    await _appeler(_identite.supprimerCompte);
     u.supprimerCompte();
-    await _base.supprimer(BaseDeDonnees.utilisateurs, u.id);
-    await _base.supprimer(BaseDeDonnees.plannings, u.id);
-    await _base.supprimer(BaseDeDonnees.listes, u.id);
-    await _base.supprimer(BaseDeDonnees.achats, u.id);
-    await _base.definirReglage(_cleSession, null);
     _courant = null;
     notifyListeners();
   }
@@ -93,26 +100,32 @@ class ServiceAuthentification extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<Utilisateur?> _chercher(String email) async {
-    final cherche = email.trim().toLowerCase();
-    for (final j in await _base.lireTout(BaseDeDonnees.utilisateurs)) {
-      if (j['email'] == cherche) {
-        final u = Utilisateur.depuisJson(j, _referentiel);
-        await _chargerPlannings(u);
-        return u;
+  Future<Utilisateur?> _charger(String uid) async {
+    final j = await _base.lire(BaseDeDonnees.utilisateurs, uid);
+    if (j == null) return null;
+    final u = Utilisateur.depuisJson(j, _referentiel);
+    final p = await _base.lire(BaseDeDonnees.plannings, uid);
+    final Catalogue? catalogue = u.profil?.enseigne?.catalogue;
+    final plannings = <PlanningSemaine>[];
+    for (final x in (p?['plannings'] as List?) ?? const []) {
+      try {
+        plannings.add(PlanningSemaine.depuisJson(x as Map<String, dynamic>, _referentiel, catalogue: catalogue));
+      } on ArgumentError {
+        // Une recette retirée de la base : ce planning ne peut plus être relu.
       }
     }
-    return null;
+    u.restaurerPlannings(plannings);
+    return u;
   }
 
-  Future<void> _chargerPlannings(Utilisateur u) async {
-    final j = await _base.lire(BaseDeDonnees.plannings, u.id);
-    if (j == null) return;
-    final Catalogue? catalogue = u.profil?.enseigne?.catalogue;
-    u.restaurerPlannings([
-      for (final p in j['plannings'] as List)
-        PlanningSemaine.depuisJson(p as Map<String, dynamic>, _referentiel, catalogue: catalogue),
-    ]);
+  static String _normaliser(String email) => email.trim().toLowerCase();
+
+  static Future<T> _appeler<T>(Future<T> Function() f) async {
+    try {
+      return await f();
+    } on ErreurIdentite catch (e) {
+      throw ErreurAuthentification(e.message);
+    }
   }
 }
 

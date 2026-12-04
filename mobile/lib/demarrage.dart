@@ -5,6 +5,7 @@ import 'donnees/depot_donnees.dart';
 import 'externes/agent_ia.dart';
 import 'externes/agent_ia_claude.dart';
 import 'externes/agent_ia_local.dart';
+import 'externes/identite.dart';
 import 'externes/outil_collecte.dart';
 import 'externes/service_livraison_enseigne.dart';
 import 'modeles/catalogue.dart';
@@ -37,6 +38,7 @@ class Dependances {
   static Future<Dependances> creer({
     required BaseDeDonnees base,
     AgentIA? agent,
+    Identite? identite,
     AssetBundle? bundle,
     bool collecter = true,
   }) async {
@@ -56,7 +58,7 @@ class Dependances {
       );
     }
 
-    final auth = ServiceAuthentification(base, depot);
+    final auth = ServiceAuthentification(base, depot, identite ?? IdentiteMemoire());
     final livraison = ServiceLivraisonEnseigneLocal(
       () => auth.utilisateurCourant?.profil?.enseigne?.siteWeb ?? depot.enseignes.first.siteWeb,
     );
