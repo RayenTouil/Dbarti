@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// Règles de sécurité de Dbarti.
+// - Recettes, ingrédients, enseignes et prix : tout le monde peut lire (même sans compte),
+//   personne ne peut écrire depuis l'application. Seules les tâches du serveur écrivent
+//   (Admin SDK, qui ne passe pas par ces règles).
+// - Un compte ne lit et n'écrit que ses propres données.
+// - Tout le reste (produits_carrefour, quotas) : interdit à l'application.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function estLeCompte(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /recettes/{id} {
+      allow read: if true;
+    }
+    match /ingredients/{id} {
+      allow read: if true;
+    }
+    match /enseignes/{id} {
+      allow read: if true;
+    }
+    match /catalogues/{enseigne} {
+      allow read: if true;
+      match /produits/{reference} {
+        allow read: if true;
+      }
+    }
+
+    match /utilisateurs/{uid} {
+      allow read, delete: if estLeCompte(uid);
+      allow create, update: if estLeCompte(uid)
+        && request.resource.data.id == uid
+        && request.resource.data.keys().hasOnly(['id', 'nomComplet', 'email', 'dateInscription', 'consentementSante', 'profil'])
+        && request.resource.data.consentementSante == true;
+
+      match /donnees/{boite} {
+        allow read, delete: if estLeCompte(uid);
+        allow write: if estLeCompte(uid)
+          && boite in ['plannings', 'listes', 'achats']
+          && request.resource.size() < 1000000;
+      }
+    }
+  }
+}

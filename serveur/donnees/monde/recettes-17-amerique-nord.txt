@@ -1,0 +1,104 @@
+# États-Unis et Canada
+Pancakes | AM | pd | 25 | 4 | pl,po | États-Unis | pancakes
+farine 200 g, lait 300 ml, oeuf 2 p, sucre 30 g, levure 10 g, beurre 30 g, miel 40 g
+Mélangez farine, sucre et levure. | Ajoutez lait, œufs et beurre fondu. | Faites cuire des petites crêpes épaisses. {3} | Servez avec le miel.
+
+Pancakes à la banane et à l’avoine | AM | pd | 15 | 2 | mx,po | États-Unis | banana oat pancakes
+banane 2 p, oeuf 2 p, avoine 80 g, lait 80 ml, miel 15 g
+Mixez tous les ingrédients. | Faites cuire des petites crêpes. {3} | Servez chaud avec le miel.
+
+Œufs brouillés et toasts | AM | pd | 10 | 2 | pl,po | États-Unis | scrambled eggs toast
+oeuf 4 p, beurre 15 g, pain-mie 4 p, tomate 1 p
+Faites griller le pain. {3} | Brouillez doucement les œufs dans le beurre. {4} | Servez sur les toasts. | Ajoutez la tomate en tranches.
+
+Toast à l’avocat et œuf | AM | pd | 15 | 2 | pl,ca | États-Unis | avocado toast
+pain-complet 4 p, avocat 1 p, oeuf 2 p, citron 0.5 p, piment-poudre 1 g
+Faites griller le pain. {3} | Écrasez l’avocat avec le citron. | Faites pocher les œufs. {4} | Montez et saupoudrez de piment.
+
+Overnight oats aux fruits rouges | AM | pd | 5 | 2 | pl | États-Unis | overnight oats
+avoine 100 g, lait 250 ml, yaourt 1 pot, chia 20 g, fraise 150 g, miel 20 g
+Mélangez avoine, lait, yaourt et chia le soir. | Laissez au frais toute la nuit. | Ajoutez les fraises et le miel le matin.
+
+Muffins aux fraises | AM | pd | 35 | 6 | fo | États-Unis | strawberry muffins
+farine 250 g, sucre 120 g, oeuf 2 p, lait 150 ml, huile-tournesol 80 ml, levure 10 g, fraise 150 g
+Mélangez les ingrédients secs. | Ajoutez œufs, lait et huile sans trop mélanger. | Ajoutez les fraises. | Faites cuire au four à 190 °C. {22}
+
+Smoothie banane et beurre de cacahuète | AM | pd | 5 | 2 | mx | États-Unis | peanut butter smoothie
+banane 2 p, beurre-cacahuete 40 g, lait 400 ml, avoine 30 g
+Mixez tous les ingrédients. | Servez frais.
+
+Burger maison | AM | dj,di | 30 | 4 | po | États-Unis | hamburger
+pain-burger 4 p, viande-hachee 500 g, cheddar 80 g, laitue 0.5 p, tomate 2 p, oignon 1 p, ketchup 40 g, pomme-de-terre 4 p
+Faites cuire des frites au four ou à la poêle. {25} | Formez et faites cuire les steaks. {6} | Ajoutez le fromage pour le faire fondre. {1} | Garnissez les pains.
+
+Burger de pois chiches | AM | dj,di | 30 | 4 | mx,po | États-Unis | chickpea burger
+pain-burger 4 p, pois-chiche 400 g, oignon 1 p, chapelure 50 g, cumin 3 g, laitue 0.5 p, tomate 2 p, huile-tournesol 30 ml
+Mixez pois chiches, oignon, chapelure et cumin. | Formez des galettes. | Faites-les dorer. {8} | Garnissez les pains avec salade et tomate.
+
+Poulet frit croustillant | AM | dj,di | 45 | 4 | pl,po | États-Unis | fried chicken
+cuisse-poulet 4 p, lait 200 ml, farine 150 g, paprika 5 g, ail 2 p, huile-tournesol 120 ml, chou 0.25 p, mayonnaise 40 g
+Faites tremper le poulet dans le lait. {20} | Enrobez-le de farine épicée. | Faites-le frire. {15} | Servez avec une salade de chou à la mayonnaise.
+
+Mac and cheese | AM | dj,di | 35 | 4 | pl,ca,fo | États-Unis | mac and cheese
+macaroni 350 g, cheddar 200 g, lait 500 ml, beurre 40 g, farine 40 g
+Faites cuire les pâtes. {9} | Préparez une béchamel. {8} | Ajoutez le fromage. | Mélangez et faites gratiner. {15}
+
+Chili végétarien aux haricots | AM | dj,di | 45 | 4 | pl,ca | États-Unis | vegetarian chili
+haricots-rouges 400 g, haricots-noirs 400 g, tomate-concassee 400 g, poivron 2 p, oignon 1 p, mais 150 g, cumin 5 g, piment-poudre 4 g
+Faites revenir oignon et poivrons. {6} | Ajoutez tomates, haricots, maïs et épices. {30} | Rectifiez l’assaisonnement. | Servez chaud.
+
+Soupe de poulet aux nouilles | AM | dj,di | 45 | 4 | pl,ca | États-Unis | chicken noodle soup
+poulet 400 g, carotte 2 p, celeri 2 p, oignon 1 p, nouilles 150 g, persil 15 g
+Faites cuire le poulet et les légumes dans 2 L d’eau. {30} | Effilochez le poulet. | Ajoutez les nouilles. {6} | Parsemez de persil.
+
+Clam chowder aux moules | AM | dj,di | 40 | 4 | pl,ca | États-Unis | chowder
+moule 800 g, pomme-de-terre 3 p, oignon 1 p, celeri 2 p, lait 400 ml, creme 100 g, beurre 30 g, farine 25 g
+Faites ouvrir les moules et décortiquez-les. {6} | Faites revenir oignon et céleri dans le beurre, ajoutez la farine. {5} | Ajoutez pommes de terre, lait et jus des moules. {20} | Ajoutez moules et crème.
+
+Salade César au poulet | AM | dj,di | 25 | 4 | po | États-Unis | caesar salad
+laitue 2 p, poulet 400 g, pain-mie 3 p, parmesan 50 g, mayonnaise 60 g, citron 1 p, anchois 20 g
+Faites griller le poulet. {10} | Faites dorer le pain en croûtons. {5} | Mélangez mayonnaise, citron, anchois et parmesan. | Assemblez la salade.
+
+Cobb salad | AM | dj,di | 25 | 4 | pl,po | États-Unis | cobb salad
+laitue 2 p, poulet 400 g, oeuf 4 p, avocat 1 p, tomate 2 p, cheddar 80 g, vinaigre 20 ml, huile-olive 40 ml
+Faites cuire poulet et œufs. {12} | Coupez tous les ingrédients. | Disposez-les en rangées sur la salade. | Assaisonnez.
+
+Patates douces rôties et haricots noirs | AM | dj,di | 40 | 4 | fo | États-Unis | sweet potato black bean bowl
+patate-douce 3 p, haricots-noirs 400 g, avocat 1 p, mais 150 g, cumin 3 g, citron-vert 1 p, huile-olive 30 ml
+Faites rôtir les patates douces en cubes. {30} | Chauffez haricots et maïs. {5} | Montez les bols. | Ajoutez avocat et citron vert.
+
+Pain de viande | AM | dj,di | 70 | 6 | fo | États-Unis | meatloaf
+viande-hachee 800 g, oignon 1 p, oeuf 2 p, chapelure 60 g, ketchup 80 g, pomme-de-terre 6 p
+Mélangez viande, oignon, œufs et chapelure. | Formez un pain dans un moule et couvrez de ketchup. | Faites cuire au four à 180 °C. {55} | Servez avec des pommes de terre.
+
+Wraps de dinde et crudités | AM | dj | 15 | 4 | pl | États-Unis | turkey wrap
+tortilla 4 p, dinde 300 g, laitue 0.5 p, tomate 2 p, fromage-frais 80 g, carotte 1 p
+Tartinez les tortillas de fromage frais. | Ajoutez dinde et crudités. | Roulez serré. | Coupez en deux.
+
+Jambalaya | AM | dj,di | 50 | 4 | pl,ca | États-Unis | jambalaya
+riz 300 g, poulet 300 g, crevette 200 g, merguez 3 p, poivron 1 p, oignon 1 p, celeri 2 p, tomate-concassee 400 g, paprika 4 g
+Faites dorer poulet et merguez. {8} | Ajoutez légumes et paprika. {6} | Ajoutez riz, tomates et eau. {20} | Ajoutez les crevettes. {5}
+
+Gumbo au poulet | AM | dj,di | 70 | 4 | pl,ca | États-Unis | gumbo
+poulet 500 g, gombo 300 g, poivron 1 p, oignon 1 p, celeri 2 p, farine 40 g, huile-tournesol 40 ml, riz 300 g
+Préparez un roux foncé avec farine et huile. {12} | Ajoutez légumes et poulet. {8} | Ajoutez eau et gombos. {35} | Servez avec le riz.
+
+Cookies aux pépites de chocolat | AM | pd | 30 | 8 | fo | États-Unis | chocolate chip cookies
+farine 250 g, beurre 120 g, sucre 150 g, oeuf 1 p, chocolat-noir 120 g, levure 5 g
+Mélangez beurre et sucre, ajoutez l’œuf. | Ajoutez farine, levure et chocolat. | Formez des boules. | Faites cuire au four à 180 °C. {11}
+
+Granola maison | AM | pd | 35 | 6 | fo | États-Unis | granola
+avoine 300 g, miel 80 g, amande 80 g, huile-tournesol 40 ml, raisin-sec 60 g, yaourt 6 pot
+Mélangez avoine, amandes, miel et huile. | Étalez sur une plaque. | Faites dorer au four à 160 °C en remuant. {25} | Ajoutez les raisins et servez avec le yaourt.
+
+Poutine | AM | dj,di | 40 | 4 | pl,ca,po | Canada | poutine
+pomme-de-terre 6 p, halloumi 200 g, bouillon 2 p, farine 30 g, beurre 30 g, huile-tournesol 80 ml
+Faites dorer les frites. {20} | Préparez une sauce avec beurre, farine et bouillon. {8} | Ajoutez le fromage en dés sur les frites. | Versez la sauce chaude.
+
+Soupe aux pois du Québec | AM | dj,di | 90 | 6 | pl,ca | Canada | pea soup
+pois-casses 400 g, carotte 2 p, oignon 1 p, celeri 2 p, laurier 1 g, dinde 150 g
+Mettez pois, légumes et laurier dans 2,5 L d’eau. | Laissez cuire. {75} | Ajoutez la dinde en dés. {5} | Servez épais.
+
+Pain aux bananes | AM | pd | 70 | 8 | fo | États-Unis | banana bread
+banane 3 p, farine 250 g, sucre 100 g, oeuf 2 p, beurre 80 g, levure 8 g, noix 50 g
+Écrasez les bananes. | Ajoutez œufs, sucre, beurre fondu, farine, levure et noix. | Versez dans un moule. | Faites cuire au four à 175 °C. {55}

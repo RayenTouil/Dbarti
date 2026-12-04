@@ -1,0 +1,100 @@
+# France (suite), Belgique, Suisse, Europe du Nord et de l’Est
+Poulet basquaise | FR | dj,di | 60 | 4 | pl,ca | France | chicken basquaise
+cuisse-poulet 4 p, poivron 3 p, tomate 4 p, oignon 1 p, ail 2 p, paprika 3 g, huile-olive 30 ml, riz 300 g
+Faites dorer le poulet. {10} | Ajoutez oignon, poivrons et ail. {8} | Ajoutez tomates et paprika. {35} | Servez avec le riz.
+
+Poulet à la crème et aux champignons | FR | dj,di | 35 | 4 | po | France | chicken cream mushrooms
+poulet 600 g, champignon 300 g, creme 200 g, oignon 1 p, beurre 20 g, riz 300 g
+Faites dorer le poulet en morceaux. {10} | Ajoutez oignon et champignons. {8} | Ajoutez la crème. {6} | Servez avec le riz.
+
+Steak haché et purée | FR | dj,di | 35 | 4 | pl,ca,po | France | steak mash
+viande-hachee 500 g, pomme-de-terre 6 p, lait 200 ml, beurre 30 g, haricot-vert 300 g
+Préparez une purée. {25} | Faites cuire les haricots verts. {10} | Formez et faites cuire les steaks. {6} | Servez ensemble.
+
+Parmentier de patate douce aux lentilles | FR | dj,di | 60 | 4 | pl,ca,fo | France | sweet potato lentil pie
+patate-douce 3 p, lentilles-vertes 200 g, carotte 2 p, oignon 1 p, concentre-tomate 30 g, huile-olive 30 ml
+Faites cuire les lentilles avec carottes, oignon et concentré. {25} | Préparez une purée de patates douces. {20} | Montez lentilles puis purée dans un plat. | Faites dorer au four. {15}
+
+Flamiche aux poireaux | FR | dj,di | 60 | 6 | po,fo | France | leek tart
+pate-feuilletee 1 p, poireau 4 p, oeuf 3 p, creme 200 g, beurre 30 g
+Faites fondre les poireaux dans le beurre. {15} | Mélangez avec œufs et crème. | Garnissez la pâte. | Faites cuire au four à 190 °C. {30}
+
+Gougères au fromage | FR | pd,dj | 45 | 6 | ca,fo | France | gougeres
+farine 125 g, beurre 80 g, oeuf 4 p, emmental 100 g
+Faites bouillir 200 ml d’eau avec le beurre, ajoutez la farine et desséchez. {3} | Incorporez les œufs un par un puis le fromage. | Formez des petits tas sur une plaque. | Faites cuire au four à 200 °C. {25}
+
+Tarte aux pommes | FR | pd | 50 | 8 | fo | France | apple tart
+pate-feuilletee 1 p, pomme 5 p, sucre 50 g, beurre 20 g, cannelle 2 g
+Étalez la pâte dans un moule. | Rangez les pommes en fines tranches. | Saupoudrez de sucre et de cannelle, ajoutez le beurre. | Faites cuire au four à 190 °C. {35}
+
+Mousse au chocolat | FR | pd | 20 | 4 | pl | France | chocolate mousse
+chocolat-noir 150 g, oeuf 4 p, sucre 20 g
+Faites fondre le chocolat. | Ajoutez les jaunes. | Incorporez les blancs montés avec le sucre. | Mettez au frais. {180}
+
+Croûtons d’œufs mimosa | FR | dj | 20 | 4 | pl,ca | France | deviled eggs
+oeuf 8 p, mayonnaise 60 g, persil 10 g, laitue 1 p
+Faites cuire les œufs durs. {10} | Mélangez les jaunes avec la mayonnaise. | Garnissez les blancs. | Servez sur la salade.
+
+Carbonnade au bœuf sans bière | FR | dj,di | 150 | 4 | pl,ca | Belgique | carbonnade
+boeuf 800 g, oignon 4 p, pain-mie 2 p, moutarde 30 g, sucre 20 g, thym 2 g, beurre 30 g, bouillon 2 p
+Faites dorer la viande et les oignons. {15} | Ajoutez le bouillon, le sucre et le thym. | Posez dessus le pain tartiné de moutarde. | Laissez mijoter. {120}
+
+Gaufres de Liège simplifiées | FR | pd | 60 | 6 | po | Belgique | waffles
+farine 300 g, lait 200 ml, oeuf 2 p, beurre 100 g, sucre 80 g, levure-boulanger 8 g
+Préparez une pâte avec farine, lait tiède, levure et œufs. | Ajoutez beurre et sucre. | Laissez lever. {30} | Faites cuire dans un gaufrier ou à la poêle. {4}
+
+Rösti | FR | pd,dj,di | 30 | 4 | po | Suisse | rosti
+pomme-de-terre 6 p, oignon 1 p, beurre 40 g, oeuf 4 p
+Râpez les pommes de terre et l’oignon. | Faites-les dorer en galette dans le beurre. {12} | Retournez. {10} | Servez avec un œuf au plat.
+
+Bircher muesli | FR | pd | 10 | 2 | pl | Suisse | bircher muesli
+avoine 100 g, yaourt 2 pot, lait 150 ml, pomme 1 p, noisette 30 g, miel 20 g
+Mélangez flocons, lait et yaourt la veille. | Le matin, râpez la pomme dedans. | Ajoutez les noisettes. | Sucrez avec le miel.
+
+Goulash | FR | dj,di | 120 | 4 | pl,ca | Hongrie | goulash
+boeuf 700 g, oignon 3 p, paprika 12 g, tomate 2 p, poivron 1 p, pomme-de-terre 3 p, carvi 2 g, huile-tournesol 30 ml
+Faites fondre les oignons. {10} | Ajoutez la viande et le paprika. {5} | Ajoutez tomates, poivron et eau. {70} | Ajoutez les pommes de terre. {25}
+
+Pierogi pommes de terre et fromage | FR | dj,di | 70 | 4 | pl,ca,po | Pologne | pierogi
+farine 300 g, oeuf 1 p, pomme-de-terre 4 p, fromage-frais 150 g, oignon 1 p, beurre 30 g
+Préparez une pâte avec farine, œuf et eau. | Mélangez purée, fromage et oignon revenu. | Garnissez des ronds de pâte, fermez en demi-lune. | Faites cuire à l’eau puis dorez au beurre. {6}
+
+Bortsch | FR | dj,di | 60 | 4 | pl,ca | Ukraine | borscht
+betterave 3 p, chou 0.3 p, pomme-de-terre 2 p, carotte 1 p, oignon 1 p, concentre-tomate 30 g, aneth 10 g, creme 100 g
+Faites revenir oignon, carotte et betterave râpées. {10} | Ajoutez eau, pommes de terre et chou. {30} | Ajoutez le concentré. {10} | Servez avec crème et aneth.
+
+Blinis au saumon | FR | pd,dj | 30 | 4 | po | Russie | blini salmon
+farine 150 g, lait 200 ml, oeuf 1 p, levure 5 g, saumon 200 g, creme 100 g, aneth 5 g
+Mélangez farine, lait, œuf et levure. | Faites cuire de petites crêpes épaisses. {3} | Garnissez de crème et de saumon. | Parsemez d’aneth.
+
+Syrniki | FR | pd | 25 | 4 | po | Russie | syrniki
+fromage-frais 400 g, oeuf 1 p, farine 60 g, sucre 30 g, beurre 20 g, confiture 60 g
+Mélangez fromage, œuf, sucre et farine. | Formez des petites galettes. | Faites-les dorer au beurre. {8} | Servez avec la confiture.
+
+Smørrebrød au saumon | FR | dj | 10 | 2 | pl | Danemark | smorrebrod
+pain-complet 4 p, saumon 150 g, fromage-frais 60 g, concombre 0.5 p, aneth 5 g, citron 0.5 p
+Tartinez le pain de fromage frais. | Ajoutez concombre et saumon. | Parsemez d’aneth. | Ajoutez un peu de citron.
+
+Boulettes suédoises | FR | dj,di | 45 | 4 | po | Suède | swedish meatballs
+viande-hachee 500 g, oignon 1 p, chapelure 40 g, oeuf 1 p, creme 150 g, beurre 20 g, pomme-de-terre 6 p
+Mélangez viande, oignon, chapelure et œuf, formez des boulettes. | Faites-les dorer. {10} | Ajoutez la crème et laissez épaissir. {5} | Servez avec des pommes de terre cuites. {20}
+
+Soupe de poisson nordique | FR | dj,di | 35 | 4 | pl,ca | Norvège | fish soup
+saumon 300 g, poisson-blanc 300 g, pomme-de-terre 3 p, carotte 2 p, poireau 1 p, creme 150 g, aneth 5 g
+Faites cuire les légumes dans 1,2 L d’eau. {20} | Ajoutez le poisson en morceaux. {6} | Ajoutez la crème. | Parsemez d’aneth.
+
+Porridge salé aux œufs et épinards | FR | pd | 15 | 2 | pl,ca | Irlande | savory oatmeal
+avoine 100 g, lait 300 ml, epinard 100 g, oeuf 2 p, emmental 30 g
+Faites cuire les flocons dans le lait. {6} | Ajoutez épinards et fromage. | Faites cuire des œufs mollets. {6} | Posez-les sur le porridge.
+
+Stoemp aux carottes | FR | dj,di | 35 | 4 | pl,ca | Belgique | stoemp
+pomme-de-terre 6 p, carotte 4 p, oignon 1 p, beurre 30 g, oeuf 4 p
+Faites cuire pommes de terre et carottes. {25} | Écrasez-les avec le beurre et l’oignon revenu. | Faites cuire des œufs au plat. {4} | Servez ensemble.
+
+Tarte flambée végétarienne | FR | dj,di | 30 | 2 | fo | France | flammkuchen
+pate-pizza 1 p, creme 150 g, oignon 2 p, champignon 150 g, emmental 50 g
+Étalez très finement la pâte. | Couvrez de crème, d’oignons et de champignons émincés. | Ajoutez le fromage. | Faites cuire au four très chaud. {10}
+
+Madeleines | FR | pd | 40 | 8 | fo | France | madeleines
+farine 150 g, sucre 120 g, oeuf 3 p, beurre 120 g, levure 5 g, citron 1 p
+Battez œufs et sucre. | Ajoutez farine, levure, zeste et beurre fondu. | Laissez reposer. {20} | Faites cuire au four à 200 °C. {10}

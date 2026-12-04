@@ -1,0 +1,30 @@
+{
+  "name": "dbarti-serveur",
+  "version": "1.0.0",
+  "description": "Serveur Dbarti (gratuit) : collecte des prix Carrefour et des recettes, avec un modèle libre (Groq ou Ollama).",
+  "main": "lib/taches/semer.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "verifier": "tsc -p tsconfig.json --noEmit && npm test",
+    "semer": "tsx src/taches/semer.ts",
+    "prix": "tsx src/taches/collecte-prix.ts",
+    "recettes:initiales": "tsx src/taches/recettes-initiales.ts",
+    "recettes:du-jour": "tsx src/taches/recettes-du-jour.ts",
+    "photos": "tsx src/taches/photos.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": "22"
+  }
+}

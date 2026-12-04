@@ -24,7 +24,7 @@ Dbarti est une application mobile Android, en français, qui prépare les repas 
 - la **liste de courses** additionne les 21 repas, associe chaque ingrédient à un produit de l'enseigne et affiche le **total en dinars** (3 décimales) et le reste du budget ;
 - les courses se font **en magasin** (itinéraire) ou **en livraison** sur le site de l'enseigne : la liste est copiée, le paiement se fait hors de l'application.
 
-L'application fonctionne **sans clé ni serveur** : tout est stocké sur le téléphone.
+Les comptes et les données passent par **Firebase** (Authentication et Firestore, projet `dbari-8eb19`) : le même compte marche sur plusieurs téléphones, et une copie reste sur le téléphone pour le mode hors ligne. Les recettes et les prix de Carrefour sont mis à jour chaque nuit, gratuitement (voir [serveur/README.md](serveur/README.md)).
 
 > **Données de démonstration.** Les plats, les produits et les prix sont inventés pour la démonstration. Ils ne correspondent pas aux catalogues réels des enseignes. Cette mention figure aussi dans l'application (onglet Profil, rubrique « À propos »).
 
@@ -43,19 +43,19 @@ L'application fonctionne **sans clé ni serveur** : tout est stocké sur le tél
 
 ## Captures
 
-Écrans dessinés par Flutter en 360 × 800 dp, avec le persona de démonstration (étudiante de 21 ans, 60 DT par semaine chez Carrefour, allergique aux arachides, sans four ni mixeur).
+Écrans dessinés par Flutter en 360 × 800 dp, avec une famille de démonstration (4 personnes, 200 DT par semaine chez Carrefour, allergie aux arachides, sans four ni mixeur).
 
 | Bienvenue (01) | Profil nutritionnel (11) | Planning (12) | Remplacer un repas (13) |
 |---|---|---|---|
-| ![01](docs/captures/01_bienvenue.png) | ![11](docs/captures/11_profil_nutritionnel.png) | ![12](docs/captures/12_planning.png) | ![13](docs/captures/13_remplacer_repas.png) |
+| ![01](docs/captures/01_bienvenue.png) | ![11](docs/captures/11_besoin.png) | ![12](docs/captures/12_aujourdhui.png) | ![13](docs/captures/13_remplacer.png) |
 
 | Recette (14) | Mode cuisine (15) | Liste de courses (16) | Faire ses courses (17) |
 |---|---|---|---|
-| ![14](docs/captures/14_recette.png) | ![15](docs/captures/15_mode_cuisine.png) | ![16](docs/captures/16_liste_courses.png) | ![17](docs/captures/17_faire_ses_courses.png) |
+| ![14](docs/captures/14_recette.png) | ![15](docs/captures/15_cuisine.png) | ![16](docs/captures/16_courses.png) | ![17](docs/captures/17_achat.png) |
 
 | Inscription, erreur (02E) | Questionnaire 1/6 (04) | Questionnaire 6/6 (09) | Profil (18) |
 |---|---|---|---|
-| ![02E](docs/captures/02E_inscription_erreur.png) | ![04](docs/captures/04_questionnaire_corps.png) | ![09](docs/captures/09_questionnaire_equipement.png) | ![18](docs/captures/18_profil.png) |
+| ![02E](docs/captures/02E_inscription_erreur.png) | ![04](docs/captures/04_corps.png) | ![09](docs/captures/09_cuisine.png) | ![18](docs/captures/18_profil.png) |
 
 ## Installer l'APK
 
@@ -89,15 +89,16 @@ Régénérer l'icône de l'application (depuis `assets/icone/`) :
 dart run flutter_launcher_icons
 ```
 
-### Agent IA facultatif
+### Agent IA (gratuit)
 
-Par défaut, l'agent IA est **local** (`AgentIALocal`) : des règles et une base de connaissances (`assets/donnees/agent_ia.json`), sans réseau. Une implémentation avec l'API Claude (`AgentIAClaude`) peut être activée pour un essai en local :
+Tout est gratuit : Firebase formule **Spark**, aucune Cloud Function, aucune clé payante.
 
-```bash
-flutter run --dart-define=DBARTI_CLE_IA=votre_cle
-```
-
-Une clé compilée dans un APK peut en être extraite : ne distribuez jamais un APK construit avec une clé. L'APK publié et la CI sont construits sans clé. Dans tous les cas, l'IA choisit seulement parmi les recettes de la base, et le code vérifie chaque recette (allergènes, exclusions, régime, équipement).
+- **La semaine** : Gemini par **Firebase AI Logic**, offre gratuite (aucune clé dans l'application).
+  Le code garde d'abord les recettes permises ; Gemini choisit parmi elles, sans recevoir le nom, l'e-mail
+  ni les allergies ; le téléphone revérifie chaque plat. Si Gemini ne répond pas (limite gratuite, pas d'Internet),
+  le code compose la semaine et l'application le dit.
+- **Les recettes et les prix** : chaque nuit, GitHub Actions lit carrefour.tn et ajoute 5 recettes de Wikibooks,
+  avec un modèle libre (Groq gratuit, ou Ollama sans compte). Voir [serveur/README.md](serveur/README.md).
 
 ## Architecture
 
@@ -108,7 +109,7 @@ lib/
 ├─ modeles/      16 classes métier et 9 énumérations
 ├─ services/     4 contrôleurs : ServiceAuthentification, ServiceProfil, ServicePlanning, ServiceCourses
 ├─ externes/     3 systèmes externes (classes abstraites) : AgentIA, ServiceLivraisonEnseigne, OutilCollecte
-├─ donnees/      BaseDeDonnees (Hive, local) et chargement des données de démonstration
+├─ donnees/      BaseDeDonnees (Firestore + copie Hive), synchronisation des recettes et des prix
 ├─ ecrans/       un fichier par écran (01 à 18, 02E, 17D), numéro en commentaire
 ├─ composants/   éléments réutilisés (boutons, champs, cartes)
 ├─ theme/        charte graphique : couleurs, Poppins et Inter
@@ -127,27 +128,28 @@ assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJo
 | « − » privé | membre préfixé par `_` |
 
 **Diagrammes** (dans [docs/diagrammes](docs/diagrammes)) :
-[cas d'utilisation](docs/diagrammes/cas_utilisation.png) ·
-[classes, vue d'ensemble](docs/diagrammes/classes_vue_ensemble.png) ·
-[classes, diagramme complet](docs/diagrammes/diagramme_classes_complet.png) ·
-[compte et profil](docs/diagrammes/classes_compte_profil.png) ·
-[recettes et planning](docs/diagrammes/classes_recettes_planning.png) ·
-[courses et achat](docs/diagrammes/classes_courses_achat.png) ·
-[services et systèmes externes](docs/diagrammes/classes_services_externes.png)
+[cas d'utilisation](docs/diagrammes/v1/cas_utilisation.png) ·
+[classes, vue d'ensemble](docs/diagrammes/v1/classes_vue_ensemble.png) ·
+[classes, diagramme complet](docs/diagrammes/v1/diagramme_classes_complet.png) ·
+[compte et profil](docs/diagrammes/v1/classes_compte_profil.png) ·
+[recettes et planning](docs/diagrammes/v1/classes_recettes_planning.png) ·
+[courses et achat](docs/diagrammes/v1/classes_courses_achat.png) ·
+[services et systèmes externes](docs/diagrammes/v1/classes_services_externes.png)
 
 **Séquences** :
-[1 S'authentifier](docs/diagrammes/sequence_1_authentification.png) ·
-[2 Questionnaire](docs/diagrammes/sequence_2_questionnaire.png) ·
-[3 Générer le planning](docs/diagrammes/sequence_3_planning.png) ·
-[4 Remplacer un repas](docs/diagrammes/sequence_4_remplacer_repas.png) ·
-[5 Liste de courses](docs/diagrammes/sequence_5_liste_courses.png) ·
-[6 Faire ses courses](docs/diagrammes/sequence_6_faire_courses.png) ·
-[7 Mise à jour du catalogue](docs/diagrammes/sequence_7_catalogue.png)
+[1 S'authentifier](docs/diagrammes/v1/sequence_1_authentification.png) ·
+[2 Questionnaire](docs/diagrammes/v1/sequence_2_questionnaire.png) ·
+[3 Générer le planning](docs/diagrammes/v1/sequence_3_planning.png) ·
+[4 Remplacer un repas](docs/diagrammes/v1/sequence_4_remplacer_repas.png) ·
+[5 Liste de courses](docs/diagrammes/v1/sequence_5_liste_courses.png) ·
+[6 Faire ses courses](docs/diagrammes/v1/sequence_6_faire_courses.png) ·
+[7 Mise à jour du catalogue](docs/diagrammes/v1/sequence_7_catalogue.png)
 
 ### Principes
 
 - **L'IA propose, le code vérifie.** L'agent compose les menus ; `ServicePlanning` retire toute recette qui contient un allergène, un aliment exclu ou qui ne respecte pas le régime, et la remplace. S'il manque un appareil sans méthode de remplacement, la recette est retirée.
-- **Mot de passe** : jamais stocké en clair ; empreinte PBKDF2-HMAC-SHA256 avec un sel aléatoire.
+- **Mot de passe** : confié à Firebase Authentication, jamais enregistré avec le compte. Mot de passe oublié : lien par e-mail.
+- **Données** : les règles Firestore (`firestore.rules`) ne laissent lire un compte qu'à lui-même ; recettes et prix sont en lecture seule.
 - **Catalogue** : l'outil de collecte est simulé par un import JSON local (`assets/donnees/collecte/`), lancé au plus une fois par jour. Aucun scraping. Un catalogue de plus de 7 jours affiche des prix « indicatifs » (cas de Monoprix dans les données de démonstration).
 - **Ergonomie** : les 8 critères de Bastien et Scapin (guidage, charge de travail, contrôle explicite, adaptabilité, gestion des erreurs, homogénéité, signifiance des codes, compatibilité), trois onglets fixes, un seul bouton principal par écran, cibles tactiles d'au moins 48 dp.
 

@@ -1,0 +1,104 @@
+# Tunisie
+Couscous à l’agneau et aux légumes | OR | dj,di | 90 | 4 | pl,ca | Tunisie | lamb couscous
+couscous 400 g, agneau 500 g, carotte 2 p, courgette 2 p, navet 1 p, pois-chiche 200 g, oignon 1 p, concentre-tomate 40 g, harissa 15 g, huile-olive 40 ml
+Faites dorer l’agneau et l’oignon dans l’huile, ajoutez concentré et harissa. {10} | Couvrez d’eau et laissez mijoter. {40} | Ajoutez les légumes et les pois chiches. {25} | Faites gonfler le couscous avec un peu de bouillon et servez avec la sauce.
+
+Couscous au poisson | OR | dj,di | 70 | 4 | pl,ca | Tunisie | fish couscous
+couscous 400 g, loup 2 p, pomme-de-terre 2 p, carotte 2 p, courgette 1 p, oignon 1 p, concentre-tomate 40 g, harissa 15 g, ail 3 p, huile-olive 40 ml, cumin 3 g
+Préparez une sauce rouge avec l’huile, l’oignon, l’ail, le concentré et la harissa. {10} | Ajoutez l’eau et les légumes. {25} | Posez les poissons dans la sauce. {15} | Arrosez le couscous de sauce et servez avec le poisson.
+
+Lablabi | OR | pd,dj,di | 30 | 4 | pl,ca | Tunisie | lablabi
+pois-chiche 600 g, pain-complet 4 p, ail 4 p, cumin 6 g, harissa 20 g, huile-olive 40 ml, citron 1 p, oeuf 4 p
+Chauffez les pois chiches dans leur eau avec l’ail et le cumin. {15} | Pochez les œufs dans le bouillon. {4} | Émiettez le pain dans les bols, versez le bouillon et les pois chiches. | Ajoutez harissa, huile, citron et l’œuf.
+
+Kafteji | OR | dj,di | 40 | 4 | pl,po | Tunisie | kafteji
+pomme-de-terre 3 p, courgette 2 p, poivron 2 p, tomate 3 p, oeuf 4 p, harissa 15 g, carvi 2 g, huile-tournesol 60 ml
+Faites frire séparément pommes de terre, courgettes et poivrons en dés. {20} | Faites cuire les tomates et la harissa. {5} | Ajoutez les œufs et mélangez jusqu’à cuisson. {4} | Hachez le tout grossièrement et assaisonnez au carvi.
+
+Tajine malsouka | OR | dj,di | 60 | 6 | pl,po,fo | Tunisie | tunisian tajine
+oeuf 8 p, poulet 400 g, pomme-de-terre 2 p, fromage-rape 120 g, persil 30 g, oignon 1 p, brick 4 p, huile-olive 30 ml, curcuma 3 g
+Faites revenir le poulet en dés avec l’oignon et le curcuma. {15} | Mélangez avec les pommes de terre cuites, les œufs battus, le fromage et le persil. | Tapissez un moule de brick, versez la préparation. | Faites cuire au four à 180 °C. {30}
+
+Tajine aux épinards | OR | dj,di | 50 | 6 | pl,po,fo | Tunisie | spinach tajine
+oeuf 8 p, epinard 400 g, fromage-rape 120 g, oignon 1 p, pois-chiche 150 g, huile-olive 30 ml, curcuma 2 g
+Faites tomber les épinards avec l’oignon dans l’huile. {10} | Mélangez avec les œufs battus, le fromage et les pois chiches. | Versez dans un moule huilé. | Faites cuire au four à 180 °C. {30}
+
+Brik à l’œuf et au thon | OR | dj,di | 20 | 4 | pl,po | Tunisie | brik egg tuna
+brick 4 p, oeuf 4 p, thon 160 g, persil 20 g, capres 10 g, huile-tournesol 150 ml
+Posez le thon, le persil et les câpres au centre de chaque feuille. | Cassez un œuf dessus et pliez en triangle. | Faites frire chaque brik dans l’huile chaude. {3} | Égouttez et servez avec du citron.
+
+Chorba frik | OR | dj,di | 60 | 4 | pl,ca | Tunisie | chorba soup
+agneau 300 g, boulgour 120 g, oignon 1 p, concentre-tomate 40 g, pois-chiche 150 g, coriandre 20 g, huile-olive 30 ml, citron 1 p
+Faites revenir l’agneau en petits dés avec l’oignon. {10} | Ajoutez le concentré, 1,5 L d’eau et les pois chiches. {30} | Versez le boulgour et laissez cuire. {15} | Servez avec la coriandre et le citron.
+
+Mloukhia au bœuf | OR | dj,di | 150 | 4 | pl,ca | Tunisie | mloukhia
+boeuf 500 g, huile-olive 150 ml, ail 4 p, laurier 1 g, carvi 3 g, pain-complet 4 p
+Faites revenir la poudre de corète (mloukhia, 60 g) dans l’huile en remuant. {15} | Ajoutez l’eau peu à peu puis la viande et l’ail. {30} | Laissez mijoter à couvert en remuant souvent. {90} | Servez avec du pain.
+
+Marqa aux petits pois | OR | dj,di | 60 | 4 | pl,ca | Tunisie | peas stew
+agneau 400 g, petits-pois 500 g, pomme-de-terre 2 p, oignon 1 p, concentre-tomate 40 g, huile-olive 40 ml, carvi 2 g
+Faites revenir la viande et l’oignon. {10} | Ajoutez concentré, carvi et eau. {25} | Ajoutez les petits pois et les pommes de terre. {25} | Servez chaud avec du pain.
+
+Salade tunisienne | OR | dj,di | 15 | 4 | pl | Tunisie | tunisian salad
+tomate 3 p, concombre 1 p, oignon 1 p, poivron 1 p, thon 160 g, oeuf 2 p, olives 50 g, huile-olive 30 ml, citron 1 p
+Faites cuire les œufs durs. {10} | Coupez les légumes en petits dés. | Ajoutez thon, olives et œufs. | Arrosez d’huile et de citron.
+
+Omek houria | OR | dj,di | 30 | 4 | pl,ca | Tunisie | carrot salad
+carotte 6 p, ail 2 p, harissa 10 g, carvi 2 g, huile-olive 30 ml, olives 40 g, oeuf 2 p
+Faites cuire les carottes à l’eau. {20} | Écrasez-les avec l’ail, la harissa et le carvi. | Ajoutez l’huile. | Décorez avec les olives et les œufs durs.
+
+Bsissa | OR | pd | 5 | 2 | pl | Tunisie | bsissa
+farine 80 g, huile-olive 20 ml, sucre 20 g, datte 4 p, amande 20 g
+Mélangez la farine grillée (bsissa) avec l’huile et le sucre. | Ajoutez un peu d’eau pour une pâte souple. | Servez avec les dattes et les amandes.
+
+Assida au miel | OR | pd | 25 | 4 | pl,ca | Tunisie | assida
+farine 200 g, beurre 30 g, miel 60 g
+Faites bouillir 800 ml d’eau. | Versez la farine en pluie en remuant fort. {15} | Versez dans des bols. | Creusez un puits et ajoutez beurre et miel.
+
+Doigts de Fatma au thon | OR | dj,di | 30 | 4 | pl,po | Tunisie | brik rolls
+brick 8 p, thon 160 g, pomme-de-terre 2 p, oeuf 2 p, persil 20 g, huile-tournesol 150 ml
+Écrasez les pommes de terre cuites avec le thon, les œufs et le persil. | Roulez en cigares dans les feuilles de brick. | Faites frire jusqu’à ce qu’ils dorent. {4} | Égouttez sur du papier.
+
+Riz djerbien | OR | dj,di | 60 | 4 | pl,ca | Tunisie | djerba rice
+riz 300 g, poulet 400 g, epinard 200 g, persil 30 g, oignon 1 p, concentre-tomate 30 g, pois-chiche 100 g, huile-olive 40 ml
+Mélangez le riz cru avec le poulet en dés, les herbes et les légumes hachés. | Ajoutez le concentré, l’huile et les épices. | Faites cuire à la vapeur au-dessus d’une casserole d’eau. {50} | Servez chaud.
+
+Mechouia de poivrons et œuf | OR | dj,di | 30 | 4 | pl,po | Tunisie | grilled pepper salad
+poivron 4 p, tomate 3 p, ail 2 p, piment 2 p, oeuf 2 p, thon 80 g, huile-olive 30 ml
+Grillez les poivrons, les piments et les tomates à la poêle. {15} | Épluchez-les et hachez-les avec l’ail. | Ajoutez l’huile. | Servez avec les œufs durs et le thon.
+
+Felfel mahchi | OR | dj,di | 60 | 4 | pl,po,ca | Tunisie | stuffed peppers
+poivron 8 p, viande-hachee 400 g, riz 80 g, oignon 1 p, persil 20 g, concentre-tomate 40 g, huile-olive 30 ml
+Mélangez viande, riz, oignon et persil. | Remplissez les poivrons évidés. | Faites-les dorer puis cuire dans une sauce au concentré. {40} | Servez avec la sauce.
+
+Kammounia | OR | dj,di | 60 | 4 | pl,ca | Tunisie | kammounia
+boeuf 500 g, ail 4 p, cumin 10 g, concentre-tomate 30 g, huile-olive 40 ml, persil 20 g
+Faites revenir la viande avec l’ail. {10} | Ajoutez le cumin, le concentré et de l’eau. | Laissez mijoter. {45} | Servez avec du pain.
+
+Shakshouka aux merguez | OR | dj,di | 30 | 4 | pl,po | Tunisie | shakshuka merguez
+merguez 6 p, tomate 4 p, poivron 2 p, oignon 1 p, oeuf 4 p, harissa 10 g, huile-olive 20 ml
+Faites dorer les merguez. {8} | Ajoutez oignon, poivrons et tomates. {12} | Cassez les œufs dessus et couvrez. {5} | Servez avec du pain.
+
+Salade de fenouil à l’orange | OR | dj,di | 15 | 4 | pl | Tunisie | fennel orange salad
+fenouil 2 p, orange 3 p, olives-noires 40 g, oignon 1 p, huile-olive 30 ml
+Émincez finement le fenouil et l’oignon. | Pelez les oranges à vif et coupez-les en rondelles. | Mélangez avec les olives. | Arrosez d’huile.
+
+Makrouna arbi | OR | dj,di | 40 | 4 | pl,ca | Tunisie | tunisian pasta
+macaroni 400 g, poulet 400 g, oignon 1 p, concentre-tomate 50 g, harissa 15 g, ail 3 p, huile-olive 40 ml
+Faites revenir le poulet, l’oignon et l’ail. {10} | Ajoutez concentré, harissa et 800 ml d’eau. {15} | Versez les pâtes dans la sauce. {12} | Laissez reposer avant de servir.
+
+Soupe de pois chiches au cumin | OR | dj,di | 25 | 4 | pl,ca | Tunisie | chickpea soup
+pois-chiche 500 g, oignon 1 p, ail 3 p, cumin 6 g, tomate 2 p, huile-olive 30 ml, citron 1 p
+Faites revenir oignon et ail dans l’huile. {5} | Ajoutez tomates, pois chiches, cumin et 1 L d’eau. {15} | Mixez la moitié de la soupe pour l’épaissir, ou écrasez-la. | Servez avec du citron.
+
+Bambalouni | OR | pd | 90 | 6 | pl,po | Tunisie | bambalouni
+farine 400 g, levure-boulanger 10 g, sucre 60 g, huile-tournesol 250 ml
+Pétrissez la farine, la levure et l’eau tiède. | Laissez lever. {60} | Formez des anneaux et faites-les frire. {3} | Roulez-les dans le sucre.
+
+Bouza aux noisettes | OR | pd | 20 | 4 | pl,ca | Tunisie | bouza
+lait 800 ml, maizena 50 g, noisette 80 g, sucre 60 g, cacao 10 g
+Mixez ou écrasez finement les noisettes. | Faites chauffer le lait avec le sucre et les noisettes. | Ajoutez la fécule délayée et remuez jusqu’à épaississement. {8} | Laissez refroidir.
+
+Salata blankit | OR | dj,di | 15 | 4 | pl | Tunisie | tomato pepper salad
+tomate 4 p, piment 2 p, oignon 1 p, persil 20 g, huile-olive 30 ml, citron 1 p
+Coupez tomates et oignon en dés. | Hachez finement les piments et le persil. | Mélangez. | Assaisonnez d’huile et de citron.

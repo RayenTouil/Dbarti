@@ -1,0 +1,100 @@
+# Petits-déjeuners et plats américains (suite)
+Gaufres maison | AM | pd | 30 | 4 | po | États-Unis | waffles breakfast
+farine 250 g, lait 400 ml, oeuf 2 p, beurre 60 g, sucre 30 g, levure 10 g, fraise 200 g
+Mélangez les ingrédients. | Faites cuire au gaufrier ou à la poêle. {4} | Servez avec les fraises.
+
+Burrito du matin | AM | pd | 20 | 2 | po | États-Unis | breakfast burrito
+tortilla 2 p, oeuf 4 p, pomme-de-terre 1 p, poivron 0.5 p, cheddar 50 g, tomate 1 p
+Faites dorer pomme de terre et poivron en dés. {10} | Brouillez les œufs. {3} | Garnissez les tortillas avec fromage et tomate. | Roulez.
+
+Muffins aux œufs et légumes | AM | pd | 30 | 6 | fo | États-Unis | egg muffins
+oeuf 8 p, epinard 100 g, poivron 1 p, cheddar 80 g, lait 60 ml
+Battez œufs et lait. | Ajoutez légumes et fromage. | Versez dans des moules. | Faites cuire au four à 180 °C. {20}
+
+Yaourt parfait aux fruits | AM | pd | 5 | 2 | pl | États-Unis | yogurt parfait
+yaourt 2 pot, fraise 150 g, banane 1 p, avoine 40 g, miel 15 g
+Alternez yaourt, fruits et flocons dans des verres. | Arrosez de miel.
+
+Pain de maïs | AM | pd,dj | 35 | 8 | fo | États-Unis | cornbread
+farine-mais 200 g, farine 100 g, lait 250 ml, oeuf 2 p, beurre 60 g, sucre 40 g, levure 10 g
+Mélangez farines, sucre et levure. | Ajoutez lait, œufs et beurre fondu. | Versez dans un moule. | Faites cuire au four à 200 °C. {22}
+
+Biscuits du Sud et sauce | AM | pd | 35 | 4 | fo,pl | États-Unis | biscuits and gravy
+farine 300 g, beurre 80 g, lait 400 ml, levure 12 g, dinde 150 g, poivre 2 g
+Sablez farine, levure et beurre, ajoutez 150 ml de lait, découpez des disques. | Faites cuire au four à 220 °C. {14} | Faites une sauce au lait avec la dinde émiettée et du poivre. {8} | Nappez les biscuits.
+
+Soupe de tomates et grilled cheese | AM | dj,di | 30 | 4 | pl,ca,po,mx | États-Unis | tomato soup grilled cheese
+tomate-concassee 800 g, oignon 1 p, creme 80 g, pain-mie 8 p, cheddar 150 g, beurre 30 g
+Faites cuire tomates et oignon, mixez, ajoutez la crème. {15} | Garnissez le pain de fromage. | Faites-le dorer au beurre. {6} | Servez ensemble.
+
+Sloppy joes | AM | dj,di | 25 | 4 | po | États-Unis | sloppy joes
+viande-hachee 500 g, oignon 1 p, poivron 1 p, ketchup 80 g, moutarde 10 g, pain-burger 4 p
+Faites revenir viande, oignon et poivron. {10} | Ajoutez ketchup et moutarde. {6} | Garnissez les pains. | Servez chaud.
+
+Poulet barbecue et maïs | AM | dj,di | 50 | 4 | fo | États-Unis | bbq chicken
+cuisse-poulet 4 p, ketchup 80 g, miel 30 g, vinaigre 20 ml, paprika 4 g, mais 400 g
+Mélangez ketchup, miel, vinaigre et paprika. | Badigeonnez le poulet. | Faites cuire au four à 200 °C en arrosant. {40} | Servez avec le maïs.
+
+Coleslaw et haricots au four | AM | dj | 40 | 4 | fo | États-Unis | baked beans coleslaw
+haricots-blancs 500 g, tomate-concassee 200 g, sucre 20 g, moutarde 10 g, chou 0.3 p, carotte 2 p, mayonnaise 60 g
+Faites cuire haricots, tomate, sucre et moutarde au four. {30} | Râpez chou et carottes. | Liez avec la mayonnaise. | Servez ensemble.
+
+Wrap au houmous et légumes | AM | dj | 10 | 2 | pl | États-Unis | hummus wrap
+tortilla 2 p, pois-chiche 150 g, tahini 20 g, carotte 1 p, concombre 0.5 p, laitue 0.3 p
+Écrasez pois chiches et tahini. | Tartinez les tortillas. | Ajoutez les légumes en lanières. | Roulez.
+
+Bol de patates douces et œuf | AM | pd,dj | 30 | 2 | fo,po | États-Unis | sweet potato egg bowl
+patate-douce 1 p, oeuf 2 p, epinard 80 g, avocat 0.5 p, huile-olive 15 ml
+Faites rôtir la patate douce en dés. {25} | Faites sauter les épinards. {2} | Faites cuire les œufs. {3} | Montez les bols avec l’avocat.
+
+Pancakes à la citrouille | AM | pd | 25 | 4 | po | Canada | pumpkin pancakes
+farine 200 g, potiron 200 g, lait 250 ml, oeuf 2 p, cannelle 2 g, levure 10 g, miel 40 g
+Faites cuire et écrasez le potiron. {12} | Mélangez avec le reste. | Faites cuire des pancakes. {3} | Servez avec le miel.
+
+Tourtière au bœuf | AM | dj,di | 70 | 6 | po,fo | Canada | tourtiere
+pate-feuilletee 2 p, viande-hachee 600 g, pomme-de-terre 2 p, oignon 1 p, cannelle 1 g
+Faites revenir viande, oignon et cannelle. {10} | Ajoutez la purée de pommes de terre. | Garnissez la pâte et couvrez. | Faites cuire au four à 190 °C. {40}
+
+Salade de saumon et quinoa | AM | dj | 25 | 4 | pl,ca,po | Canada | salmon quinoa salad
+quinoa 200 g, saumon 400 g, concombre 1 p, avocat 1 p, citron 1 p, aneth 5 g, huile-olive 30 ml
+Faites cuire le quinoa. {15} | Faites cuire le saumon. {6} | Coupez concombre et avocat. | Assemblez avec citron et aneth.
+
+Toast aux haricots et œuf | AM | pd | 15 | 2 | pl,po | Royaume-Uni | beans egg toast
+pain-complet 2 p, haricots-blancs 200 g, tomate-concassee 100 g, oeuf 2 p
+Faites chauffer haricots et tomate. {6} | Faites cuire les œufs au plat. {3} | Faites griller le pain. | Montez le tout.
+
+Crumpets simplifiés au miel | AM | pd | 30 | 4 | po | Royaume-Uni | crumpets
+farine 200 g, lait 250 ml, levure-boulanger 5 g, levure 3 g, beurre 20 g, miel 40 g
+Mélangez farine, lait tiède et levures. | Laissez reposer. {20} | Faites cuire dans des cercles à la poêle. {8} | Servez avec beurre et miel.
+
+Ploughman’s lunch | AM | dj | 10 | 2 | pl | Royaume-Uni | ploughmans lunch
+pain-complet 4 p, cheddar 100 g, pomme 1 p, oeuf 2 p, tomate 1 p, laitue 0.3 p
+Faites cuire les œufs durs. {10} | Coupez fromage, pomme et tomate. | Disposez sur une planche. | Servez avec le pain.
+
+Bangers and mash à la merguez | AM | dj,di | 35 | 4 | pl,ca,po | Royaume-Uni | bangers mash
+merguez 8 p, pomme-de-terre 6 p, lait 150 ml, beurre 30 g, oignon 2 p, bouillon 1 p
+Préparez une purée. {25} | Faites cuire les saucisses. {10} | Faites une sauce aux oignons avec le bouillon. {10} | Servez ensemble.
+
+Avo smash à la feta | AM | pd | 10 | 2 | pl | Australie | avocado smash feta
+pain-complet 4 p, avocat 1 p, feta 50 g, citron 0.5 p, tomate-cerise 100 g
+Faites griller le pain. | Écrasez l’avocat au citron. | Tartinez et émiettez la feta. | Ajoutez les tomates.
+
+Bol de muesli australien | AM | pd | 5 | 2 | pl | Australie | muesli bowl
+avoine 100 g, lait 300 ml, banane 1 p, raisin-sec 30 g, noix 30 g
+Versez flocons, raisins et noix dans les bols. | Ajoutez le lait. | Ajoutez la banane.
+
+Salade de pâtes au poulet | AM | dj | 25 | 4 | pl,ca,po | Australie | chicken pasta salad
+macaroni 300 g, poulet 300 g, mais 150 g, tomate-cerise 200 g, mayonnaise 60 g, laitue 0.3 p
+Faites cuire les pâtes et le poulet. {12} | Laissez refroidir. | Mélangez avec maïs, tomates et mayonnaise. | Servez sur la salade.
+
+Soupe de lentilles australienne | AM | dj,di | 35 | 4 | pl,ca | Australie | lentil soup aussie
+lentilles 200 g, carotte 2 p, celeri 2 p, tomate-concassee 300 g, oignon 1 p, cumin 3 g
+Faites revenir les légumes. {6} | Ajoutez lentilles, tomates et eau. {25} | Ajoutez le cumin. | Servez chaud.
+
+Porridge aux pommes et aux noix | AM | pd | 15 | 2 | pl,ca | Canada | apple walnut oatmeal
+avoine 100 g, lait 400 ml, pomme 1 p, noix 30 g, miel 20 g, cannelle 1 g
+Faites cuire l’avoine dans le lait. {6} | Ajoutez la pomme en dés et la cannelle. {2} | Ajoutez les noix. | Arrosez de miel.
+
+Œufs bénédicte au saumon | AM | pd | 25 | 2 | pl,ca | États-Unis | eggs benedict salmon
+pain-mie 2 p, oeuf 4 p, saumon 100 g, beurre 60 g, citron 0.5 p
+Faites une sauce avec 2 jaunes, beurre fondu et citron au bain-marie. {6} | Pochez 2 œufs. {4} | Faites griller le pain. | Montez pain, saumon, œuf et sauce.

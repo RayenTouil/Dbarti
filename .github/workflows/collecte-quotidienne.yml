@@ -1,0 +1,79 @@
+name: Collecte de chaque nuit (prix Carrefour et recettes du jour)
+
+# Chaque nuit à 3 h (heure de Tunis) : les prix de carrefour.tn, puis 5 nouvelles recettes.
+# Tout est gratuit : GitHub Actions (dépôt public), Firebase formule Spark, et une IA libre.
+# Secrets à créer dans GitHub (Settings > Secrets and variables > Actions) :
+#   FIREBASE_COMPTE_SERVICE : le fichier JSON du compte de service Firebase (en entier)
+#   GROQ_API_KEY            : facultatif. Clé gratuite de console.groq.com (modèle libre, rapide).
+#                             Sans elle, un modèle libre tourne ici avec Ollama (plus lent, sans compte).
+#   DBARTI_CONTACT          : une adresse de contact pour les sites lus (User-Agent)
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      semer:
+        description: 'Mise en route : envoyer les ingrédients et les 541 recettes (relancer après une modification)'
+        type: boolean
+        default: false
+      recettes_initiales:
+        description: 'Nombre de recettes Wikibooks à ajouter (0 : aucune)'
+        default: '0'
+
+concurrency: collecte
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: serveur
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      DBARTI_CONTACT: ${{ secrets.DBARTI_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: serveur/package-lock.json
+
+      - run: npm ci
+
+      - name: Compte de service (fichier temporaire)
+        run: |
+          printf '%s' '${{ secrets.FIREBASE_COMPTE_SERVICE }}' > "$RUNNER_TEMP/compte.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/compte.json" >> "$GITHUB_ENV"
+
+      - name: Modèle libre avec Ollama (si pas de clé Groq)
+        if: env.GROQ_API_KEY == ''
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama pull qwen3:8b
+          echo "DBARTI_IA=ollama" >> "$GITHUB_ENV"
+
+      - name: Recettes de départ (première mise en route)
+        if: github.event_name == 'workflow_dispatch' && inputs.semer
+        run: npm run semer
+
+      - name: Prix Carrefour
+        run: npm run prix
+
+      - name: Photos libres des recettes (Wikimedia Commons)
+        if: always()
+        run: npm run photos -- --max=${{ github.event_name == 'workflow_dispatch' && inputs.semer && '2000' || '80' }}
+
+      - name: Recettes du jour
+        if: always()
+        run: npm run recettes:du-jour -- --nombre=5
+
+      - name: Recettes Wikibooks (à la demande)
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.recettes_initiales != '0'
+        run: npm run recettes:initiales -- --max=${{ inputs.recettes_initiales }}
+
+      - name: Effacer le compte de service
+        if: always()
+        run: rm -f "$RUNNER_TEMP/compte.json"

@@ -1,0 +1,100 @@
+# Italie (suite) et Méditerranée italienne
+Pâtes aux lentilles | IT | dj,di | 30 | 4 | pl,ca | Italie | pasta lentils
+macaroni 300 g, lentilles 150 g, carotte 1 p, oignon 1 p, tomate-concassee 300 g, huile-olive 30 ml
+Faites revenir oignon et carotte. {5} | Ajoutez lentilles, tomates et eau. {15} | Ajoutez les pâtes. {10} | Servez avec un filet d’huile.
+
+Pâtes au brocoli et à l’ail | IT | dj,di | 20 | 4 | pl,ca,po | Italie | broccoli pasta
+penne 400 g, brocoli 1 p, ail 3 p, piment 1 p, parmesan 40 g, huile-olive 40 ml
+Faites cuire les pâtes avec le brocoli en fleurettes. {10} | Faites dorer l’ail et le piment. {2} | Mélangez le tout. | Ajoutez le parmesan.
+
+Pâtes à la ricotta et aux épinards | IT | dj,di | 20 | 4 | pl,ca,po | Italie | spinach ricotta pasta
+penne 400 g, ricotta 250 g, epinard 300 g, ail 1 p, parmesan 40 g, huile-olive 20 ml
+Faites cuire les pâtes. {10} | Faites tomber les épinards à l’ail. {4} | Mélangez avec la ricotta et un peu d’eau de cuisson. | Ajoutez le parmesan.
+
+Cannellonis ricotta épinards | IT | dj,di | 70 | 4 | pl,po,fo | Italie | cannelloni
+lasagne 250 g, ricotta 400 g, epinard 400 g, oeuf 1 p, tomate-concassee 600 g, mozzarella 125 g
+Faites tomber et égouttez les épinards. {5} | Mélangez avec ricotta et œuf. | Roulez la farce dans les feuilles de lasagne cuites et rangez-les dans la sauce tomate. | Couvrez de mozzarella et faites cuire à 190 °C. {30}
+
+Orzo aux légumes | IT | dj,di | 25 | 4 | pl,ca,po | Italie | orzo vegetables
+langues-oiseau 300 g, courgette 1 p, poivron 1 p, tomate-cerise 200 g, feta 100 g, huile-olive 30 ml
+Faites cuire les pâtes. {9} | Faites sauter les légumes. {8} | Mélangez. | Émiettez la feta dessus.
+
+Fettuccine aux champignons et à la crème | IT | dj,di | 25 | 4 | pl,ca,po | Italie | mushroom pasta
+spaghetti 400 g, champignon 400 g, creme 200 g, ail 2 p, parmesan 40 g, persil 15 g
+Faites sauter champignons et ail. {8} | Ajoutez la crème. {3} | Mélangez avec les pâtes cuites. | Ajoutez parmesan et persil.
+
+Pizza au thon et oignon | IT | dj,di | 30 | 2 | fo | Italie | tuna pizza
+pate-pizza 1 p, tomate-concassee 150 g, thon 160 g, oignon 1 p, olives-noires 40 g, mozzarella 100 g
+Étalez la pâte et la tomate. | Ajoutez thon, oignon, olives et mozzarella. | Faites cuire au four très chaud. {12} | Servez chaud.
+
+Focaccia au romarin et tomates | IT | pd,dj | 90 | 6 | fo | Italie | focaccia
+farine 500 g, levure-boulanger 10 g, huile-olive 80 ml, tomate-cerise 200 g, thym 3 g
+Pétrissez farine, levure, huile et eau. | Laissez lever. {60} | Étalez dans un plat, enfoncez les tomates, arrosez d’huile. | Faites cuire au four à 220 °C. {20}
+
+Soupe de tomates et pain | IT | dj,di | 30 | 4 | pl,ca | Italie | pappa al pomodoro
+tomate-concassee 800 g, pain-complet 4 p, ail 3 p, basilic 15 g, huile-olive 40 ml
+Faites revenir l’ail. {2} | Ajoutez tomates et eau. {15} | Ajoutez le pain en morceaux. {10} | Servez avec basilic et huile.
+
+Caponata sicilienne | IT | dj,di | 45 | 4 | pl,po | Italie | caponata
+aubergine 2 p, celeri 2 p, oignon 1 p, tomate-concassee 300 g, olives 60 g, capres 20 g, vinaigre 30 ml, sucre 15 g, huile-olive 50 ml
+Faites dorer les aubergines en dés. {12} | Faites revenir oignon et céleri. {6} | Ajoutez tomates, olives, câpres, vinaigre et sucre. {15} | Mélangez et servez tiède.
+
+Arancini | IT | dj,di | 60 | 4 | pl,ca,po | Italie | arancini
+riz 300 g, mozzarella 125 g, parmesan 40 g, oeuf 2 p, chapelure 100 g, safran 0.3 g, huile-tournesol 250 ml
+Faites cuire le riz au safran et ajoutez le parmesan. {18} | Formez des boules autour d’un cube de mozzarella. | Passez-les dans l’œuf et la chapelure. | Faites frire. {5}
+
+Pasta alla norma | IT | dj,di | 35 | 4 | pl,ca,po | Italie | pasta alla norma
+penne 400 g, aubergine 2 p, tomate-concassee 600 g, ail 2 p, ricotta 100 g, basilic 10 g, huile-olive 50 ml
+Faites dorer les aubergines en dés. {12} | Préparez une sauce tomate à l’ail. {15} | Mélangez avec les pâtes cuites et les aubergines. | Ajoutez ricotta et basilic.
+
+Poisson à l’acqua pazza | IT | dj,di | 30 | 4 | pl,po | Italie | acqua pazza
+poisson-blanc 600 g, tomate-cerise 300 g, ail 3 p, persil 15 g, olives-noires 40 g, huile-olive 40 ml
+Faites revenir l’ail dans l’huile. {2} | Ajoutez tomates, olives et un verre d’eau. {8} | Posez le poisson et couvrez. {10} | Parsemez de persil.
+
+Ossobuco de veau simplifié au bœuf | IT | dj,di | 120 | 4 | pl,ca | Italie | ossobuco
+boeuf 700 g, oignon 1 p, carotte 2 p, celeri 2 p, tomate-concassee 400 g, citron 1 p, persil 15 g, farine 30 g, huile-olive 40 ml
+Farinez et faites dorer la viande. {10} | Ajoutez les légumes. {8} | Ajoutez tomates et eau, laissez mijoter. {90} | Servez avec zeste de citron et persil.
+
+Saltimbocca de poulet à la tomate | IT | dj,di | 30 | 4 | po | Italie | chicken tomato
+poulet 600 g, tomate-cerise 300 g, mozzarella 125 g, basilic 10 g, huile-olive 30 ml
+Faites dorer le poulet. {10} | Ajoutez les tomates. {6} | Couvrez de mozzarella et laissez fondre. {3} | Ajoutez le basilic.
+
+Zuppa di lenticchie | IT | dj,di | 45 | 4 | pl,ca | Italie | italian lentil soup
+lentilles-vertes 250 g, carotte 2 p, celeri 2 p, oignon 1 p, tomate-concassee 300 g, ail 2 p, huile-olive 40 ml
+Faites revenir les légumes. {8} | Ajoutez lentilles, tomates et eau. {35} | Rectifiez l’assaisonnement. | Servez avec de l’huile.
+
+Panna cotta aux fraises | IT | pd | 20 | 4 | pl,ca | Italie | panna cotta
+creme 400 g, lait 100 ml, sucre 60 g, vanille 8 g, maizena 15 g, fraise 250 g
+Faites chauffer crème, lait, sucre et vanille. | Ajoutez la fécule délayée et laissez épaissir. {4} | Versez dans des verres et mettez au frais. {120} | Servez avec les fraises.
+
+Biscotti aux amandes | IT | pd | 50 | 8 | fo | Italie | biscotti
+farine 250 g, sucre 120 g, oeuf 2 p, amande 100 g, levure 5 g
+Mélangez farine, sucre, œufs, levure et amandes. | Formez deux boudins. | Faites cuire au four à 180 °C. {25} | Coupez en tranches et refaites cuire. {10}
+
+Pain perdu à l’italienne | IT | pd | 15 | 2 | po | Italie | italian french toast
+pain-mie 4 p, oeuf 2 p, lait 100 ml, ricotta 80 g, miel 20 g, beurre 15 g
+Battez œufs et lait. | Trempez le pain. | Faites-le dorer au beurre. {5} | Servez avec ricotta et miel.
+
+Salade de pâtes à l’italienne | IT | dj | 20 | 4 | pl,ca | Italie | pasta salad
+penne 300 g, tomate-cerise 250 g, mozzarella 125 g, olives-noires 50 g, basilic 10 g, huile-olive 40 ml
+Faites cuire et refroidir les pâtes. {11} | Coupez tomates et mozzarella. | Mélangez avec olives et basilic. | Assaisonnez d’huile.
+
+Piadina au fromage et roquette | IT | dj | 20 | 2 | po | Italie | piadina
+farine 200 g, huile-olive 30 ml, mozzarella 125 g, roquette 60 g, tomate 1 p
+Pétrissez farine, huile et eau, formez deux disques. | Faites-les cuire à la poêle. {4} | Garnissez de mozzarella, tomate et roquette. | Pliez en deux.
+
+Fenouil gratiné au parmesan | IT | dj,di | 40 | 4 | ca,fo | Italie | baked fennel
+fenouil 3 p, parmesan 60 g, beurre 20 g, chapelure 30 g
+Faites blanchir le fenouil en quartiers. {8} | Rangez-le dans un plat beurré. | Couvrez de parmesan et de chapelure. | Faites gratiner au four à 200 °C. {20}
+
+Gnocchis à la sauce aux épinards | IT | dj,di | 25 | 4 | pl,ca,po | Italie | gnocchi spinach
+pomme-de-terre 4 p, farine 180 g, epinard 300 g, creme 150 g, parmesan 40 g
+Préparez les gnocchis avec pommes de terre et farine. {30} | Faites tomber les épinards avec la crème. {5} | Faites cuire les gnocchis. {3} | Mélangez et ajoutez le parmesan.
+
+Pizza blanche aux pommes de terre | IT | dj,di | 35 | 2 | fo | Italie | potato pizza
+pate-pizza 1 p, pomme-de-terre 2 p, mozzarella 125 g, thym 2 g, huile-olive 20 ml
+Étalez la pâte. | Couvrez de pommes de terre en tranches très fines et de mozzarella. | Ajoutez thym et huile. | Faites cuire au four très chaud. {15}
+
+Risotto aux petits pois | IT | dj,di | 35 | 4 | pl,ca | Italie | risi e bisi
+riz 320 g, petits-pois 300 g, oignon 1 p, bouillon 2 p, beurre 30 g, parmesan 50 g
+Faites revenir l’oignon. {4} | Ajoutez riz puis bouillon peu à peu. {12} | Ajoutez les petits pois. {8} | Terminez avec beurre et parmesan.

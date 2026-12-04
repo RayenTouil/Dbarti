@@ -1,0 +1,92 @@
+# Inde (suite), Pakistan, Sri Lanka, Bangladesh, Népal
+Curry de pois chiches aux épinards | IN | dj,di | 30 | 4 | pl,po | Inde | chickpea spinach curry
+pois-chiche 500 g, epinard 300 g, tomate-concassee 400 g, oignon 1 p, ail 3 p, curry-poudre 6 g, lait-coco 200 ml, riz-basmati 300 g
+Faites revenir oignon et ail. {5} | Ajoutez curry, tomates et lait de coco. {10} | Ajoutez pois chiches et épinards. {8} | Servez avec le riz.
+
+Curry de lentilles à la patate douce | IN | dj,di | 35 | 4 | pl,ca | Inde | sweet potato dal
+lentilles 200 g, patate-douce 2 p, lait-coco 400 ml, oignon 1 p, curry-poudre 6 g, gingembre 10 g
+Faites revenir oignon et gingembre. {5} | Ajoutez patates douces, lentilles, curry et eau. {20} | Ajoutez le lait de coco. {5} | Servez épais.
+
+Baingan bharta | IN | dj,di | 40 | 4 | pl,po | Inde | baingan bharta
+aubergine 2 p, oignon 1 p, tomate 2 p, ail 3 p, piment 1 p, cumin 3 g, huile-tournesol 30 ml
+Faites griller les aubergines entières. {20} | Récupérez et écrasez la chair. | Faites revenir oignon, ail, piment et tomates. {8} | Ajoutez l’aubergine et le cumin. {5}
+
+Poulet tandoori | IN | dj,di | 60 | 4 | fo | Inde | tandoori chicken
+cuisse-poulet 4 p, yaourt 2 pot, citron 1 p, paprika 6 g, garam-masala 5 g, ail 3 p, gingembre 10 g
+Entaillez le poulet. | Faites-le mariner dans yaourt, citron et épices. {60} | Faites cuire au four très chaud. {35} | Servez avec citron et oignon.
+
+Vindaloo de bœuf | IN | dj,di | 90 | 4 | pl,ca | Inde | beef vindaloo
+boeuf 700 g, vinaigre 40 ml, oignon 2 p, ail 5 p, gingembre 15 g, piment-poudre 6 g, cumin 4 g, tomate 2 p, riz-basmati 300 g
+Faites mariner la viande dans vinaigre et épices. {30} | Faites revenir oignons, ail et gingembre. {8} | Ajoutez viande, tomates et eau. {60} | Servez avec le riz.
+
+Pulao aux pois | IN | dj,di | 30 | 4 | pl,ca | Inde | peas pulao
+riz-basmati 350 g, petits-pois 200 g, oignon 1 p, cumin 3 g, cannelle 1 g, ghee 30 g
+Faites revenir cumin, cannelle et oignon dans le ghee. {5} | Ajoutez riz et pois. | Ajoutez l’eau et laissez cuire. {15} | Laissez reposer.
+
+Samoussas aux légumes | IN | dj,di | 50 | 6 | pl,po | Inde | vegetable samosa
+brick 12 p, pomme-de-terre 4 p, petits-pois 150 g, oignon 1 p, garam-masala 5 g, coriandre 15 g, huile-tournesol 200 ml
+Préparez une farce avec pommes de terre écrasées, pois, oignon et épices. {15} | Pliez-la en triangles dans les feuilles. | Faites frire. {4} | Égouttez.
+
+Nihari au bœuf | IN | dj,di | 180 | 4 | pl,ca | Pakistan | nihari
+boeuf 800 g, oignon 2 p, farine 30 g, gingembre 15 g, garam-masala 8 g, ghee 50 g, citron 1 p
+Faites dorer la viande dans le ghee avec l’oignon. {10} | Ajoutez épices et eau, laissez mijoter. {150} | Épaississez avec la farine délayée. {10} | Servez avec gingembre et citron.
+
+Karahi au poulet | IN | dj,di | 40 | 4 | pl,po | Pakistan | chicken karahi
+poulet 700 g, tomate 4 p, ail 4 p, gingembre 15 g, piment 2 p, yaourt 1 pot, coriandre 15 g, huile-tournesol 40 ml
+Faites saisir le poulet avec ail et gingembre. {8} | Ajoutez les tomates et laissez réduire. {15} | Ajoutez yaourt et piments. {5} | Parsemez de coriandre.
+
+Haleem simplifié | IN | dj,di | 120 | 6 | pl,ca | Pakistan | haleem
+boeuf 500 g, boulgour 150 g, lentilles 100 g, oignon 3 p, gingembre 15 g, garam-masala 8 g, ghee 40 g
+Faites cuire la viande avec épices. {60} | Ajoutez boulgour, lentilles et eau. {45} | Effilochez et remuez fort pour lier. {10} | Servez avec oignons frits.
+
+Curry de lentilles sri lankais | IN | dj,di | 30 | 4 | pl,ca | Sri Lanka | sri lankan dhal
+lentilles 250 g, lait-coco 300 ml, oignon 1 p, ail 2 p, curcuma 3 g, curry-poudre 4 g, riz 300 g
+Faites cuire les lentilles avec curcuma et eau. {15} | Ajoutez le lait de coco. {5} | Faites revenir oignon, ail et curry et ajoutez-les. {5} | Servez avec le riz.
+
+Kottu roti | IN | dj,di | 30 | 4 | pl,po | Sri Lanka | kottu roti
+tortilla 4 p, chou 0.25 p, carotte 2 p, oignon 1 p, oeuf 3 p, poulet 300 g, curry-poudre 5 g, huile-tournesol 30 ml
+Faites sauter poulet et légumes. {10} | Ajoutez les galettes coupées en lanières. {4} | Ajoutez les œufs et le curry, hachez en remuant. {4} | Servez chaud.
+
+Curry de poisson bengali | IN | dj,di | 35 | 4 | pl,po | Bangladesh | bengali fish curry
+poisson-blanc 600 g, pomme-de-terre 2 p, tomate 2 p, curcuma 3 g, moutarde 20 g, piment 2 p, huile-tournesol 40 ml, riz 300 g
+Faites dorer le poisson au curcuma. {6} | Faites revenir pommes de terre et tomates. {10} | Ajoutez eau, moutarde et piments, puis le poisson. {10} | Servez avec le riz.
+
+Momos aux légumes | IN | dj,di | 60 | 4 | pl,ca | Népal | momos
+farine 300 g, chou 0.25 p, carotte 2 p, oignon 1 p, gingembre 10 g, sauce-soja 20 ml, huile-sesame 10 ml
+Préparez une pâte souple. | Mélangez les légumes hachés avec gingembre et sauce soja. | Formez des petits chaussons. | Faites cuire à la vapeur. {12}
+
+Dal bhat | IN | dj,di | 40 | 4 | pl,ca | Népal | dal bhat
+lentilles 200 g, riz 300 g, epinard 200 g, curcuma 3 g, cumin 3 g, ail 2 p, ghee 20 g
+Faites cuire riz et lentilles séparément. {20} | Faites revenir ail et cumin, ajoutez aux lentilles. | Faites sauter les épinards. {4} | Servez ensemble.
+
+Omelette masala | IN | pd | 15 | 2 | pl,po | Inde | masala omelette
+oeuf 4 p, oignon 1 p, tomate 1 p, piment 1 p, coriandre 10 g, curcuma 1 g, huile-tournesol 15 ml
+Hachez oignon, tomate, piment et coriandre. | Battez avec les œufs et le curcuma. | Faites cuire à la poêle. {4} | Pliez et servez.
+
+Besan chilla | IN | pd | 20 | 4 | pl,po | Inde | besan chilla
+pois-chiche 300 g, oignon 1 p, tomate 1 p, coriandre 10 g, cumin 2 g, huile-tournesol 20 ml
+Mixez ou écrasez les pois chiches avec de l’eau en pâte fluide. | Ajoutez légumes hachés et épices. | Faites cuire de fines galettes. {4} | Servez chaud.
+
+Chai et tartines | IN | pd | 10 | 2 | pl,ca | Inde | masala chai
+lait 300 ml, sucre 20 g, gingembre 5 g, cannelle 1 g, pain-mie 4 p, beurre 15 g
+Faites bouillir 200 ml d’eau avec gingembre et cannelle et le thé. {4} | Ajoutez lait et sucre. {3} | Filtrez. | Servez avec les tartines beurrées.
+
+Sabzi de haricots verts | IN | dj,di | 25 | 4 | pl,po | Inde | green bean sabzi
+haricot-vert 500 g, pomme-de-terre 2 p, cumin 3 g, curcuma 2 g, noix-coco 30 g, huile-tournesol 30 ml
+Faites revenir le cumin. {1} | Ajoutez haricots, pommes de terre et curcuma. {15} | Couvrez et laissez cuire. {5} | Ajoutez la noix de coco.
+
+Riz au citron | IN | dj,di | 25 | 4 | pl,ca,po | Inde | lemon rice
+riz 300 g, citron 2 p, cacahuete 50 g, curcuma 2 g, piment 1 p, huile-tournesol 30 ml
+Faites cuire le riz. {15} | Faites revenir cacahuètes, piment et curcuma. {4} | Mélangez avec le riz et le jus de citron. | Servez tiède.
+
+Curry de chou-fleur et petits pois | IN | dj,di | 30 | 4 | pl,po | Inde | cauliflower curry
+chou-fleur 1 p, petits-pois 200 g, tomate-concassee 300 g, oignon 1 p, curry-poudre 6 g, lait-coco 200 ml, riz 300 g
+Faites revenir l’oignon et le curry. {5} | Ajoutez chou-fleur, tomates et lait de coco. {15} | Ajoutez les petits pois. {5} | Servez avec le riz.
+
+Paneer bhurji au fromage frais | IN | pd,dj | 20 | 2 | pl,po | Inde | paneer bhurji
+halloumi 200 g, oignon 1 p, tomate 1 p, piment 1 p, curcuma 1 g, huile-tournesol 15 ml, tortilla 2 p
+Émiettez le fromage. | Faites revenir oignon, tomate et piment. {6} | Ajoutez fromage et curcuma. {4} | Servez avec les galettes.
+
+Soupe de lentilles et tomates indienne | IN | dj,di | 30 | 4 | pl,ca | Inde | rasam
+lentilles 120 g, tomate 3 p, ail 3 p, cumin 3 g, poivre 2 g, citron 1 p, coriandre 10 g
+Faites cuire lentilles et tomates dans 1,2 L d’eau. {20} | Faites revenir ail, cumin et poivre, ajoutez-les. | Ajoutez le citron. | Parsemez de coriandre.

@@ -1,0 +1,96 @@
+# Mexique
+Tacos de poulet | MX | dj,di | 30 | 4 | po | Mexique | chicken tacos
+tortilla-mais 12 p, poulet 500 g, oignon 1 p, tomate 2 p, coriandre 15 g, citron-vert 2 p, cumin 3 g, paprika 3 g
+Faites sauter le poulet émincé avec les épices. {10} | Faites chauffer les tortillas. {2} | Garnissez de poulet, tomate, oignon et coriandre. | Arrosez de citron vert.
+
+Tacos de bœuf | MX | dj,di | 30 | 4 | po | Mexique | beef tacos
+tortilla-mais 12 p, viande-hachee 500 g, oignon 1 p, laitue 0.5 p, tomate 2 p, cheddar 80 g, cumin 4 g, piment-poudre 3 g
+Faites revenir la viande avec l’oignon et les épices. {10} | Faites chauffer les tortillas. {2} | Garnissez de viande, salade, tomate et fromage. | Servez aussitôt.
+
+Tacos de poisson | MX | dj,di | 30 | 4 | po | Mexique | fish tacos
+tortilla-mais 12 p, poisson-blanc 500 g, chou 0.25 p, citron-vert 2 p, mayonnaise 40 g, paprika 3 g, coriandre 15 g
+Faites cuire le poisson assaisonné de paprika. {8} | Émincez finement le chou. | Mélangez mayonnaise et citron vert. | Garnissez les tortillas.
+
+Burritos aux haricots et riz | MX | dj,di | 30 | 4 | pl,ca,po | Mexique | bean burrito
+tortilla 4 p, haricots-noirs 400 g, riz 150 g, tomate 2 p, cheddar 80 g, cumin 3 g, avocat 1 p
+Faites cuire le riz. {15} | Faites chauffer les haricots écrasés au cumin. {5} | Garnissez les tortillas de riz, haricots, tomate, fromage et avocat. | Roulez.
+
+Burritos au poulet | MX | dj,di | 30 | 4 | pl,ca,po | Mexique | chicken burrito
+tortilla 4 p, poulet 400 g, riz 150 g, haricots-rouges 200 g, poivron 1 p, cheddar 80 g, cumin 3 g
+Faites cuire le riz. {15} | Faites sauter poulet et poivron. {8} | Garnissez les tortillas avec haricots et fromage. | Roulez et faites dorer. {3}
+
+Quesadillas au fromage | MX | pd,dj,di | 15 | 4 | po | Mexique | quesadilla
+tortilla 4 p, cheddar 160 g, poivron 1 p, mais 100 g
+Garnissez une moitié de chaque tortilla de fromage, poivron et maïs. | Pliez. | Faites dorer des deux côtés. {5} | Coupez en triangles.
+
+Enchiladas au poulet | MX | dj,di | 50 | 4 | po,fo | Mexique | enchiladas
+tortilla-mais 8 p, poulet 400 g, tomate-concassee 400 g, oignon 1 p, piment-poudre 4 g, cumin 3 g, cheddar 120 g
+Préparez une sauce tomate épicée. {12} | Garnissez les tortillas de poulet cuit effiloché et roulez-les. | Nappez de sauce et de fromage. | Faites cuire au four à 190 °C. {20}
+
+Chili con carne | MX | dj,di | 60 | 4 | pl,ca | Mexique | chili con carne
+viande-hachee 500 g, haricots-rouges 500 g, tomate-concassee 400 g, oignon 1 p, poivron 1 p, cumin 5 g, piment-poudre 4 g, riz 300 g
+Faites revenir oignon, poivron et viande. {10} | Ajoutez tomates et épices. {10} | Ajoutez les haricots. {25} | Servez avec le riz.
+
+Guacamole et chips de maïs | MX | dj,di | 10 | 4 | pl | Mexique | guacamole
+avocat 3 p, tomate 1 p, oignon 0.5 p, citron-vert 1 p, coriandre 10 g, piment 1 p, chips-mais 150 g
+Écrasez les avocats. | Ajoutez tomate, oignon, piment et coriandre hachés. | Ajoutez le citron vert. | Servez avec les chips.
+
+Huevos rancheros | MX | pd | 20 | 2 | pl,po | Mexique | huevos rancheros
+oeuf 4 p, tortilla-mais 4 p, tomate 3 p, oignon 1 p, piment 1 p, haricots-noirs 200 g, coriandre 10 g
+Préparez une sauce tomate pimentée. {10} | Faites chauffer haricots et tortillas. {3} | Faites cuire les œufs au plat. {3} | Montez tortillas, haricots, œufs et sauce.
+
+Chilaquiles | MX | pd,dj | 20 | 4 | pl,po | Mexique | chilaquiles
+chips-mais 200 g, tomate-concassee 400 g, oignon 1 p, piment 1 p, oeuf 4 p, fromage-frais 80 g, coriandre 10 g
+Faites une sauce tomate pimentée. {10} | Ajoutez les chips et mélangez. {2} | Posez dessus les œufs au plat. {3} | Ajoutez fromage et coriandre.
+
+Pozole au poulet | MX | dj,di | 60 | 4 | pl,ca | Mexique | pozole
+poulet 500 g, mais 400 g, oignon 1 p, ail 3 p, piment-poudre 4 g, chou 0.2 p, radis 100 g, citron-vert 2 p
+Faites cuire le poulet avec oignon et ail dans 2 L d’eau. {35} | Ajoutez le maïs et le piment. {15} | Effilochez le poulet. | Servez avec chou, radis et citron.
+
+Sopa de tortilla | MX | dj,di | 35 | 4 | pl,ca,mx | Mexique | tortilla soup
+tortilla-mais 6 p, tomate 4 p, oignon 1 p, ail 2 p, avocat 1 p, fromage-frais 60 g, huile-tournesol 40 ml
+Mixez tomates, oignon et ail, faites cuire avec 1 L d’eau. {20} | Faites frire les tortillas en lanières. {4} | Versez la soupe sur les tortillas. | Ajoutez avocat et fromage.
+
+Fajitas de poulet | MX | dj,di | 30 | 4 | po | Mexique | chicken fajitas
+tortilla 8 p, poulet 600 g, poivron 3 p, oignon 2 p, cumin 4 g, paprika 4 g, citron-vert 1 p, yaourt 1 pot
+Faites sauter le poulet avec les épices. {8} | Ajoutez poivrons et oignons en lanières. {6} | Faites chauffer les tortillas. | Garnissez et ajoutez yaourt et citron.
+
+Riz mexicain | MX | dj,di | 30 | 4 | pl,ca | Mexique | mexican rice
+riz 300 g, tomate 2 p, oignon 1 p, ail 2 p, petits-pois 100 g, carotte 1 p, huile-tournesol 30 ml
+Faites dorer le riz dans l’huile. {4} | Ajoutez tomates mixées, oignon et ail. {3} | Ajoutez légumes et eau. {18} | Laissez reposer.
+
+Haricots noirs mijotés | MX | dj,di | 30 | 4 | pl,ca | Mexique | black beans
+haricots-noirs 600 g, oignon 1 p, ail 3 p, cumin 4 g, coriandre 15 g, huile-tournesol 20 ml, riz 300 g
+Faites revenir oignon et ail. {5} | Ajoutez haricots, cumin et eau. {20} | Écrasez-en une partie. | Servez avec riz et coriandre.
+
+Tamales au poulet simplifiés | MX | dj,di | 90 | 6 | pl,ca | Mexique | tamales
+farine-mais 400 g, beurre 100 g, poulet 400 g, tomate-concassee 200 g, piment-poudre 3 g, bouillon 1 p
+Préparez une pâte avec farine de maïs, beurre et bouillon. | Garnissez de poulet en sauce. | Enveloppez dans du papier cuisson. | Faites cuire à la vapeur. {60}
+
+Elote, maïs grillé à la mexicaine | MX | dj,di | 20 | 4 | po | Mexique | elote
+mais 500 g, mayonnaise 40 g, fromage-frais 60 g, piment-poudre 2 g, citron-vert 1 p
+Faites griller le maïs à la poêle. {8} | Mélangez avec mayonnaise et fromage. | Ajoutez piment et citron vert. | Servez chaud.
+
+Salade mexicaine | MX | dj,di | 15 | 4 | pl | Mexique | mexican salad
+haricots-noirs 300 g, mais 200 g, tomate 2 p, poivron 1 p, avocat 1 p, oignon 0.5 p, citron-vert 2 p, huile-olive 30 ml
+Égouttez haricots et maïs. | Coupez les légumes. | Mélangez. | Assaisonnez de citron vert et d’huile.
+
+Chiles rellenos au fromage | MX | dj,di | 50 | 4 | pl,po | Mexique | chiles rellenos
+poivron 4 p, fromage-frais 200 g, oeuf 3 p, farine 40 g, tomate-concassee 300 g, huile-tournesol 100 ml
+Faites griller et pelez les poivrons. {15} | Farcissez-les de fromage. | Passez-les dans la farine et les œufs battus, faites-les frire. {6} | Servez avec la sauce tomate.
+
+Torta au poulet | MX | dj | 20 | 4 | po | Mexique | torta
+baguette 1 p, poulet 400 g, haricots-noirs 200 g, avocat 1 p, tomate 2 p, laitue 0.5 p
+Faites griller le poulet. {8} | Tartinez le pain de haricots écrasés. | Garnissez de poulet, avocat, tomate et salade. | Servez.
+
+Agua fresca et pain sucré | MX | pd | 10 | 2 | mx | Mexique | agua fresca
+pasteque 500 g, citron-vert 1 p, sucre 15 g, pain-mie 2 p, confiture 30 g
+Mixez la pastèque avec le citron, le sucre et de l’eau froide. | Filtrez. | Servez avec le pain à la confiture.
+
+Avoine au cacao à la mexicaine | MX | pd | 10 | 2 | pl,ca | Mexique | mexican chocolate oatmeal
+avoine 100 g, lait 400 ml, cacao 10 g, cannelle 2 g, sucre 20 g, banane 1 p
+Faites cuire l’avoine dans le lait. {6} | Ajoutez cacao, cannelle et sucre. | Coupez la banane. | Servez chaud.
+
+Pico de gallo et œufs brouillés | MX | pd | 15 | 2 | pl,po | Mexique | mexican scrambled eggs
+oeuf 4 p, tomate 2 p, oignon 0.5 p, piment 1 p, coriandre 10 g, tortilla-mais 4 p
+Coupez tomate, oignon, piment et coriandre. | Brouillez les œufs avec la moitié du mélange. {4} | Faites chauffer les tortillas. | Servez avec le reste du pico de gallo.

@@ -1,0 +1,112 @@
+# Grèce, Chypre, Espagne, Portugal, Malte, Balkans
+Moussaka | ME | dj,di | 90 | 6 | pl,po,ca,fo | Grèce | moussaka
+aubergine 3 p, viande-hachee 500 g, oignon 1 p, tomate-concassee 400 g, cannelle 2 g, beurre 50 g, farine 50 g, lait 500 ml, parmesan 50 g, huile-olive 40 ml
+Faites dorer les tranches d’aubergine. {15} | Préparez une sauce à la viande, oignon, tomate et cannelle. {20} | Préparez une béchamel avec beurre, farine et lait. {10} | Montez les couches, couvrez de béchamel et de parmesan, faites cuire à 180 °C. {40}
+
+Souvlaki de poulet | ME | dj,di | 40 | 4 | po | Grèce | chicken souvlaki
+poulet 600 g, citron 1 p, origan 4 g, ail 2 p, huile-olive 40 ml, pain-pita 4 p, yaourt-grec 150 g, concombre 1 p
+Faites mariner le poulet en cubes avec citron, origan et ail. {20} | Faites griller les brochettes à la poêle. {12} | Préparez un tzatziki avec yaourt et concombre râpé. | Servez dans les pitas.
+
+Tzatziki et crudités | ME | dj,di | 10 | 4 | pl | Grèce | tzatziki
+yaourt-grec 400 g, concombre 1 p, ail 1 p, aneth 5 g, huile-olive 20 ml, carotte 2 p, pain-pita 2 p
+Râpez et égouttez le concombre. | Mélangez avec le yaourt, l’ail et l’aneth. | Arrosez d’huile. | Servez avec des bâtonnets de carotte et du pain.
+
+Spanakopita | ME | dj,di | 60 | 6 | po,fo | Grèce | spanakopita
+brick 8 p, epinard 600 g, feta 200 g, oeuf 2 p, oignon-vert 4 p, aneth 10 g, huile-olive 60 ml
+Faites tomber les épinards et égouttez-les. {5} | Mélangez avec feta, œufs, oignons et aneth. | Montez entre des feuilles huilées dans un plat. | Faites cuire au four à 190 °C. {35}
+
+Gemista | ME | dj,di | 80 | 4 | fo | Grèce | gemista
+tomate 4 p, poivron 4 p, riz 150 g, oignon 1 p, menthe 5 g, persil 20 g, pomme-de-terre 2 p, huile-olive 60 ml
+Évidez tomates et poivrons ; gardez la pulpe. | Mélangez riz cru, pulpe, oignon et herbes. | Farcissez, entourez de pommes de terre, arrosez d’huile. | Faites cuire au four à 190 °C. {60}
+
+Fasolada | ME | dj,di | 50 | 4 | pl,ca | Grèce | fasolada
+haricots-blancs 600 g, carotte 2 p, celeri 2 p, oignon 1 p, concentre-tomate 30 g, huile-olive 50 ml
+Faites revenir oignon, carottes et céleri. {8} | Ajoutez concentré, haricots et eau. {30} | Ajoutez l’huile à la fin. | Servez avec du pain.
+
+Gigantes plaki | ME | dj,di | 60 | 4 | fo | Grèce | gigantes plaki
+haricots-blancs 600 g, tomate-concassee 400 g, oignon 1 p, ail 3 p, aneth 10 g, huile-olive 50 ml
+Mélangez haricots, tomates, oignon, ail et aneth dans un plat. | Arrosez d’huile. | Faites cuire au four à 180 °C. {45} | Servez tiède.
+
+Yaourt grec au miel et aux noix | ME | pd | 5 | 2 | pl | Grèce | greek yogurt honey
+yaourt-grec 300 g, miel 30 g, noix 40 g
+Versez le yaourt dans deux bols. | Ajoutez les noix concassées. | Arrosez de miel.
+
+Horiatiki au halloumi grillé | ME | dj,di | 15 | 4 | po | Chypre | halloumi salad
+halloumi 250 g, tomate 3 p, concombre 1 p, oignon 1 p, olives-noires 60 g, origan 2 g, huile-olive 30 ml
+Faites griller les tranches de halloumi. {4} | Coupez les légumes. | Mélangez avec les olives et l’origan. | Posez le halloumi dessus et arrosez d’huile.
+
+Kleftiko | ME | dj,di | 150 | 4 | fo | Grèce | kleftiko
+agneau 800 g, pomme-de-terre 4 p, ail 6 p, citron 1 p, origan 4 g, huile-olive 40 ml
+Assaisonnez l’agneau avec ail, citron et origan. | Disposez-le avec les pommes de terre dans un papier fermé. | Faites cuire au four à 160 °C. {120} | Ouvrez et faites dorer. {15}
+
+Paella aux fruits de mer | ME | dj,di | 60 | 4 | pl,po | Espagne | seafood paella
+riz 350 g, crevette 300 g, moule 400 g, calamar 200 g, poivron 1 p, tomate 2 p, ail 3 p, safran 0.5 g, paprika 3 g, petits-pois 100 g, huile-olive 50 ml
+Faites revenir calamars, poivron et ail. {8} | Ajoutez tomates, paprika, riz et safran, puis le bouillon. {15} | Ajoutez crevettes, moules et petits pois sans remuer. {10} | Laissez reposer sous un torchon. {5}
+
+Paella valencienne au poulet | ME | dj,di | 60 | 4 | pl,po | Espagne | valencian paella
+riz 350 g, cuisse-poulet 4 p, haricot-vert 200 g, haricots-blancs 150 g, tomate 2 p, paprika 3 g, safran 0.5 g, huile-olive 50 ml
+Faites dorer le poulet. {12} | Ajoutez les haricots et la tomate. {5} | Ajoutez paprika, safran, eau et riz. {20} | Laissez reposer.
+
+Tortilla espagnole | ME | pd,dj,di | 40 | 4 | pl,po | Espagne | spanish tortilla
+pomme-de-terre 4 p, oignon 1 p, oeuf 6 p, huile-olive 100 ml
+Faites cuire doucement pommes de terre et oignon dans l’huile. {20} | Égouttez et mélangez avec les œufs battus. | Faites cuire à la poêle. {6} | Retournez et terminez la cuisson. {4}
+
+Gaspacho | ME | dj,di | 15 | 4 | mx | Espagne | gazpacho
+tomate 6 p, concombre 1 p, poivron 1 p, ail 1 p, pain-mie 2 p, vinaigre 20 ml, huile-olive 50 ml
+Mixez tous les légumes avec le pain. | Ajoutez vinaigre et huile. | Mettez au frais. | Servez très froid.
+
+Pan con tomate | ME | pd | 10 | 2 | po | Espagne | pan con tomate
+baguette 0.5 p, tomate 2 p, ail 1 p, huile-olive 20 ml
+Faites griller les tranches de pain. {3} | Frottez-les d’ail. | Râpez les tomates dessus. | Arrosez d’huile.
+
+Pisto manchego | ME | dj,di | 40 | 4 | pl,po | Espagne | pisto
+courgette 2 p, poivron 2 p, oignon 1 p, tomate 4 p, ail 2 p, oeuf 4 p, huile-olive 40 ml
+Faites revenir oignon et poivrons. {8} | Ajoutez courgettes et tomates. {20} | Posez un œuf sur chaque assiette. | Servez chaud.
+
+Pois chiches aux épinards à la sévillane | ME | dj,di | 25 | 4 | pl,po | Espagne | espinacas con garbanzos
+pois-chiche 500 g, epinard 400 g, ail 4 p, cumin 3 g, paprika 3 g, pain-mie 1 p, vinaigre 15 ml, huile-olive 40 ml
+Faites dorer l’ail et le pain dans l’huile, écrasez-les avec les épices. {4} | Faites tomber les épinards. {5} | Ajoutez les pois chiches et la pâte d’ail. {8} | Ajoutez le vinaigre.
+
+Calamars à la romaine | ME | dj,di | 25 | 4 | pl,po | Espagne | calamari
+calamar 500 g, farine 100 g, oeuf 1 p, citron 1 p, huile-tournesol 200 ml
+Coupez les calamars en anneaux. | Passez-les dans l’œuf puis la farine. | Faites-les frire. {3} | Servez avec le citron.
+
+Lentilles à l’espagnole | ME | dj,di | 50 | 4 | pl,ca | Espagne | lentejas
+lentilles-vertes 300 g, carotte 2 p, pomme-de-terre 2 p, oignon 1 p, poivron 1 p, paprika 4 g, ail 2 p, huile-olive 40 ml
+Faites revenir les légumes. {8} | Ajoutez lentilles, paprika et eau. {30} | Ajoutez les pommes de terre. {15} | Servez chaud.
+
+Churros au chocolat | ME | pd | 40 | 4 | pl,po,ca | Espagne | churros
+farine 200 g, sucre 40 g, chocolat-noir 100 g, lait 300 ml, huile-tournesol 250 ml
+Versez la farine dans 250 ml d’eau bouillante et mélangez. | Formez des bâtonnets avec une poche. | Faites-les frire et roulez-les dans le sucre. {4} | Servez avec le chocolat fondu dans le lait.
+
+Bacalhau à brás simplifié | ME | dj,di | 30 | 4 | pl,po | Portugal | bacalhau a bras
+poisson-blanc 400 g, pomme-de-terre 4 p, oignon 2 p, oeuf 4 p, olives-noires 40 g, persil 15 g, huile-olive 50 ml
+Faites frire les pommes de terre en allumettes. {12} | Faites revenir oignon et poisson émietté. {8} | Ajoutez les pommes de terre et les œufs battus, remuez doucement. {3} | Décorez d’olives et de persil.
+
+Caldo verde | ME | dj,di | 35 | 4 | pl,ca,mx | Portugal | caldo verde
+pomme-de-terre 5 p, chou 0.3 p, oignon 1 p, ail 2 p, huile-olive 40 ml
+Faites cuire pommes de terre, oignon et ail dans 1,5 L d’eau. {20} | Écrasez-les ou mixez. | Ajoutez le chou en fines lanières. {5} | Ajoutez l’huile.
+
+Sardines grillées à la portugaise | ME | dj,di | 25 | 4 | po | Portugal | grilled sardines
+sardine 600 g, pomme-de-terre 4 p, poivron 2 p, citron 1 p, huile-olive 40 ml
+Faites cuire les pommes de terre à l’eau. {20} | Faites griller les sardines. {6} | Faites griller les poivrons en lanières. {8} | Servez avec le citron et l’huile.
+
+Pastéis de nata simplifiés | ME | pd | 40 | 6 | ca,fo | Portugal | pasteis de nata
+pate-feuilletee 1 p, lait 250 ml, creme 150 g, oeuf 3 p, sucre 100 g, maizena 20 g, cannelle 2 g
+Tapissez des moules avec la pâte roulée. | Faites épaissir lait, crème, sucre et fécule, puis ajoutez les jaunes. {6} | Remplissez les moules. | Faites cuire au four très chaud. {15}
+
+Ftira maltaise | ME | dj | 15 | 2 | pl | Malte | maltese ftira
+baguette 0.5 p, tomate 2 p, thon 120 g, capres 10 g, olives 30 g, oignon 0.5 p, huile-olive 20 ml
+Ouvrez le pain et frottez-le de tomate. | Garnissez de thon, câpres, olives et oignon. | Arrosez d’huile. | Refermez et servez.
+
+Ćevapi | ME | dj,di | 30 | 4 | po | Bosnie | cevapi
+viande-hachee 600 g, ail 2 p, paprika 3 g, oignon 1 p, pain-pita 4 p, poivron 1 p
+Mélangez viande, ail et paprika, formez des petites saucisses. | Faites-les griller. {10} | Servez dans le pain avec oignon cru. | Ajoutez le poivron grillé.
+
+Shopska | ME | dj,di | 15 | 4 | pl | Bulgarie | shopska salad
+tomate 4 p, concombre 1 p, poivron 1 p, oignon 1 p, feta 150 g, huile-olive 30 ml
+Coupez les légumes en dés. | Mélangez. | Râpez la feta dessus. | Arrosez d’huile.
+
+Börek au fromage des Balkans | ME | pd,dj | 50 | 6 | fo | Serbie | burek cheese
+brick 10 p, feta 250 g, yaourt 2 pot, oeuf 2 p, huile-tournesol 60 ml
+Mélangez feta, yaourt et œufs. | Garnissez les feuilles huilées et roulez-les en spirale dans un plat. | Faites cuire au four à 200 °C. {30} | Servez tiède.

@@ -1,0 +1,96 @@
+# Royaume-Uni, Irlande, Australie, Nouvelle-Zélande, Afrique du Sud anglophone (rangées en « Américaine »)
+Fish and chips | AM | dj,di | 40 | 4 | pl,po | Royaume-Uni | fish and chips
+poisson-blanc 600 g, farine 150 g, pomme-de-terre 6 p, petits-pois 300 g, citron 1 p, huile-tournesol 150 ml
+Faites dorer les frites. {20} | Plongez le poisson dans une pâte farine-eau et faites-le frire. {6} | Faites cuire les petits pois et écrasez-les. {6} | Servez avec le citron.
+
+Shepherd’s pie à l’agneau | AM | dj,di | 70 | 6 | pl,ca,po,fo | Royaume-Uni | shepherds pie lamb
+agneau 600 g, carotte 2 p, oignon 1 p, petits-pois 150 g, concentre-tomate 30 g, pomme-de-terre 8 p, lait 200 ml, beurre 40 g
+Faites revenir l’agneau haché avec les légumes et le concentré. {15} | Préparez une purée. {25} | Couvrez la viande de purée. | Faites dorer au four. {25}
+
+Petit-déjeuner anglais végétarien | AM | pd | 25 | 2 | pl,po | Royaume-Uni | english breakfast
+oeuf 2 p, haricots-blancs 200 g, tomate-concassee 100 g, champignon 150 g, tomate 1 p, pain-mie 2 p
+Faites chauffer haricots et tomate concassée. {6} | Faites sauter champignons et demi-tomates. {6} | Faites cuire les œufs au plat. {3} | Servez avec les toasts.
+
+Porridge écossais aux pommes | AM | pd | 15 | 2 | pl,ca | Écosse | scottish porridge
+avoine 100 g, lait 400 ml, pomme 1 p, cannelle 1 g, miel 20 g
+Faites cuire l’avoine dans le lait en remuant. {8} | Râpez la pomme dedans. | Ajoutez la cannelle. | Servez avec le miel.
+
+Scones | AM | pd | 30 | 6 | fo | Royaume-Uni | scones
+farine 300 g, beurre 70 g, lait 150 ml, sucre 40 g, levure 12 g, confiture 80 g
+Sablez farine, levure, sucre et beurre. | Ajoutez le lait et formez une pâte. | Découpez des disques épais. | Faites cuire au four à 210 °C. {13}
+
+Cottage pie au bœuf | AM | dj,di | 70 | 6 | pl,ca,po,fo | Royaume-Uni | cottage pie
+viande-hachee 600 g, oignon 1 p, carotte 2 p, bouillon 1 p, pomme-de-terre 8 p, beurre 40 g, cheddar 60 g
+Faites revenir la viande et les légumes, mouillez de bouillon. {20} | Préparez une purée. {25} | Montez dans un plat et ajoutez le fromage. | Faites gratiner. {20}
+
+Soupe aux poireaux et pommes de terre | AM | dj,di | 35 | 4 | pl,ca,mx | Irlande | leek potato soup
+poireau 3 p, pomme-de-terre 4 p, oignon 1 p, beurre 30 g, lait 200 ml
+Faites fondre poireaux et oignon dans le beurre. {8} | Ajoutez pommes de terre et 1 L d’eau. {20} | Mixez. | Ajoutez le lait.
+
+Irish stew | AM | dj,di | 120 | 4 | pl,ca | Irlande | irish stew
+agneau 700 g, pomme-de-terre 6 p, carotte 3 p, oignon 2 p, thym 2 g, persil 15 g
+Rangez viande et légumes en couches dans une cocotte. | Couvrez d’eau avec le thym. | Laissez mijoter. {100} | Parsemez de persil.
+
+Colcannon | AM | dj,di | 35 | 4 | pl,ca | Irlande | colcannon
+pomme-de-terre 6 p, chou 0.3 p, oignon-vert 3 p, beurre 40 g, lait 150 ml
+Faites cuire les pommes de terre. {20} | Faites cuire le chou émincé. {6} | Écrasez avec lait et beurre. | Ajoutez chou et oignon vert.
+
+Jacket potato au thon | AM | dj,di | 70 | 4 | fo | Royaume-Uni | jacket potato
+pomme-de-terre 4 p, thon 200 g, mayonnaise 50 g, mais 100 g, cheddar 60 g
+Faites cuire les pommes de terre entières au four à 200 °C. {60} | Mélangez thon, mayonnaise et maïs. | Ouvrez les pommes de terre et garnissez. | Ajoutez le fromage.
+
+Welsh rarebit | AM | dj | 15 | 2 | fo | Pays de Galles | welsh rarebit
+pain-mie 4 p, cheddar 150 g, moutarde 10 g, lait 40 ml, beurre 10 g
+Faites fondre fromage, lait, moutarde et beurre. {3} | Faites griller le pain. | Nappez de fromage. | Faites gratiner. {4}
+
+Curry de poulet à l’anglaise | AM | dj,di | 45 | 4 | pl,ca | Royaume-Uni | chicken curry british
+poulet 600 g, oignon 2 p, curry-poudre 10 g, tomate-concassee 400 g, pomme 1 p, riz 300 g, huile-tournesol 30 ml
+Faites revenir les oignons et le curry. {6} | Ajoutez poulet, tomates et pomme râpée. {25} | Laissez épaissir. | Servez avec le riz.
+
+Salade de betteraves au fromage frais | AM | dj,di | 10 | 4 | pl | Australie | beetroot salad
+betterave 4 p, roquette 100 g, fromage-frais 120 g, noix 40 g, vinaigre 15 ml, huile-olive 30 ml
+Coupez les betteraves. | Disposez sur la roquette. | Ajoutez fromage et noix. | Assaisonnez.
+
+Pavlova aux fruits | AM | pd | 120 | 8 | fo | Australie | pavlova
+oeuf 4 p, sucre 220 g, maizena 10 g, vinaigre 5 ml, creme 250 g, fraise 250 g, kiwi 2 p
+Montez les blancs en neige avec le sucre. | Ajoutez fécule et vinaigre. | Faites cuire au four doux à 120 °C. {90} | Garnissez de crème fouettée et de fruits.
+
+Toast à la crème de cacahuète et banane d’Australie | AM | pd | 5 | 2 | pl | Australie | banana toast
+pain-complet 4 p, beurre-cacahuete 40 g, banane 1 p, miel 10 g
+Faites griller le pain. | Tartinez de beurre de cacahuète. | Ajoutez la banane. | Arrosez de miel.
+
+Bol de quinoa et légumes rôtis | AM | dj,di | 40 | 4 | ca,fo | Australie | quinoa bowl
+quinoa 250 g, patate-douce 2 p, brocoli 1 p, pois-chiche 300 g, tahini 40 g, citron 1 p, huile-olive 30 ml
+Faites rôtir patates douces, brocoli et pois chiches. {25} | Faites cuire le quinoa. {15} | Mélangez tahini, citron et eau. | Montez les bols et nappez de sauce.
+
+Pie au poulet et champignons | AM | dj,di | 60 | 6 | po,fo | Royaume-Uni | chicken pie
+pate-feuilletee 1 p, poulet 500 g, champignon 250 g, oignon 1 p, creme 150 g, farine 20 g, oeuf 1 p
+Faites revenir poulet, oignon et champignons. {10} | Ajoutez farine et crème. {4} | Versez dans un plat et couvrez de pâte dorée à l’œuf. | Faites cuire au four à 200 °C. {30}
+
+Salade de patates douces et feta | AM | dj,di | 35 | 4 | fo | Nouvelle-Zélande | sweet potato feta salad
+patate-douce 3 p, roquette 100 g, feta 120 g, pignon 30 g, huile-olive 30 ml, vinaigre 15 ml
+Faites rôtir les patates douces en cubes. {25} | Disposez sur la roquette. | Ajoutez feta et pignons. | Assaisonnez.
+
+Kedgeree | AM | pd,dj | 35 | 4 | pl,ca | Royaume-Uni | kedgeree
+riz 300 g, poisson-blanc 400 g, oeuf 4 p, oignon 1 p, curry-poudre 5 g, beurre 30 g, persil 15 g
+Faites pocher le poisson et cuire les œufs durs. {10} | Faites revenir l’oignon avec le curry. {5} | Ajoutez le riz cuit et le poisson émietté. {4} | Ajoutez les œufs et le persil.
+
+Crumble aux pommes | AM | pd | 50 | 6 | fo | Royaume-Uni | apple crumble
+pomme 6 p, farine 150 g, beurre 100 g, sucre 100 g, cannelle 2 g, avoine 40 g
+Coupez les pommes dans un plat avec la cannelle. | Sablez farine, sucre, beurre et avoine. | Couvrez les pommes. | Faites cuire au four à 180 °C. {35}
+
+Haricots blancs à la tomate sur toast | AM | pd,dj | 15 | 2 | pl,ca | Royaume-Uni | beans on toast
+haricots-blancs 300 g, tomate-concassee 200 g, sucre 5 g, pain-complet 4 p, beurre 10 g
+Faites mijoter haricots et tomate avec le sucre. {10} | Faites griller le pain. | Beurrez. | Versez les haricots dessus.
+
+Bunny chow au curry de haricots | AM | dj,di | 40 | 4 | pl,ca | Afrique du Sud | bunny chow
+baguette 1 p, haricots-rouges 400 g, pomme-de-terre 2 p, tomate 2 p, oignon 1 p, curry-poudre 8 g, huile-tournesol 30 ml
+Préparez un curry de haricots et pommes de terre. {25} | Coupez le pain en tronçons et évidez-les. | Remplissez de curry. | Servez chaud.
+
+Soupe de courge et carotte au gingembre | AM | dj,di | 35 | 4 | pl,ca,mx | Australie | pumpkin carrot soup
+potiron 800 g, carotte 3 p, oignon 1 p, gingembre 15 g, lait-coco 200 ml
+Faites revenir oignon et gingembre. {4} | Ajoutez potiron, carottes et eau. {25} | Mixez. | Ajoutez le lait de coco.
+
+Fish pie | AM | dj,di | 60 | 6 | pl,ca,fo | Royaume-Uni | fish pie
+poisson-blanc 400 g, saumon 200 g, lait 500 ml, beurre 50 g, farine 40 g, pomme-de-terre 8 p, petits-pois 150 g
+Faites pocher le poisson dans le lait. {8} | Préparez une sauce avec ce lait. {8} | Mélangez poisson et petits pois, couvrez de purée. | Faites dorer au four. {25}
