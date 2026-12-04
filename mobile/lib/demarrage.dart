@@ -67,13 +67,13 @@ class Dependances {
             ? AgentIAClaude(depot, cle: AgentIAClaude.cleCompilee)
             : AgentIALocal(depot));
     final planning = ServicePlanning(agentIA, auth, courses, depot);
-    final profil = ServiceProfil(auth, depot);
+    final profil = ServiceProfil(auth, depot)..apresEnregistrement = planning.reverifier;
 
     final u = await auth.restaurerSession();
     final courant = u?.planningCourant;
     if (courant != null) {
       await courses.restaurer(courant);
-      planning.actualiser();
+      await planning.reverifier(); // une semaine enregistrée avant doit encore être sûre
     }
 
     return Dependances._(

@@ -80,6 +80,9 @@ class ServiceProfil extends ChangeNotifier {
     return valide;
   }
 
+  /// Appelé après chaque enregistrement du profil : la semaine est revérifiée (voir demarrage.dart).
+  Future<void> Function()? apresEnregistrement;
+
   /// « Créer mon profil » (séquence 2, messages 12 à 17) : calcule le besoin et les macros,
   /// rattache le profil à l'utilisateur et l'enregistre.
   Future<ProfilNutritionnel> finaliserProfil(Utilisateur u) async {
@@ -99,6 +102,7 @@ class ServiceProfil extends ChangeNotifier {
     }
     await _auth.enregistrer(u); // 16 : enregistrer(profil)
     _brouillon = p.copie(_referentiel);
+    await apresEnregistrement?.call();
     notifyListeners();
     return p; // 17 : profil
   }

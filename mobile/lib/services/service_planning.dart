@@ -27,6 +27,8 @@ class ServicePlanning extends ChangeNotifier {
   bool _enCours = false;
   String? _erreur;
   Depassement? _depassement;
+  Future<PlanningSemaine>? _generation;
+  int _platsRemplaces = 0;
 
   bool get enCours => _enCours;
 
@@ -36,11 +38,18 @@ class ServicePlanning extends ChangeNotifier {
   /// Écart au budget et repas les plus chers, si le panier dépasse le budget.
   Depassement? get depassement => _depassement;
 
+  /// Nombre de plats changés par la dernière revérification (message de l'écran Profil).
+  int get platsRemplaces => _platsRemplaces;
+
   PlanningSemaine? get planning => _auth.utilisateurCourant?.planningCourant;
 
   /// Séquence 3. En cas d'erreur de l'agent, l'ancien planning reste en place
   /// et [erreur] est rempli (alt « pas de réponse »).
-  Future<PlanningSemaine> genererSemaine(Utilisateur u) async {
+  /// Un deuxième appui pendant la génération attend la même semaine : il n'en crée pas une autre.
+  Future<PlanningSemaine> genererSemaine(Utilisateur u) =>
+      _generation ??= _genererSemaine(u).whenComplete(() => _generation = null);
+
+  Future<PlanningSemaine> _genererSemaine(Utilisateur u) async {
     final p = u.profil;
     if (p == null || !p.estComplet()) throw StateError('Profil incomplet');
     _enCours = true;
@@ -75,6 +84,48 @@ class ServicePlanning extends ChangeNotifier {
       _enCours = false;
       notifyListeners();
     }
+  }
+
+  /// Le profil a changé : la semaine affichée est vérifiée de nouveau avec les nouvelles allergies,
+  /// les appareils et le nombre de personnes. Un plat interdit est remplacé. Si aucune recette ne
+  /// convient, la semaine est retirée : un plat dangereux ne reste jamais affiché.
+  Future<void> reverifier() async {
+    final u = _auth.utilisateurCourant;
+    final p = u?.profil;
+    final ancien = planning;
+    _platsRemplaces = 0;
+    if (u == null || p == null || ancien == null) return notifyListeners();
+    final repas = [
+      for (final r in ancien.repas) Repas(jour: r.jour, type: r.type, portions: p.nbPersonnes, recette: r.recette),
+    ];
+    try {
+      for (final r in repas) {
+        await _rendreSur(r, p, repas);
+      }
+      for (var i = 0; i < repas.length; i++) {
+        if (repas[i].recette != ancien.repas[i].recette) _platsRemplaces++;
+      }
+      final nouveau = PlanningSemaine(
+        id: ancien.id,
+        dateDebut: ancien.dateDebut,
+        dateGeneration: ancien.dateGeneration,
+        cibleKcalJour: p.besoinKcal,
+        repas: repas,
+        catalogue: p.enseigne?.catalogue,
+      );
+      u.remplacerPlanningCourant(nouveau);
+      _erreur = null;
+      _calculerDepassement(nouveau, p);
+      await _auth.enregistrer(u);
+      if (_courses.liste != null) await _courses.genererListe(nouveau);
+    } catch (e) {
+      _erreur = e is ErreurPlanning ? e.message : 'La semaine n’a pas pu être vérifiée. Préparez-en une nouvelle.';
+      _depassement = null;
+      u.oublierPlannings();
+      await _auth.enregistrer(u);
+      await _courses.oublierListe();
+    }
+    notifyListeners();
   }
 
   /// Vérifie un repas proposé par l'agent ; le remplace tant qu'il n'est pas sûr.

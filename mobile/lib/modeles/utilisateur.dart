@@ -47,6 +47,15 @@ class Utilisateur {
     }
   }
 
+  /// Remplace le planning courant par sa version revérifiée (même identifiant).
+  void remplacerPlanningCourant(PlanningSemaine p) {
+    if (_plannings.isNotEmpty) _plannings.removeLast();
+    _plannings.add(p);
+  }
+
+  /// Plus aucun planning n'est sûr pour ce profil : rien ne doit rester affiché.
+  void oublierPlannings() => _plannings.clear();
+
   /// Remplit le compte. Faux si le nom, l'e-mail ou le mot de passe ne respecte pas les règles.
   bool creerCompte(String nom, String email, String motDePasse) {
     if (erreurNom(nom) != null || erreurEmail(email) != null || erreurMotDePasse(motDePasse) != null) {

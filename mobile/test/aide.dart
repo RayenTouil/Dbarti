@@ -10,10 +10,10 @@ import 'package:flutter_test/flutter_test.dart';
 final aujourdhuiDesTests = DateTime(2026, 11, 24, 9);
 
 /// Prépare l'application avec une base en mémoire et l'horloge fixée.
-Future<Dependances> preparer({AgentIA? agent, bool collecter = false}) async {
+Future<Dependances> preparer({AgentIA? agent, bool collecter = false, BaseDeDonnees? base}) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   maintenant = () => aujourdhuiDesTests;
-  return Dependances.creer(base: BaseDeDonneesMemoire(), agent: agent, collecter: collecter);
+  return Dependances.creer(base: base ?? BaseDeDonneesMemoire(), agent: agent, collecter: collecter);
 }
 
 /// Crée le compte de Yasmine et remplit les 6 étapes du questionnaire (persona de la semaine 2).
