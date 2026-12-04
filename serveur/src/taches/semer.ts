@@ -1,34 +1,32 @@
-// Première mise en ligne : envoie les 22 recettes, les ingrédients et les enseignes de l'application
-// dans Firestore. Sans danger si on le relance (les documents sont fusionnés).
+// Mise en route, et après chaque modification des fichiers de l'équipe : envoie dans Firestore
+// les ingrédients (donnees/monde/ingredients.txt), les 22 recettes de l'application, les recettes
+// du monde (donnees/monde/recettes-*.txt) et les enseignes. Sans danger si on le relance.
 //   npm run semer
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
-import type { Categorie } from '../commun/types.js';
+import { lireIngredients, lireRecettes } from '../recettes/monde.js';
 import { exiger, stockage } from './commun.js';
 
 exiger('GOOGLE_APPLICATION_CREDENTIALS');
-const lire = (nom: string) => JSON.parse(readFileSync(new URL(`../../../mobile/assets/donnees/${nom}`, import.meta.url), 'utf8'));
+const monde = new URL('../../donnees/monde/', import.meta.url);
+const app = new URL('../../../mobile/assets/donnees/', import.meta.url);
+const json = (nom: string) => JSON.parse(readFileSync(new URL(nom, app), 'utf8'));
 
-/** Origine des ingrédients de départ (pour calculer les régimes des futures recettes). */
-const CATEGORIES: Record<string, Categorie> = {
-  thon: 'poisson', dorade: 'poisson', poulet: 'viande', oeuf: 'oeuf',
-  yaourt: 'laitier', lait: 'laitier', feta: 'laitier', 'fromage-rape': 'laitier',
-};
-/** Poids moyen d'une pièce, pour calculer les calories. */
-const PIECES: Record<string, number> = {
-  oeuf: 55, banane: 120, orange: 150, tortilla: 60, concombre: 300, 'pate-pizza': 250, dorade: 400,
-};
+const ingredients = lireIngredients(readFileSync(new URL('ingredients.txt', monde), 'utf8'));
+const parId = new Map(ingredients.map((i) => [i.id, i]));
+const recettes = readdirSync(monde).filter((f) => f.startsWith('recettes-')).flatMap((f) => {
+  const { recettes, erreurs } = lireRecettes(readFileSync(new URL(f, monde), 'utf8'), parId);
+  if (erreurs.length) throw new Error(`${f} :\n${erreurs.join('\n')}`);
+  return recettes;
+});
 
 const s = stockage();
-const ingredients = lire('ingredients.json') as Array<Record<string, unknown> & { id: string }>;
-await s.ecrire('ingredients', ingredients.map((i) => [i.id, {
-  ...i, allergenes: i.allergenes ?? [], categorie: CATEGORIES[i.id] ?? 'vegetal',
-  ...(PIECES[i.id] ? { grammesParPiece: PIECES[i.id] } : {}),
-}] as const));
+await s.ecrire('ingredients', ingredients.map((i) => [i.id, { ...i }] as const));
 
-const savoir = lire('agent_ia.json');
-const recettes = lire('recettes.json') as Array<Record<string, unknown> & { id: string }>;
-await s.ecrire('recettes', recettes.map((r) => [r.id, {
+// Les 22 recettes de l'application, avec ce que l'agent local sait d'elles.
+const savoir = json('agent_ia.json');
+const depart = json('recettes.json') as Array<Record<string, unknown> & { id: string }>;
+await s.ecrire('recettes', depart.map((r) => [r.id, {
   ...r,
   typesRepas: savoir.typesDeRepas[r.id] ?? ['dejeuner', 'diner'],
   ...(savoir.methodes[r.id] ? { methodes: savoir.methodes[r.id] } : {}),
@@ -37,6 +35,13 @@ await s.ecrire('recettes', recettes.map((r) => [r.id, {
   statut: 'verifiee',
 }] as const));
 
-const enseignes = lire('enseignes.json') as Array<Record<string, unknown> & { id: string }>;
+// Les recettes du monde. La photo, cherchée ensuite par `npm run photos`, n'est pas effacée.
+await s.ecrire('recettes', recettes.map((r) => {
+  const { photoUrl: _photo, ...sansPhoto } = r;
+  return [r.id, sansPhoto] as const;
+}));
+
+const enseignes = json('enseignes.json') as Array<Record<string, unknown> & { id: string }>;
 await s.ecrire('enseignes', enseignes.map((e) => [e.id, e] as const));
-console.log(`Envoyé : ${ingredients.length} ingrédients, ${recettes.length} recettes, ${enseignes.length} enseignes.`);
+const aVerifier = ingredients.filter((i) => i.aVerifier).length;
+console.log(`Envoyé : ${ingredients.length} ingrédients (${aVerifier} à vérifier), ${depart.length + recettes.length} recettes, ${enseignes.length} enseignes.`);

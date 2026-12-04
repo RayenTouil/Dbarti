@@ -1,0 +1,104 @@
+# France
+Ratatouille | FR | dj,di | 60 | 4 | pl,ca,po | France | ratatouille
+aubergine 1 p, courgette 2 p, poivron 2 p, tomate 4 p, oignon 1 p, ail 3 p, thym 2 g, huile-olive 50 ml
+Faites revenir séparément les légumes en dés. {20} | Réunissez-les avec l’ail et le thym. | Laissez mijoter. {30} | Servez chaud ou froid.
+
+Blanquette de poulet | FR | dj,di | 60 | 4 | pl,ca | France | chicken blanquette
+poulet 700 g, carotte 3 p, champignon 250 g, oignon 1 p, creme 150 g, farine 30 g, beurre 30 g, citron 1 p, riz 300 g
+Faites cuire le poulet et les carottes dans l’eau avec l’oignon. {30} | Faites un roux avec beurre et farine, mouillez de bouillon. {5} | Ajoutez champignons, crème et citron. {10} | Servez avec le riz.
+
+Bœuf bourguignon sans vin | FR | dj,di | 180 | 6 | pl,ca | France | beef stew
+boeuf 1000 g, carotte 4 p, oignon 2 p, champignon 250 g, concentre-tomate 30 g, farine 30 g, thym 2 g, laurier 1 g, huile-tournesol 40 ml
+Faites dorer la viande. {12} | Ajoutez oignons, farine et concentré, puis eau et herbes. {5} | Laissez mijoter longtemps. {130} | Ajoutez carottes et champignons pour la fin. {30}
+
+Quiche aux légumes | FR | dj,di | 60 | 6 | po,fo | France | vegetable quiche
+pate-feuilletee 1 p, oeuf 4 p, creme 200 g, lait 200 ml, courgette 1 p, poivron 1 p, emmental 100 g
+Faites revenir les légumes. {8} | Battez œufs, crème et lait. | Garnissez la pâte de légumes, versez l’appareil et le fromage. | Faites cuire au four à 180 °C. {35}
+
+Quiche au thon et tomates | FR | dj,di | 55 | 6 | fo | France | tuna quiche
+pate-feuilletee 1 p, oeuf 4 p, creme 200 g, lait 150 ml, thon 200 g, tomate 2 p, emmental 80 g
+Répartissez thon et tomates sur la pâte. | Versez les œufs battus avec crème et lait. | Ajoutez le fromage. | Faites cuire au four à 180 °C. {35}
+
+Gratin dauphinois | FR | dj,di | 80 | 6 | ca,fo | France | gratin dauphinois
+pomme-de-terre 8 p, lait 500 ml, creme 200 g, ail 2 p, beurre 20 g
+Faites cuire les pommes de terre en tranches dans le lait aillé. {10} | Rangez-les dans un plat beurré. | Ajoutez la crème. | Faites cuire au four à 170 °C. {60}
+
+Gratin de chou-fleur | FR | dj,di | 50 | 4 | pl,ca,fo | France | cauliflower gratin
+chou-fleur 1 p, beurre 30 g, farine 30 g, lait 500 ml, emmental 100 g
+Faites cuire le chou-fleur à l’eau. {10} | Préparez une béchamel. {8} | Nappez le chou-fleur et couvrez de fromage. | Faites gratiner. {20}
+
+Soupe à l’oignon | FR | dj,di | 60 | 4 | pl,ca,fo | France | french onion soup
+oignon 6 p, beurre 40 g, farine 20 g, bouillon 2 p, baguette 0.5 p, emmental 120 g
+Faites fondre longuement les oignons dans le beurre. {30} | Ajoutez la farine puis le bouillon. {20} | Versez dans des bols, ajoutez pain et fromage. | Faites gratiner. {8}
+
+Velouté de potiron | FR | dj,di | 40 | 4 | pl,ca,mx | France | pumpkin soup
+potiron 1000 g, pomme-de-terre 2 p, oignon 1 p, creme 100 g, beurre 20 g
+Faites revenir l’oignon dans le beurre. {4} | Ajoutez potiron, pommes de terre et eau. {25} | Mixez. | Ajoutez la crème.
+
+Soupe de légumes maison | FR | dj,di | 40 | 4 | pl,ca,mx | France | vegetable soup
+carotte 3 p, poireau 1 p, pomme-de-terre 3 p, navet 1 p, oignon 1 p, huile-olive 20 ml
+Coupez tous les légumes. | Faites-les cuire dans 1,5 L d’eau. {30} | Mixez ou écrasez. | Ajoutez l’huile.
+
+Poulet rôti et pommes de terre | FR | dj,di | 90 | 4 | fo | France | roast chicken
+poulet-entier 1400 g, pomme-de-terre 6 p, ail 4 p, thym 3 g, beurre 30 g, huile-olive 30 ml
+Frottez le poulet de beurre et de thym. | Entourez-le de pommes de terre et d’ail. | Faites cuire au four à 200 °C en arrosant. {75} | Laissez reposer avant de découper.
+
+Hachis parmentier | FR | dj,di | 60 | 6 | pl,ca,po,fo | France | shepherds pie
+viande-hachee 600 g, pomme-de-terre 8 p, oignon 1 p, lait 200 ml, beurre 40 g, emmental 80 g
+Faites une purée avec les pommes de terre, le lait et le beurre. {25} | Faites revenir la viande et l’oignon. {10} | Montez viande puis purée dans un plat, couvrez de fromage. | Faites gratiner. {20}
+
+Croque-monsieur à la dinde | FR | dj,di | 20 | 2 | fo | France | croque monsieur
+pain-mie 4 p, dinde 100 g, emmental 80 g, beurre 20 g, lait 100 ml, farine 10 g
+Beurrez le pain. | Garnissez de dinde et de fromage. | Nappez d’une petite béchamel. | Faites dorer au four. {12}
+
+Omelette aux champignons | FR | pd,dj,di | 15 | 2 | pl,po | France | mushroom omelette
+oeuf 4 p, champignon 150 g, beurre 15 g, persil 10 g
+Faites sauter les champignons dans le beurre. {5} | Versez les œufs battus. | Pliez l’omelette quand elle est encore moelleuse. {3} | Parsemez de persil.
+
+Crêpes | FR | pd | 40 | 6 | pl,po | France | crepes
+farine 250 g, oeuf 3 p, lait 500 ml, beurre 30 g, sucre 30 g
+Mélangez farine, sucre et œufs, puis le lait peu à peu. | Ajoutez le beurre fondu. | Laissez reposer. {20} | Faites cuire les crêpes à la poêle. {2}
+
+Pain perdu | FR | pd | 15 | 2 | po | France | french toast
+pain-mie 4 p, oeuf 2 p, lait 150 ml, sucre 20 g, cannelle 1 g, beurre 15 g
+Battez œufs, lait, sucre et cannelle. | Trempez le pain. | Faites-le dorer au beurre. {5} | Servez chaud.
+
+Tartine beurre confiture et chocolat chaud | FR | pd | 10 | 2 | pl,ca | France | breakfast tartine
+baguette 0.5 p, beurre 20 g, confiture 40 g, lait 400 ml, cacao 15 g, sucre 15 g
+Faites chauffer le lait avec le cacao et le sucre. {4} | Coupez la baguette en tartines. | Beurrez et ajoutez la confiture. | Servez ensemble.
+
+Clafoutis aux fruits | FR | pd | 50 | 6 | fo | France | clafoutis
+oeuf 3 p, farine 80 g, sucre 80 g, lait 300 ml, poire 3 p, beurre 15 g
+Rangez les fruits en morceaux dans un plat beurré. | Mélangez œufs, sucre, farine et lait. | Versez sur les fruits. | Faites cuire au four à 180 °C. {35}
+
+Gâteau au yaourt | FR | pd | 50 | 8 | fo | France | yogurt cake
+yaourt 1 pot, sucre 200 g, farine 250 g, oeuf 3 p, huile-tournesol 80 ml, levure 10 g
+Mélangez yaourt, sucre et œufs. | Ajoutez farine, levure et huile. | Versez dans un moule. | Faites cuire au four à 180 °C. {35}
+
+Salade niçoise | FR | dj,di | 25 | 4 | pl,ca | France | salade nicoise
+haricot-vert 300 g, pomme-de-terre 3 p, oeuf 4 p, thon 200 g, tomate 3 p, olives-noires 50 g, anchois 30 g, huile-olive 40 ml
+Faites cuire haricots, pommes de terre et œufs. {15} | Coupez tomates et pommes de terre. | Disposez tout sur un plat avec thon, olives et anchois. | Assaisonnez d’huile.
+
+Lentilles vertes aux carottes | FR | dj,di | 45 | 4 | pl,ca | France | lentils carrots
+lentilles-vertes 300 g, carotte 3 p, oignon 1 p, thym 2 g, laurier 1 g, huile-olive 30 ml
+Faites revenir l’oignon. {4} | Ajoutez lentilles, carottes, herbes et eau. {35} | Égouttez le surplus. | Ajoutez l’huile.
+
+Papillotes de saumon aux légumes | FR | dj,di | 30 | 4 | fo | France | salmon papillote
+saumon 600 g, courgette 1 p, carotte 2 p, citron 1 p, aneth 5 g, huile-olive 20 ml
+Posez le saumon sur du papier avec les légumes en julienne. | Ajoutez citron, aneth et huile. | Fermez les papillotes. | Faites cuire au four à 200 °C. {18}
+
+Moules marinières sans vin | FR | dj,di | 25 | 4 | pl,ca | France | moules marinieres
+moule 1500 g, oignon 2 p, ail 2 p, persil 20 g, beurre 30 g, creme 100 g, baguette 0.5 p
+Faites fondre oignon et ail dans le beurre. {4} | Ajoutez les moules et un peu d’eau, couvrez. {6} | Ajoutez crème et persil. | Servez avec le pain.
+
+Hachis de poisson à la provençale | FR | dj,di | 30 | 4 | pl,po | France | fish provencal
+poisson-blanc 600 g, tomate 3 p, olives-noires 40 g, ail 2 p, capres 15 g, huile-olive 40 ml, thym 2 g
+Faites revenir ail et tomates. {8} | Ajoutez olives, câpres et thym. | Posez le poisson et couvrez. {10} | Servez avec du riz ou du pain.
+
+Tian provençal | FR | dj,di | 70 | 4 | fo | France | vegetable tian
+courgette 2 p, aubergine 1 p, tomate 4 p, oignon 1 p, ail 2 p, thym 2 g, huile-olive 50 ml
+Coupez les légumes en rondelles. | Rangez-les en alternant dans un plat. | Ajoutez ail, thym et huile. | Faites cuire au four à 180 °C. {55}
+
+Pot-au-feu | FR | dj,di | 180 | 6 | pl,ca | France | pot au feu
+boeuf 1200 g, carotte 6 p, poireau 3 p, navet 3 p, pomme-de-terre 6 p, oignon 1 p, laurier 1 g, thym 2 g
+Faites cuire la viande dans l’eau froide avec oignon et herbes. {120} | Ajoutez carottes, poireaux et navets. {30} | Ajoutez les pommes de terre. {25} | Servez le bouillon puis la viande et les légumes.

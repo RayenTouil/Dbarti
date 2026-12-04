@@ -1,0 +1,108 @@
+# Italie
+Spaghetti à la sauce tomate et basilic | IT | dj,di | 25 | 4 | pl,ca,po | Italie | spaghetti pomodoro
+spaghetti 400 g, tomate-concassee 800 g, ail 3 p, basilic 15 g, huile-olive 40 ml, parmesan 40 g
+Faites revenir l’ail dans l’huile. {2} | Ajoutez les tomates et laissez réduire. {15} | Faites cuire les pâtes. {10} | Mélangez avec la sauce, le basilic et le parmesan.
+
+Spaghetti bolognaise | IT | dj,di | 60 | 4 | pl,ca,po | Italie | spaghetti bolognese
+spaghetti 400 g, viande-hachee 400 g, oignon 1 p, carotte 1 p, celeri 1 p, tomate-concassee 800 g, huile-olive 30 ml, parmesan 40 g
+Faites revenir oignon, carotte et céleri hachés. {8} | Ajoutez la viande. {8} | Ajoutez les tomates et laissez mijoter. {35} | Servez sur les pâtes avec le parmesan.
+
+Spaghetti aglio olio e peperoncino | IT | dj,di | 15 | 4 | pl,ca,po | Italie | aglio olio
+spaghetti 400 g, ail 5 p, piment 1 p, persil 15 g, huile-olive 70 ml
+Faites cuire les pâtes. {10} | Faites dorer doucement l’ail et le piment dans l’huile. {3} | Mélangez avec les pâtes et un peu d’eau de cuisson. | Ajoutez le persil.
+
+Pâtes au pesto | IT | dj,di | 20 | 4 | pl,ca,mx | Italie | pesto pasta
+penne 400 g, basilic 50 g, pignon 30 g, parmesan 50 g, ail 1 p, huile-olive 80 ml
+Mixez basilic, pignons, parmesan, ail et huile. | Faites cuire les pâtes. {10} | Mélangez avec le pesto. | Servez aussitôt.
+
+Lasagnes à la bolognaise | IT | dj,di | 100 | 6 | pl,ca,po,fo | Italie | lasagna
+lasagne 300 g, viande-hachee 500 g, tomate-concassee 800 g, oignon 1 p, beurre 50 g, farine 50 g, lait 600 ml, parmesan 60 g, mozzarella 125 g
+Préparez une sauce à la viande. {40} | Préparez une béchamel. {10} | Alternez pâtes, sauce et béchamel dans un plat. | Couvrez de fromage et faites cuire à 190 °C. {35}
+
+Risotto aux champignons | IT | dj,di | 40 | 4 | pl,ca | Italie | mushroom risotto
+riz 320 g, champignon 300 g, oignon 1 p, bouillon 2 p, beurre 40 g, parmesan 50 g, huile-olive 20 ml
+Faites revenir oignon et champignons. {6} | Ajoutez le riz et nacrez-le. {2} | Ajoutez le bouillon louche par louche en remuant. {18} | Terminez avec beurre et parmesan.
+
+Risotto aux courgettes | IT | dj,di | 40 | 4 | pl,ca | Italie | zucchini risotto
+riz 320 g, courgette 2 p, oignon 1 p, bouillon 2 p, parmesan 50 g, beurre 30 g, menthe 5 g
+Faites revenir l’oignon et les courgettes en dés. {6} | Ajoutez le riz puis le bouillon peu à peu. {20} | Ajoutez beurre et parmesan. | Parsemez de menthe.
+
+Minestrone | IT | dj,di | 50 | 6 | pl,ca | Italie | minestrone
+haricots-blancs 300 g, courgette 1 p, carotte 2 p, celeri 2 p, pomme-de-terre 2 p, tomate-concassee 400 g, macaroni 100 g, huile-olive 40 ml, parmesan 30 g
+Faites revenir les légumes en dés. {8} | Ajoutez tomates et eau. {25} | Ajoutez haricots et pâtes. {10} | Servez avec parmesan et huile.
+
+Pizza margherita | IT | dj,di | 30 | 2 | fo | Italie | pizza margherita
+pate-pizza 1 p, tomate-concassee 200 g, mozzarella 125 g, basilic 10 g, huile-olive 15 ml
+Étalez la pâte. | Couvrez de tomate puis de mozzarella. | Faites cuire au four très chaud. {12} | Ajoutez le basilic et un filet d’huile.
+
+Pizza aux légumes grillés | IT | dj,di | 40 | 2 | po,fo | Italie | vegetable pizza
+pate-pizza 1 p, tomate-concassee 150 g, courgette 1 p, poivron 1 p, aubergine 0.5 p, mozzarella 125 g, huile-olive 20 ml
+Faites griller les légumes en tranches. {10} | Étalez la pâte et la tomate. | Ajoutez légumes et mozzarella. | Faites cuire au four très chaud. {12}
+
+Calzone au jambon de dinde | IT | dj,di | 35 | 2 | fo | Italie | calzone
+pate-pizza 1 p, dinde 150 g, mozzarella 125 g, champignon 100 g, tomate-concassee 100 g
+Étalez la pâte en disque. | Garnissez une moitié de tomate, dinde, champignons et fromage. | Refermez en chausson. | Faites cuire au four à 220 °C. {18}
+
+Gnocchis à la sauce tomate | IT | dj,di | 60 | 4 | pl,ca,po | Italie | gnocchi
+pomme-de-terre 5 p, farine 200 g, oeuf 1 p, tomate-concassee 400 g, basilic 10 g, parmesan 40 g
+Faites cuire les pommes de terre et écrasez-les. {25} | Ajoutez farine et œuf, formez des petits rouleaux. | Faites cuire les gnocchis jusqu’à ce qu’ils remontent. {3} | Servez avec la sauce tomate et le parmesan.
+
+Aubergines à la parmigiana | IT | dj,di | 70 | 4 | po,fo | Italie | eggplant parmigiana
+aubergine 3 p, tomate-concassee 600 g, mozzarella 250 g, parmesan 60 g, basilic 15 g, huile-olive 60 ml
+Faites dorer les tranches d’aubergine. {15} | Montez en couches avec tomate, mozzarella et basilic. | Couvrez de parmesan. | Faites cuire au four à 190 °C. {35}
+
+Penne all’arrabbiata | IT | dj,di | 25 | 4 | pl,ca,po | Italie | penne arrabbiata
+penne 400 g, tomate-concassee 600 g, ail 3 p, piment 2 p, persil 15 g, huile-olive 40 ml
+Faites revenir l’ail et le piment. {2} | Ajoutez les tomates. {15} | Faites cuire les pâtes. {11} | Mélangez et ajoutez le persil.
+
+Pâtes au thon et citron | IT | dj,di | 20 | 4 | pl,ca | Italie | tuna lemon pasta
+spaghetti 400 g, thon 240 g, citron 1 p, capres 20 g, persil 15 g, huile-olive 30 ml
+Faites cuire les pâtes. {10} | Mélangez thon, zeste et jus de citron, câpres et huile. | Ajoutez les pâtes chaudes. | Parsemez de persil.
+
+Pâtes aux crevettes et à l’ail | IT | dj,di | 25 | 4 | pl,ca,po | Italie | shrimp pasta
+spaghetti 400 g, crevette 300 g, ail 3 p, tomate-cerise 250 g, persil 15 g, huile-olive 40 ml
+Faites cuire les pâtes. {10} | Faites sauter les crevettes et l’ail. {4} | Ajoutez les tomates cerises. {4} | Mélangez avec les pâtes et le persil.
+
+Pâtes e fagioli | IT | dj,di | 35 | 4 | pl,ca | Italie | pasta e fagioli
+macaroni 200 g, haricots-blancs 400 g, tomate-concassee 300 g, oignon 1 p, ail 2 p, thym 2 g, huile-olive 40 ml
+Faites revenir oignon et ail. {5} | Ajoutez tomates, haricots et eau. {15} | Ajoutez les pâtes. {10} | Servez avec un filet d’huile.
+
+Polenta crémeuse aux champignons | IT | dj,di | 35 | 4 | pl,ca,po | Italie | polenta mushrooms
+farine-mais 250 g, champignon 400 g, ail 2 p, beurre 30 g, parmesan 50 g, persil 15 g
+Versez la farine de maïs dans 1 L d’eau bouillante en remuant. {15} | Ajoutez beurre et parmesan. | Faites sauter les champignons à l’ail. {8} | Servez sur la polenta avec le persil.
+
+Frittata aux légumes | IT | pd,dj,di | 25 | 4 | pl,po | Italie | vegetable frittata
+oeuf 8 p, courgette 1 p, poivron 1 p, oignon 1 p, parmesan 40 g, huile-olive 20 ml
+Faites revenir les légumes en dés. {8} | Versez les œufs battus avec le parmesan. | Laissez cuire à feu doux à couvert. {10} | Coupez en parts.
+
+Bruschetta à la tomate | IT | pd,dj | 15 | 4 | po | Italie | bruschetta
+baguette 1 p, tomate 4 p, ail 2 p, basilic 10 g, huile-olive 40 ml
+Faites griller les tranches de pain. {3} | Frottez-les d’ail. | Couvrez de tomates en dés au basilic. | Arrosez d’huile.
+
+Caprese | IT | dj,di | 10 | 4 | pl | Italie | caprese salad
+tomate 4 p, mozzarella 250 g, basilic 15 g, huile-olive 30 ml
+Coupez tomates et mozzarella en tranches. | Alternez-les sur un plat. | Ajoutez le basilic. | Arrosez d’huile.
+
+Panzanella | IT | dj,di | 20 | 4 | pl | Italie | panzanella
+baguette 0.5 p, tomate 4 p, concombre 1 p, oignon 1 p, basilic 10 g, vinaigre 20 ml, huile-olive 50 ml
+Coupez le pain rassis en cubes. | Mélangez avec les légumes coupés. | Assaisonnez avec vinaigre et huile. | Laissez reposer avant de servir. {15}
+
+Ribollita | IT | dj,di | 60 | 6 | pl,ca | Italie | ribollita
+haricots-blancs 400 g, chou 0.3 p, carotte 2 p, celeri 2 p, oignon 1 p, tomate-concassee 400 g, pain-complet 4 p, huile-olive 50 ml
+Faites revenir les légumes. {10} | Ajoutez tomates, chou, haricots et eau. {35} | Ajoutez le pain en morceaux. {10} | Servez épais avec de l’huile.
+
+Escalope de dinde à la milanaise | IT | dj,di | 25 | 4 | po | Italie | milanese cutlet
+dinde 500 g, oeuf 2 p, chapelure 100 g, farine 40 g, citron 1 p, huile-tournesol 80 ml, roquette 80 g
+Aplatissez les escalopes. | Passez-les dans la farine, l’œuf puis la chapelure. | Faites-les dorer à la poêle. {8} | Servez avec roquette et citron.
+
+Poulet cacciatore | IT | dj,di | 60 | 4 | pl,ca | Italie | chicken cacciatore
+cuisse-poulet 4 p, tomate-concassee 600 g, poivron 1 p, oignon 1 p, champignon 200 g, olives-noires 50 g, ail 2 p, huile-olive 30 ml
+Faites dorer le poulet. {10} | Ajoutez oignon, poivron et champignons. {6} | Ajoutez tomates et olives. {35} | Servez avec du pain.
+
+Saltimbocca de dinde à la sauge | IT | dj,di | 20 | 4 | po | Italie | saltimbocca
+dinde 500 g, parmesan 40 g, beurre 30 g, citron 1 p, farine 20 g
+Aplatissez et farinez les escalopes. | Faites-les dorer dans le beurre. {6} | Ajoutez un peu d’eau et de citron. {2} | Servez avec le parmesan.
+
+Tiramisu | IT | pd | 30 | 6 | pl | Italie | tiramisu
+fromage-frais 400 g, oeuf 3 p, sucre 80 g, cacao 15 g, pain-mie 6 p
+Battez les jaunes avec le sucre, puis le fromage. | Ajoutez les blancs montés. | Alternez le pain imbibé de café et la crème. | Saupoudrez de cacao et mettez au frais.

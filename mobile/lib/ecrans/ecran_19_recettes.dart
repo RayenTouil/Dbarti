@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../composants/assiette.dart';
+import '../composants/boutons.dart';
 import '../composants/ecran_glacure.dart';
 import '../composants/elements.dart';
 import '../composants/formulaire.dart';
@@ -31,6 +32,9 @@ class _EcranRecettesState extends State<EcranRecettes> {
   String? _cuisine;
   late bool _seulementSures = !widget.visiteur;
   Set<Recette>? _sures;
+
+  /// Plus de 500 recettes : on en montre 40, puis 40 de plus à chaque appui.
+  int _nombre = 40;
 
   @override
   void initState() {
@@ -81,7 +85,7 @@ class _EcranRecettesState extends State<EcranRecettes> {
   Widget _recherche() => TextField(
         key: const Key('chercher-recette'),
         controller: _texte,
-        onChanged: (_) => setState(() {}),
+        onChanged: (_) => setState(() => _nombre = 40),
         textInputAction: TextInputAction.search,
         style: Textes.texte(16),
         decoration: InputDecoration(
@@ -101,14 +105,20 @@ class _EcranRecettesState extends State<EcranRecettes> {
             key: const Key('filtre-sures'),
             libelle: 'Sûres pour nous',
             selectionnee: _seulementSures,
-            onTap: () => setState(() => _seulementSures = !_seulementSures),
+            onTap: () => setState(() {
+              _seulementSures = !_seulementSures;
+              _nombre = 40;
+            }),
           ),
         for (final c in DepotDonnees.cuisines)
           Puce(
             key: Key('filtre-$c'),
             libelle: c,
             selectionnee: _cuisine == c,
-            onTap: () => setState(() => _cuisine = _cuisine == c ? null : c),
+            onTap: () => setState(() {
+              _cuisine = _cuisine == c ? null : c;
+              _nombre = 40;
+            }),
           ),
       ];
 
@@ -125,15 +135,29 @@ class _EcranRecettesState extends State<EcranRecettes> {
         ),
       );
     }
-    return LayoutBuilder(
-      builder: (_, c) => Wrap(
-        spacing: 14,
-        runSpacing: 18,
-        children: [
-          for (var i = 0; i < l.length; i++)
-            SizedBox(width: (c.maxWidth - 14) / 2, child: _tuile(l[i], Teinte.tour(i))),
-        ],
-      ),
+    final montrees = l.take(_nombre).toList();
+    return Column(
+      spacing: 16,
+      children: [
+        Text('${l.length} recette${l.length > 1 ? 's' : ''}', key: const Key('nombre-recettes'), style: Textes.aide),
+        LayoutBuilder(
+          builder: (_, c) => Wrap(
+            spacing: 14,
+            runSpacing: 18,
+            children: [
+              for (var i = 0; i < montrees.length; i++)
+                SizedBox(width: (c.maxWidth - 14) / 2, child: _tuile(montrees[i], Teinte.tour(i))),
+            ],
+          ),
+        ),
+        if (l.length > montrees.length)
+          Bouton(
+            key: const Key('voir-plus'),
+            libelle: 'Voir plus de recettes',
+            teinte: Teinte.blanc,
+            onPressed: () => setState(() => _nombre += 40),
+          ),
+      ],
     );
   }
 

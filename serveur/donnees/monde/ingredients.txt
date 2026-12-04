@@ -1,0 +1,201 @@
+# Ingrédients des recettes. Format : voir serveur/src/recettes/monde.ts
+# « ✓ » au début : vérifié par une personne. Sans « ✓ » : à vérifier (allergènes surtout).
+# Les recettes qui utilisent un ingrédient à vérifier ne sont pas proposées aux familles allergiques.
+#
+# Les 31 ingrédients de l'application (déjà relus par l'équipe)
+✓ tomate | Tomates fraîches | Fruits et légumes | 18 |  | vg | 120
+✓ oignon | Oignon | Fruits et légumes | 40 |  | vg | 110
+✓ poivron | Poivron | Fruits et légumes | 26 |  | vg | 150
+✓ concombre | Concombre | Fruits et légumes | 15 |  | vg | 300
+✓ datte | Dattes Deglet Nour | Fruits et légumes | 282 |  | vg | 8
+✓ aubergine | Aubergine | Fruits et légumes | 25 |  | vg | 300
+✓ carotte | Carotte | Fruits et légumes | 41 |  | vg | 80
+✓ banane | Banane | Fruits et légumes | 89 |  | vg | 120
+✓ orange | Orange | Fruits et légumes | 47 |  | vg | 150
+✓ pois-chiche | Pois chiches cuits | Épicerie | 140 |  | vg
+✓ riz | Riz | Épicerie | 350 |  | vg
+✓ penne | Penne | Épicerie | 350 | gluten | vg
+✓ thon | Thon à l’huile | Épicerie | 190 | poisson | po
+✓ avoine | Flocons d’avoine | Épicerie | 370 | gluten | vg
+✓ cumin | Cumin | Épicerie | 375 |  | vg
+✓ tortilla | Tortillas de blé | Boulangerie | 300 | gluten | vg | 60
+✓ huile-olive | Huile d’olive | Épicerie | 900 |  | vg
+✓ lentilles | Lentilles corail | Épicerie | 340 |  | vg
+✓ olives | Olives | Épicerie | 145 |  | vg
+✓ haricots-rouges | Haricots rouges cuits | Épicerie | 125 |  | vg
+✓ beurre-cacahuete | Beurre de cacahuète | Épicerie | 590 | arachides | vg
+✓ nouilles | Nouilles de blé | Épicerie | 350 | gluten | vg
+✓ pate-pizza | Pâte à pizza | Boulangerie | 270 | gluten | vg | 250
+✓ yaourt | Yaourt nature | Crèmerie | 60 | lactose | la
+✓ lait | Lait demi-écrémé | Crèmerie | 46 | lactose | la
+✓ oeuf | Œufs | Crèmerie | 145 | oeufs | oe | 55
+✓ poulet | Blanc de poulet | Boucherie | 120 |  | vi
+✓ feta | Feta | Crèmerie | 265 | lactose | la
+✓ fromage-rape | Fromage râpé | Crèmerie | 380 | lactose | la
+✓ dorade | Dorade | Poissonnerie | 100 | poisson | po | 400
+✓ pain-complet | Pain complet | Boulangerie | 250 | gluten | vg | 40
+#
+# Légumes et fruits
+courgette | Courgette | Fruits et légumes | 17 |  | vg | 200
+pomme-de-terre | Pommes de terre | Fruits et légumes | 77 |  | vg | 150
+patate-douce | Patate douce | Fruits et légumes | 86 |  | vg | 200
+ail | Ail | Fruits et légumes | 150 |  | vg | 5
+gingembre | Gingembre frais | Fruits et légumes | 80 |  | vg
+piment | Piment vert | Fruits et légumes | 40 |  | vg | 15
+citron | Citron | Fruits et légumes | 29 |  | vg | 100
+citron-vert | Citron vert | Fruits et légumes | 30 |  | vg | 60
+pomme | Pomme | Fruits et légumes | 52 |  | vg | 150
+poire | Poire | Fruits et légumes | 57 |  | vg | 170
+fraise | Fraises | Fruits et légumes | 32 |  | vg | 15
+raisin-sec | Raisins secs | Épicerie | 299 |  | vg
+figue-seche | Figues sèches | Épicerie | 249 |  | vg | 20
+abricot-sec | Abricots secs | Épicerie | 241 |  | vg | 8
+mangue | Mangue | Fruits et légumes | 60 |  | vg | 300
+ananas | Ananas | Fruits et légumes | 50 |  | vg | 900
+avocat | Avocat | Fruits et légumes | 160 |  | vg | 200
+grenade | Grenade | Fruits et légumes | 83 |  | vg | 250
+pasteque | Pastèque | Fruits et légumes | 30 |  | vg | 3000
+melon | Melon | Fruits et légumes | 34 |  | vg | 1000
+kiwi | Kiwi | Fruits et légumes | 61 |  | vg | 75
+epinard | Épinards | Fruits et légumes | 23 |  | vg
+blette | Blettes | Fruits et légumes | 19 |  | vg
+chou | Chou blanc | Fruits et légumes | 25 |  | vg | 800
+chou-fleur | Chou-fleur | Fruits et légumes | 25 |  | vg | 600
+brocoli | Brocoli | Fruits et légumes | 34 |  | vg | 350
+haricot-vert | Haricots verts | Fruits et légumes | 31 |  | vg
+petits-pois | Petits pois | Fruits et légumes | 81 |  | vg
+mais | Maïs doux | Épicerie | 86 |  | vg
+champignon | Champignons de Paris | Fruits et légumes | 22 |  | vg | 20
+laitue | Laitue | Fruits et légumes | 15 |  | vg | 300
+roquette | Roquette | Fruits et légumes | 25 |  | vg
+celeri | Céleri branche | Fruits et légumes | 16 |  | vg | 40
+poireau | Poireau | Fruits et légumes | 31 |  | vg | 200
+navet | Navet | Fruits et légumes | 28 |  | vg | 150
+betterave | Betterave cuite | Fruits et légumes | 43 |  | vg | 150
+radis | Radis | Fruits et légumes | 16 |  | vg | 10
+fenouil | Fenouil | Fruits et légumes | 31 |  | vg | 250
+artichaut | Artichaut | Fruits et légumes | 47 |  | vg | 250
+gombo | Gombos | Fruits et légumes | 33 |  | vg | 15
+potiron | Potiron | Fruits et légumes | 26 |  | vg
+oignon-vert | Oignon vert | Fruits et légumes | 32 |  | vg | 15
+persil | Persil | Fruits et légumes | 36 |  | vg
+coriandre | Coriandre fraîche | Fruits et légumes | 23 |  | vg
+menthe | Menthe fraîche | Fruits et légumes | 44 |  | vg
+basilic | Basilic | Fruits et légumes | 23 |  | vg
+aneth | Aneth | Fruits et légumes | 43 |  | vg
+tomate-cerise | Tomates cerises | Fruits et légumes | 18 |  | vg | 15
+germes-soja | Pousses de haricot mungo | Fruits et légumes | 30 |  | vg
+#
+# Épicerie
+semoule | Semoule moyenne | Épicerie | 360 | gluten | vg
+couscous | Couscous | Épicerie | 360 | gluten | vg
+boulgour | Boulgour | Épicerie | 340 | gluten | vg
+farine | Farine de blé | Épicerie | 350 | gluten | vg
+farine-mais | Farine de maïs | Épicerie | 360 |  | vg
+maizena | Fécule de maïs | Épicerie | 380 |  | vg
+spaghetti | Spaghetti | Épicerie | 350 | gluten | vg
+macaroni | Macaronis | Épicerie | 350 | gluten | vg
+lasagne | Feuilles de lasagne | Épicerie | 350 | gluten | vg
+langues-oiseau | Langues d’oiseau (pâtes) | Épicerie | 350 | gluten | vg
+vermicelle | Vermicelles | Épicerie | 350 | gluten | vg
+nouilles-riz | Nouilles de riz | Épicerie | 360 |  | vg
+riz-basmati | Riz basmati | Épicerie | 350 |  | vg
+quinoa | Quinoa | Épicerie | 368 |  | vg
+lentilles-vertes | Lentilles vertes | Épicerie | 330 |  | vg
+lentilles-noires | Lentilles noires (urad) | Épicerie | 340 |  | vg
+haricots-blancs | Haricots blancs cuits | Épicerie | 110 |  | vg
+haricots-noirs | Haricots noirs cuits | Épicerie | 130 |  | vg
+feves | Fèves sèches | Épicerie | 340 |  | vg
+pois-casses | Pois cassés | Épicerie | 340 |  | vg
+concentre-tomate | Concentré de tomate | Épicerie | 80 |  | vg
+tomate-concassee | Tomates concassées en conserve | Épicerie | 25 |  | vg
+harissa | Harissa | Épicerie | 70 |  | vg
+huile-tournesol | Huile de tournesol | Épicerie | 900 |  | vg
+huile-sesame | Huile de sésame | Épicerie | 900 | sesame | vg
+vinaigre | Vinaigre | Épicerie | 20 |  | vg
+sauce-soja | Sauce soja | Épicerie | 60 | soja, gluten | vg
+sauce-poisson | Sauce de poisson (nuoc-mâm) | Épicerie | 35 | poisson | po
+sucre | Sucre | Épicerie | 400 |  | vg
+miel | Miel | Épicerie | 304 |  | mi
+sel | Sel | Épicerie | 0 |  | vg
+poivre | Poivre noir | Épicerie | 250 |  | vg
+paprika | Paprika | Épicerie | 280 |  | vg
+curcuma | Curcuma | Épicerie | 312 |  | vg
+cannelle | Cannelle | Épicerie | 247 |  | vg
+carvi | Carvi | Épicerie | 333 |  | vg
+ras-el-hanout | Ras el hanout | Épicerie | 300 |  | vg
+garam-masala | Garam masala | Épicerie | 380 |  | vg
+curry-poudre | Curry en poudre | Épicerie | 325 |  | vg
+piment-poudre | Piment en poudre | Épicerie | 280 |  | vg
+origan | Origan séché | Épicerie | 265 |  | vg
+thym | Thym | Épicerie | 276 |  | vg
+laurier | Laurier | Épicerie | 313 |  | vg
+safran | Safran | Épicerie | 310 |  | vg
+levure | Levure chimique | Épicerie | 50 |  | vg
+levure-boulanger | Levure de boulanger | Épicerie | 100 |  | vg
+chocolat-noir | Chocolat noir | Épicerie | 550 | lactose | vg
+cacao | Cacao en poudre | Épicerie | 230 |  | vg
+vanille | Sucre vanillé | Épicerie | 400 |  | vg
+lait-coco | Lait de coco | Épicerie | 200 |  | vg
+noix-coco | Noix de coco râpée | Épicerie | 660 |  | vg
+amande | Amandes | Épicerie | 580 | fruitsACoque | vg
+noix | Noix | Épicerie | 650 | fruitsACoque | vg
+noisette | Noisettes | Épicerie | 630 | fruitsACoque | vg
+pistache | Pistaches | Épicerie | 560 | fruitsACoque | vg
+cajou | Noix de cajou | Épicerie | 580 | fruitsACoque | vg
+cacahuete | Cacahuètes | Épicerie | 590 | arachides | vg
+pignon | Pignons de pin | Épicerie | 670 | fruitsACoque | vg
+sesame | Graines de sésame | Épicerie | 570 | sesame | vg
+tahini | Tahini (crème de sésame) | Épicerie | 600 | sesame | vg
+chia | Graines de chia | Épicerie | 490 |  | vg
+confiture | Confiture | Épicerie | 250 |  | vg
+pain-mie | Pain de mie | Boulangerie | 260 | gluten | vg | 25
+baguette | Baguette | Boulangerie | 270 | gluten | vg | 250
+pain-pita | Pain pita | Boulangerie | 275 | gluten | vg | 60
+pain-burger | Pains à burger | Boulangerie | 270 | gluten, sesame | vg | 80
+brick | Feuilles de brick | Boulangerie | 300 | gluten | vg | 15
+pate-feuilletee | Pâte feuilletée | Crèmerie | 400 | gluten, lactose | vg | 230
+chapelure | Chapelure | Épicerie | 380 | gluten | vg
+tortilla-mais | Tortillas de maïs | Boulangerie | 220 |  | vg | 30
+chips-mais | Chips de maïs (nachos) | Épicerie | 490 |  | vg
+tofu | Tofu ferme | Épicerie | 120 | soja | vg
+lait-soja | Boisson au soja | Épicerie | 40 | soja | vg
+pate-curry | Pâte de curry rouge | Épicerie | 120 | fruitsDeMer | fm
+mayonnaise | Mayonnaise | Épicerie | 680 | oeufs | oe
+moutarde | Moutarde | Épicerie | 150 |  | vg
+ketchup | Ketchup | Épicerie | 110 |  | vg
+sardine | Sardines à l’huile | Épicerie | 210 | poisson | po
+anchois | Anchois | Épicerie | 210 | poisson | po
+capres | Câpres | Épicerie | 23 |  | vg
+olives-noires | Olives noires | Épicerie | 200 |  | vg
+bouillon | Bouillon de légumes (cube) | Épicerie | 250 |  | vg | 10
+#
+# Crèmerie
+beurre | Beurre | Crèmerie | 740 | lactose | la
+creme | Crème fraîche | Crèmerie | 300 | lactose | la
+mozzarella | Mozzarella | Crèmerie | 250 | lactose | la
+parmesan | Parmesan | Crèmerie | 400 | lactose | la
+ricotta | Ricotta | Crèmerie | 150 | lactose | la
+fromage-frais | Fromage frais | Crèmerie | 240 | lactose | la
+emmental | Emmental | Crèmerie | 380 | lactose | la
+cheddar | Cheddar | Crèmerie | 400 | lactose | la
+halloumi | Halloumi | Crèmerie | 320 | lactose | la
+ghee | Ghee (beurre clarifié) | Crèmerie | 880 | lactose | la
+yaourt-grec | Yaourt à la grecque | Crèmerie | 115 | lactose | la
+lben | Lben (lait fermenté) | Crèmerie | 40 | lactose | la
+#
+# Viandes et poissons
+boeuf | Bœuf | Boucherie | 200 |  | vi
+viande-hachee | Viande hachée de bœuf | Boucherie | 220 |  | vi
+agneau | Agneau | Boucherie | 250 |  | vi
+cuisse-poulet | Cuisses de poulet | Boucherie | 190 |  | vi | 250
+poulet-entier | Poulet entier | Boucherie | 200 |  | vi
+dinde | Escalope de dinde | Boucherie | 110 |  | vi
+merguez | Merguez | Boucherie | 300 |  | vi | 50
+foie-volaille | Foies de volaille | Boucherie | 120 |  | vi
+saumon | Saumon | Poissonnerie | 200 | poisson | po
+loup | Loup de mer (bar) | Poissonnerie | 100 | poisson | po | 400
+poisson-blanc | Filet de poisson blanc | Poissonnerie | 85 | poisson | po
+crevette | Crevettes | Poissonnerie | 90 | fruitsDeMer | fm
+calamar | Calamars | Poissonnerie | 90 | fruitsDeMer | fm
+moule | Moules | Poissonnerie | 85 | fruitsDeMer | fm

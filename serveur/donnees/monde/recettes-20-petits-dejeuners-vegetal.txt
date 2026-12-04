@@ -1,0 +1,156 @@
+# Petits-déjeuners du monde et plats végétaux
+Tartine houmous et légumes | OR | pd | 10 | 2 | pl | Liban | hummus toast
+pain-complet 4 p, pois-chiche 150 g, tahini 20 g, citron 0.5 p, concombre 0.5 p, tomate 1 p
+Écrasez pois chiches, tahini et citron. | Tartinez le pain. | Ajoutez concombre et tomate.
+
+Bol d’avoine aux dattes et amandes | OR | pd | 10 | 2 | pl,ca | Tunisie | date oatmeal
+avoine 100 g, lait 400 ml, datte 6 p, amande 30 g, cannelle 1 g
+Faites cuire l’avoine dans le lait. {6} | Ajoutez les dattes hachées et la cannelle. | Parsemez d’amandes.
+
+Yaourt aux figues et au miel | ME | pd | 5 | 2 | pl | Grèce | yogurt figs
+yaourt-grec 300 g, figue-seche 4 p, miel 20 g, noix 30 g
+Coupez les figues. | Versez le yaourt dans des bols. | Ajoutez figues, noix et miel.
+
+Pain perdu à la banane et cannelle | AM | pd | 15 | 2 | po | États-Unis | banana french toast
+pain-mie 4 p, oeuf 2 p, lait 100 ml, banane 1 p, cannelle 1 g, beurre 10 g
+Battez œufs, lait et cannelle. | Trempez le pain. | Faites-le dorer. {5} | Servez avec la banane.
+
+Gruau de semoule au lait | OR | pd | 10 | 2 | pl,ca | Algérie | semolina porridge
+semoule 70 g, lait 500 ml, sucre 25 g, cannelle 1 g, raisin-sec 30 g
+Faites chauffer le lait. | Versez la semoule en pluie en remuant. {5} | Ajoutez sucre et raisins. | Saupoudrez de cannelle.
+
+Chia pudding à la mangue | AS | pd | 5 | 2 | pl | Thaïlande | chia pudding
+chia 50 g, lait-coco 300 ml, mangue 1 p, miel 15 g
+Mélangez chia, lait de coco et miel le soir. | Laissez au frais. | Ajoutez la mangue le matin.
+
+Œufs cocotte aux épinards | FR | pd | 20 | 2 | fo | France | baked eggs
+oeuf 4 p, epinard 150 g, creme 60 g, emmental 30 g
+Faites tomber les épinards. {3} | Répartissez-les dans deux plats. | Cassez les œufs, ajoutez crème et fromage. | Faites cuire au four à 180 °C. {12}
+
+Galettes de pommes de terre et œuf | AM | pd | 25 | 2 | po | États-Unis | hash browns
+pomme-de-terre 3 p, oignon 0.5 p, oeuf 2 p, huile-tournesol 30 ml
+Râpez pommes de terre et oignon. | Formez des galettes et faites-les dorer. {12} | Faites cuire les œufs au plat. {3} | Servez ensemble.
+
+Riz au lait de coco et mangue | IN | pd | 30 | 4 | pl,ca | Inde | coconut rice pudding
+riz 100 g, lait-coco 400 ml, lait 300 ml, sucre 50 g, mangue 1 p
+Faites cuire le riz dans le lait et le lait de coco. {25} | Ajoutez le sucre. | Servez tiède avec la mangue.
+
+Tofu brouillé aux légumes | AM | pd | 15 | 2 | pl,po | États-Unis | tofu scramble
+tofu 250 g, poivron 1 p, epinard 80 g, curcuma 1 g, huile-olive 15 ml, pain-complet 2 p
+Faites sauter le poivron. {4} | Émiettez le tofu avec le curcuma. {4} | Ajoutez les épinards. {2} | Servez avec le pain grillé.
+
+Smoothie vert | AM | pd | 5 | 2 | mx | États-Unis | green smoothie
+epinard 60 g, banane 2 p, pomme 1 p, avoine 30 g, lait-soja 300 ml
+Mixez tous les ingrédients. | Servez frais.
+
+Crêpes de pois chiches aux légumes | ME | pd,dj | 25 | 4 | po | France | socca
+pois-chiche 300 g, huile-olive 30 ml, oignon 1 p, tomate 2 p, persil 10 g
+Mixez les pois chiches avec 400 ml d’eau et l’huile. | Faites cuire de fines galettes. {5} | Garnissez d’oignon et de tomate. | Parsemez de persil.
+
+Soupe de légumes au quinoa | AM | dj,di | 35 | 4 | pl,ca | Pérou | quinoa soup
+quinoa 120 g, carotte 2 p, pomme-de-terre 2 p, poivron 1 p, oignon 1 p, mais 100 g, coriandre 15 g
+Faites revenir l’oignon. {4} | Ajoutez légumes, quinoa et 1,5 L d’eau. {25} | Rectifiez l’assaisonnement. | Parsemez de coriandre.
+
+Salade de quinoa à l’avocat | MX | dj | 20 | 4 | pl,ca | Mexique | quinoa avocado salad
+quinoa 200 g, avocat 1 p, haricots-noirs 250 g, tomate 2 p, mais 100 g, citron-vert 2 p, coriandre 15 g, huile-olive 30 ml
+Faites cuire et refroidir le quinoa. {15} | Coupez avocat et tomates. | Mélangez avec haricots, maïs et coriandre. | Assaisonnez.
+
+Curry de légumes au lait de coco | IN | dj,di | 30 | 4 | pl,ca | Inde | vegetable coconut curry
+patate-douce 2 p, chou-fleur 0.5 p, epinard 150 g, pois-chiche 300 g, lait-coco 400 ml, curry-poudre 8 g, riz 300 g
+Faites revenir le curry. {1} | Ajoutez légumes, pois chiches et lait de coco. {20} | Ajoutez les épinards. {3} | Servez avec le riz.
+
+Lentilles corail au lait de coco | IN | dj,di | 25 | 4 | pl,ca | Inde | coconut lentils
+lentilles 250 g, lait-coco 300 ml, tomate-concassee 200 g, oignon 1 p, curcuma 2 g, gingembre 10 g, riz 300 g
+Faites revenir oignon et gingembre. {4} | Ajoutez lentilles, tomates, curcuma, lait de coco et eau. {18} | Remuez jusqu’à texture crémeuse. | Servez avec le riz.
+
+Ragoût de pois chiches et patates douces | OR | dj,di | 35 | 4 | pl,ca | Maroc | chickpea sweet potato stew
+pois-chiche 400 g, patate-douce 2 p, tomate-concassee 400 g, oignon 1 p, ras-el-hanout 5 g, coriandre 15 g, couscous 250 g
+Faites revenir l’oignon et les épices. {4} | Ajoutez patates douces, tomates et pois chiches. {25} | Préparez le couscous. | Servez avec la coriandre.
+
+Poêlée de légumes au tofu et riz | AS | dj,di | 25 | 4 | pl,po,ca | Chine | vegetable tofu stir fry
+tofu 300 g, brocoli 0.5 p, carotte 2 p, chou 0.2 p, sauce-soja 40 ml, gingembre 10 g, riz 300 g
+Faites dorer le tofu. {6} | Faites sauter les légumes. {6} | Ajoutez gingembre et sauce soja. {2} | Servez avec le riz.
+
+Riz aux lentilles et oignons à l’égyptienne | OR | dj,di | 45 | 4 | pl,ca,po | Égypte | lentil rice
+lentilles-vertes 200 g, riz 200 g, oignon 3 p, cumin 3 g, huile-tournesol 40 ml, tomate-concassee 300 g
+Faites cuire les lentilles. {15} | Ajoutez riz et cumin. {18} | Faites dorer les oignons. {15} | Servez avec une sauce tomate.
+
+Pâtes complètes aux légumes du soleil | IT | dj,di | 30 | 4 | pl,ca,po | Italie | vegetable pasta
+penne 350 g, courgette 1 p, aubergine 1 p, poivron 1 p, tomate-concassee 300 g, basilic 10 g, huile-olive 40 ml
+Faites revenir les légumes en dés. {12} | Ajoutez les tomates. {10} | Mélangez avec les pâtes cuites. | Ajoutez le basilic.
+
+Soupe de haricots noirs | MX | dj,di | 30 | 4 | pl,ca,mx | Mexique | black bean soup
+haricots-noirs 600 g, oignon 1 p, ail 3 p, cumin 4 g, tomate 2 p, avocat 1 p, citron-vert 1 p
+Faites revenir oignon et ail. {5} | Ajoutez haricots, tomates, cumin et eau. {15} | Mixez la moitié. | Servez avec avocat et citron.
+
+Salade de chou rouge aux pommes | FR | dj,di | 15 | 4 | pl | France | cabbage apple slaw
+chou 0.3 p, pomme 2 p, carotte 2 p, noix 40 g, vinaigre 20 ml, huile-olive 30 ml, moutarde 10 g
+Émincez finement le chou. | Râpez pommes et carottes. | Ajoutez les noix. | Assaisonnez de vinaigrette moutardée.
+
+Bol de riz, haricots rouges et avocat | MX | dj,di | 20 | 4 | pl,ca | Mexique | burrito bowl
+riz 300 g, haricots-rouges 400 g, avocat 1 p, mais 150 g, tomate 2 p, citron-vert 1 p, coriandre 15 g
+Faites cuire le riz. {15} | Chauffez haricots et maïs. {5} | Coupez avocat et tomates. | Montez les bols avec citron et coriandre.
+
+Galettes de lentilles | OR | dj,di | 40 | 4 | pl,ca,po | Turquie | lentil patties
+lentilles 200 g, boulgour 100 g, oignon 1 p, persil 30 g, cumin 3 g, paprika 3 g, huile-olive 30 ml, laitue 1 p
+Faites cuire lentilles et boulgour ensemble. {20} | Ajoutez oignon revenu, persil et épices. | Formez des petites galettes. | Servez dans des feuilles de laitue.
+
+Couscous aux sept légumes | OR | dj,di | 60 | 6 | pl,ca | Maroc | seven vegetable couscous
+couscous 450 g, carotte 3 p, courgette 2 p, navet 2 p, potiron 300 g, chou 0.2 p, pois-chiche 250 g, tomate 2 p, oignon 1 p, ras-el-hanout 5 g, huile-olive 40 ml
+Faites revenir oignon, tomates et épices. {5} | Ajoutez eau, carottes, navets et chou. {20} | Ajoutez courgettes, potiron et pois chiches. {15} | Servez avec le couscous gonflé.
+
+Ful aux tomates et cumin | OR | pd | 20 | 4 | pl,ca | Soudan | sudanese ful
+feves 250 g, tomate 2 p, oignon 1 p, cumin 3 g, huile-olive 30 ml, pain-pita 4 p
+Faites chauffer les fèves cuites. {8} | Écrasez-les avec cumin et huile. | Ajoutez tomates et oignon hachés. | Servez avec le pain.
+
+Kitchari aux légumes | IN | dj,di | 35 | 4 | pl,ca | Inde | vegetable kitchari
+riz 150 g, lentilles 150 g, carotte 2 p, epinard 100 g, curcuma 2 g, cumin 3 g, gingembre 10 g, huile-tournesol 20 ml
+Faites revenir cumin et gingembre. {2} | Ajoutez riz, lentilles, carottes et eau. {25} | Ajoutez les épinards. {3} | Servez chaud.
+
+Salade de pastèque, menthe et feta | ME | dj | 10 | 4 | pl | Grèce | watermelon feta salad
+pasteque 800 g, feta 120 g, menthe 10 g, oignon 0.5 p, huile-olive 20 ml
+Coupez la pastèque en cubes. | Ajoutez feta émiettée, menthe et oignon. | Arrosez d’huile.
+
+Champignons farcis au fromage frais | FR | dj,di | 30 | 4 | fo | France | stuffed mushrooms
+champignon 400 g, fromage-frais 150 g, ail 2 p, persil 15 g, chapelure 30 g
+Retirez les pieds des champignons et hachez-les. | Mélangez avec fromage, ail et persil. | Garnissez et saupoudrez de chapelure. | Faites cuire au four à 190 °C. {18}
+
+Nouilles de riz aux légumes et cacahuètes | AS | dj,di | 25 | 4 | pl,po,ca | Vietnam | rice noodle salad
+nouilles-riz 300 g, carotte 2 p, concombre 1 p, germes-soja 150 g, cacahuete 50 g, menthe 10 g, citron-vert 2 p, sauce-soja 30 ml, sucre 15 g
+Faites cuire et refroidir les nouilles. {5} | Taillez les légumes. | Mélangez citron, sauce soja et sucre. | Assemblez avec cacahuètes et menthe.
+
+Soupe de pois cassés | FR | dj,di | 60 | 4 | pl,ca,mx | France | split pea soup
+pois-casses 300 g, carotte 2 p, oignon 1 p, pomme-de-terre 1 p, laurier 1 g
+Faites cuire tous les ingrédients dans 1,5 L d’eau. {50} | Retirez le laurier. | Mixez. | Servez chaud.
+
+Poivrons farcis au quinoa | MX | dj,di | 50 | 4 | ca,fo | Mexique | quinoa stuffed peppers
+poivron 4 p, quinoa 150 g, haricots-noirs 250 g, mais 100 g, tomate-concassee 200 g, cumin 3 g, cheddar 80 g
+Faites cuire le quinoa. {15} | Mélangez avec haricots, maïs, tomates et cumin. | Farcissez les poivrons et ajoutez le fromage. | Faites cuire au four à 190 °C. {30}
+
+Bol de petit-déjeuner salé à la japonaise | AS | pd | 20 | 2 | pl,ca | Japon | japanese breakfast
+riz 150 g, saumon 150 g, oeuf 2 p, concombre 0.5 p, sauce-soja 15 ml, tofu 100 g
+Faites cuire le riz. {15} | Faites griller le saumon. {6} | Préparez une omelette fine. {3} | Servez avec le concombre, le tofu et la sauce soja.
+
+Congee sucré aux dattes | AS | pd | 50 | 4 | pl,ca | Chine | sweet congee
+riz 120 g, datte 8 p, sucre 20 g, gingembre 5 g
+Faites cuire le riz dans beaucoup d’eau avec le gingembre. {40} | Ajoutez les dattes hachées. {5} | Ajoutez le sucre. | Servez chaud.
+
+Tartine de ricotta et fraises | IT | pd | 5 | 2 | pl | Italie | ricotta toast
+pain-complet 4 p, ricotta 120 g, fraise 150 g, miel 15 g
+Faites griller le pain. | Tartinez de ricotta. | Ajoutez les fraises. | Arrosez de miel.
+
+Pudding de pain aux raisins | AM | pd | 50 | 6 | fo | Royaume-Uni | bread pudding
+pain-mie 8 p, lait 500 ml, oeuf 3 p, sucre 80 g, raisin-sec 60 g, cannelle 2 g
+Coupez le pain en morceaux. | Battez lait, œufs, sucre et cannelle. | Versez sur le pain avec les raisins. | Faites cuire au four à 180 °C. {35}
+
+Soupe de carottes au cumin et à l’orange | OR | dj,di | 30 | 4 | pl,ca,mx | Maroc | carrot orange soup
+carotte 8 p, oignon 1 p, orange 1 p, cumin 3 g, huile-olive 20 ml
+Faites revenir l’oignon et le cumin. {4} | Ajoutez carottes et 1 L d’eau. {20} | Mixez. | Ajoutez le jus d’orange.
+
+Salade de lentilles noires et légumes | IN | dj | 30 | 4 | pl,ca | Inde | black lentil salad
+lentilles-noires 200 g, tomate 2 p, oignon 0.5 p, concombre 1 p, coriandre 15 g, citron 1 p, cumin 2 g
+Faites cuire et refroidir les lentilles. {25} | Coupez les légumes. | Mélangez avec coriandre et cumin. | Ajoutez le citron.
+
+Pain aux dattes et noix | OR | pd | 60 | 8 | fo | Tunisie | date walnut bread
+farine 250 g, datte 15 p, noix 60 g, oeuf 2 p, lait 150 ml, sucre 60 g, levure 10 g, huile-tournesol 60 ml
+Mélangez œufs, sucre, lait et huile. | Ajoutez farine et levure. | Ajoutez dattes et noix. | Faites cuire au four à 175 °C. {45}

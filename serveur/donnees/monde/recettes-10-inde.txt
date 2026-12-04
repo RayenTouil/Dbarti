@@ -1,0 +1,100 @@
+# Inde
+Dal tadka | IN | dj,di | 40 | 4 | pl,ca,po | Inde | dal tadka
+lentilles 250 g, tomate 2 p, oignon 1 p, ail 3 p, gingembre 10 g, cumin 4 g, curcuma 3 g, huile-tournesol 30 ml, riz-basmati 300 g
+Faites cuire les lentilles avec le curcuma. {20} | Faites revenir cumin, oignon, ail, gingembre et tomates. {8} | Versez sur les lentilles. | Servez avec le riz.
+
+Chana masala | IN | dj,di | 35 | 4 | pl,po | Inde | chana masala
+pois-chiche 600 g, tomate 3 p, oignon 2 p, ail 3 p, gingembre 10 g, garam-masala 6 g, cumin 3 g, coriandre 15 g, huile-tournesol 30 ml
+Faites revenir oignon, ail et gingembre. {8} | Ajoutez tomates et épices. {8} | Ajoutez les pois chiches et un peu d’eau. {15} | Parsemez de coriandre.
+
+Poulet tikka masala | IN | dj,di | 50 | 4 | pl,po | Inde | chicken tikka masala
+poulet 600 g, yaourt 2 pot, tomate-concassee 400 g, creme 100 g, oignon 1 p, ail 3 p, gingembre 10 g, garam-masala 8 g, beurre 30 g, riz-basmati 300 g
+Faites mariner le poulet dans le yaourt et la moitié des épices. {20} | Faites-le griller. {10} | Préparez la sauce avec oignon, ail, gingembre, tomates et épices. {15} | Ajoutez poulet et crème, servez avec le riz.
+
+Butter chicken | IN | dj,di | 50 | 4 | pl,po | Inde | butter chicken
+poulet 600 g, yaourt 1 pot, tomate-concassee 400 g, beurre 50 g, creme 150 g, garam-masala 6 g, ail 3 p, gingembre 10 g, riz-basmati 300 g
+Faites mariner puis dorer le poulet. {15} | Faites fondre les tomates avec ail, gingembre et beurre. {15} | Ajoutez crème et épices. {5} | Ajoutez le poulet et servez avec le riz.
+
+Palak paneer au halloumi | IN | dj,di | 30 | 4 | pl,po,mx | Inde | palak paneer
+epinard 600 g, halloumi 250 g, oignon 1 p, ail 3 p, gingembre 10 g, garam-masala 4 g, creme 50 g, huile-tournesol 20 ml
+Faites tomber les épinards et mixez-les. {5} | Faites revenir oignon, ail et gingembre. {6} | Ajoutez épinards, épices et crème. {5} | Ajoutez le fromage en cubes doré.
+
+Aloo gobi | IN | dj,di | 35 | 4 | pl,po | Inde | aloo gobi
+pomme-de-terre 3 p, chou-fleur 1 p, oignon 1 p, tomate 2 p, curcuma 3 g, cumin 4 g, garam-masala 4 g, huile-tournesol 40 ml
+Faites revenir cumin et oignon. {5} | Ajoutez pommes de terre, chou-fleur et curcuma. {10} | Ajoutez tomates et un peu d’eau, couvrez. {15} | Ajoutez le garam masala.
+
+Biryani au poulet | IN | dj,di | 70 | 6 | pl,ca | Inde | chicken biryani
+riz-basmati 450 g, poulet 700 g, yaourt 2 pot, oignon 3 p, garam-masala 8 g, curcuma 3 g, menthe 10 g, coriandre 15 g, safran 0.3 g, ghee 40 g
+Faites mariner le poulet dans le yaourt et les épices. {20} | Faites frire les oignons dans le ghee. {15} | Faites cuire le riz à moitié. {6} | Montez poulet, riz, oignons et herbes, couvrez et laissez cuire doucement. {30}
+
+Biryani aux légumes | IN | dj,di | 60 | 4 | pl,ca | Inde | vegetable biryani
+riz-basmati 350 g, carotte 2 p, petits-pois 150 g, chou-fleur 0.5 p, oignon 2 p, garam-masala 6 g, curcuma 2 g, huile-tournesol 40 ml, coriandre 15 g
+Faites revenir oignons et épices. {8} | Ajoutez les légumes. {8} | Ajoutez riz et eau. {18} | Laissez reposer et ajoutez la coriandre.
+
+Rajma | IN | dj,di | 40 | 4 | pl,ca | Inde | rajma
+haricots-rouges 600 g, oignon 2 p, tomate 3 p, ail 3 p, gingembre 10 g, garam-masala 5 g, cumin 3 g, huile-tournesol 30 ml, riz-basmati 300 g
+Faites revenir oignon, ail et gingembre. {8} | Ajoutez tomates et épices. {8} | Ajoutez haricots et eau. {20} | Servez avec le riz.
+
+Masala dosa simplifiée | IN | pd,dj | 40 | 4 | pl,po | Inde | masala dosa
+riz 150 g, lentilles-noires 50 g, pomme-de-terre 3 p, oignon 1 p, curcuma 2 g, huile-tournesol 40 ml
+Mixez riz et lentilles trempés en pâte fluide, laissez fermenter la veille. | Faites revenir les pommes de terre écrasées au curcuma et l’oignon. {10} | Étalez la pâte finement dans une poêle chaude. {3} | Garnissez et roulez.
+
+Upma | IN | pd | 20 | 4 | pl,po | Inde | upma
+semoule 200 g, oignon 1 p, carotte 1 p, petits-pois 80 g, cajou 30 g, curcuma 1 g, huile-tournesol 30 ml
+Faites griller la semoule à sec. {4} | Faites revenir oignon, carotte, pois et cajou. {6} | Ajoutez 600 ml d’eau bouillante puis la semoule en remuant. {5} | Servez chaud.
+
+Poha | IN | pd | 20 | 4 | pl,po | Inde | poha
+riz 200 g, oignon 1 p, pomme-de-terre 1 p, cacahuete 40 g, curcuma 2 g, citron 1 p, coriandre 10 g, huile-tournesol 20 ml
+Faites cuire le riz (à défaut de riz aplati). {15} | Faites revenir oignon, pomme de terre et cacahuètes. {8} | Mélangez avec le riz et le curcuma. | Ajoutez citron et coriandre.
+
+Idli et sambar | IN | pd,dj | 40 | 4 | pl,ca | Inde | idli sambar
+riz 200 g, lentilles-noires 80 g, lentilles 120 g, tomate 2 p, carotte 1 p, oignon 1 p, curcuma 2 g, curry-poudre 4 g
+Faites cuire à la vapeur la pâte de riz et lentilles fermentée. {12} | Faites cuire les lentilles corail avec les légumes. {20} | Ajoutez épices au sambar. {5} | Servez ensemble.
+
+Paratha aux pommes de terre | IN | pd,dj | 50 | 4 | pl,po | Inde | aloo paratha
+farine 300 g, pomme-de-terre 3 p, piment 1 p, coriandre 10 g, cumin 3 g, ghee 40 g, yaourt 2 pot
+Préparez une pâte avec farine et eau. | Garnissez de purée épicée. | Étalez et faites cuire au ghee. {6} | Servez avec le yaourt.
+
+Chapati et dal | IN | dj,di | 40 | 4 | pl,ca,po | Inde | chapati dal
+farine 250 g, lentilles 200 g, tomate 1 p, cumin 3 g, curcuma 2 g, huile-tournesol 20 ml
+Préparez la pâte des chapatis et laissez reposer. {15} | Faites cuire les lentilles avec tomate et épices. {20} | Étalez et faites cuire les chapatis. {3} | Servez ensemble.
+
+Korma de légumes | IN | dj,di | 40 | 4 | pl,po | Inde | vegetable korma
+pomme-de-terre 2 p, carotte 2 p, haricot-vert 150 g, petits-pois 100 g, cajou 60 g, yaourt 1 pot, oignon 1 p, garam-masala 5 g, riz-basmati 300 g
+Faites revenir l’oignon et les épices. {6} | Ajoutez les légumes et un peu d’eau. {15} | Ajoutez cajou écrasé et yaourt. {5} | Servez avec le riz.
+
+Curry de poisson du Kerala | IN | dj,di | 35 | 4 | pl,po | Inde | kerala fish curry
+poisson-blanc 600 g, lait-coco 400 ml, tomate 2 p, oignon 1 p, curcuma 3 g, piment-poudre 3 g, gingembre 10 g, riz 300 g
+Faites revenir oignon et gingembre. {5} | Ajoutez tomates, épices et lait de coco. {10} | Ajoutez le poisson. {8} | Servez avec le riz.
+
+Curry de crevettes à la noix de coco | IN | dj,di | 30 | 4 | pl,po | Inde | prawn curry
+crevette 500 g, lait-coco 400 ml, oignon 1 p, ail 3 p, curry-poudre 6 g, tomate 2 p, coriandre 15 g, riz-basmati 300 g
+Faites revenir oignon et ail. {5} | Ajoutez curry, tomates et lait de coco. {10} | Ajoutez les crevettes. {5} | Servez avec riz et coriandre.
+
+Keema matar | IN | dj,di | 35 | 4 | pl,po | Inde | keema matar
+viande-hachee 500 g, petits-pois 200 g, oignon 1 p, tomate 2 p, ail 3 p, gingembre 10 g, garam-masala 6 g, huile-tournesol 20 ml
+Faites revenir oignon, ail et gingembre. {6} | Ajoutez la viande. {8} | Ajoutez tomates, épices et petits pois. {15} | Servez avec du pain ou du riz.
+
+Dal makhani | IN | dj,di | 60 | 4 | pl,ca | Inde | dal makhani
+lentilles-noires 250 g, haricots-rouges 100 g, tomate-concassee 300 g, beurre 40 g, creme 80 g, ail 3 p, garam-masala 5 g
+Faites cuire longuement les lentilles. {40} | Ajoutez tomates, ail, épices et beurre. {15} | Ajoutez la crème. | Servez onctueux.
+
+Pakoras aux légumes | IN | dj,di | 30 | 4 | pl,po | Inde | pakora
+pois-chiche 200 g, farine 100 g, oignon 2 p, pomme-de-terre 1 p, epinard 100 g, cumin 3 g, huile-tournesol 200 ml
+Écrasez finement les pois chiches avec farine, épices et eau en pâte épaisse. | Ajoutez les légumes émincés. | Faites frire des cuillerées. {4} | Égouttez.
+
+Raïta au concombre | IN | dj,di | 10 | 4 | pl | Inde | raita
+yaourt 4 pot, concombre 1 p, cumin 2 g, menthe 5 g
+Râpez le concombre. | Mélangez avec le yaourt. | Ajoutez cumin grillé et menthe. | Servez frais.
+
+Lassi à la mangue | IN | pd | 5 | 2 | mx | Inde | mango lassi
+yaourt 2 pot, mangue 1 p, lait 150 ml, sucre 15 g
+Épluchez la mangue. | Mixez avec yaourt, lait et sucre. | Servez très frais.
+
+Khichdi | IN | dj,di | 35 | 4 | pl,ca | Inde | khichdi
+riz 200 g, lentilles 150 g, curcuma 3 g, cumin 3 g, ghee 30 g, gingembre 10 g
+Faites revenir cumin et gingembre dans le ghee. {2} | Ajoutez riz, lentilles, curcuma et beaucoup d’eau. {25} | Remuez pour obtenir un plat fondant. | Servez chaud.
+
+Kheer | IN | pd | 40 | 4 | pl,ca | Inde | kheer
+riz 80 g, lait 1000 ml, sucre 80 g, amande 30 g, raisin-sec 30 g
+Faites cuire doucement le riz dans le lait en remuant. {35} | Ajoutez sucre, raisins et amandes. | Laissez épaissir. {5} | Servez tiède ou froid.

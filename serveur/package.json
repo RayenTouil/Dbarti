@@ -10,7 +10,8 @@
     "semer": "tsx src/taches/semer.ts",
     "prix": "tsx src/taches/collecte-prix.ts",
     "recettes:initiales": "tsx src/taches/recettes-initiales.ts",
-    "recettes:du-jour": "tsx src/taches/recettes-du-jour.ts"
+    "recettes:du-jour": "tsx src/taches/recettes-du-jour.ts",
+    "photos": "tsx src/taches/photos.ts"
   },
   "type": "module",
   "dependencies": {

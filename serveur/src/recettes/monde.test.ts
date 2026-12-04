@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, it } from 'node:test';
+
+import { identifiant } from '../commun/regles.js';
+import { lireIngredients, lireRecettes } from './monde.js';
+
+const dossier = new URL('../../donnees/monde/', import.meta.url);
+const lire = (nom: string) => readFileSync(new URL(nom, dossier), 'utf8');
+
+describe('format des recettes du monde', () => {
+  const ingredients = new Map(lireIngredients(`
+✓ oeuf | Œufs | Crèmerie | 145 | oeufs | oe | 55
+tomate | Tomates | Fruits et légumes | 18 |  | vg
+semoule | Semoule moyenne | Épicerie | 360 |  | vg
+`).map((i) => [i.id, i]));
+
+  it('ingrédients : allergènes complétés par le nom, « ✓ » = vérifié', () => {
+    assert.deepEqual(ingredients.get('semoule')!.allergenes, ['gluten']);
+    assert.equal(ingredients.get('oeuf')!.aVerifier, false);
+    assert.equal(ingredients.get('tomate')!.aVerifier, true);
+  });
+
+  it('recette : calories, régimes et statut calculés', () => {
+    const { recettes, erreurs } = lireRecettes(`
+Chakchouka | OR | pd,di | 25 | 2 | pl,po | Tunisie | shakshuka
+oeuf 4 p, tomate 400 g
+Faites cuire les tomates. {10} | Cassez les œufs dessus. {5}
+`, ingredients);
+    assert.deepEqual(erreurs, []);
+    const r = recettes[0]!;
+    assert.equal(r.id, 'm-chakchouka');
+    assert.equal(r.kcalParPortion, 200);
+    assert.deepEqual(r.regimesCompatibles, ['vegetarien', 'sansGluten']);
+    assert.equal(r.statut, 'a_verifier');
+    assert.deepEqual(r.etapes[0], { ordre: 1, instruction: 'Faites cuire les tomates.', dureeMinuteur: 10 });
+  });
+
+  it('erreurs claires : ingrédient inconnu, cuisine inconnue', () => {
+    const { erreurs } = lireRecettes('A | XX | dj | 10 | 1 | pl | ? | a\noeuf 1 p\nCuire.\n\nB | OR | dj | 10 | 1 | pl | ? | b\nfromage 1 p\nCuire.', ingredients);
+    assert.equal(erreurs.length, 2);
+    assert.match(erreurs[1]!, /inconnu « fromage »/);
+  });
+});
+
+describe('les fichiers de l’équipe', () => {
+  const ingredients = lireIngredients(lire('ingredients.txt'));
+  const parId = new Map(ingredients.map((i) => [i.id, i]));
+  const fichiers = readdirSync(dossier).filter((f) => f.startsWith('recettes-'));
+  const toutes = fichiers.flatMap((f) => {
+    const { recettes, erreurs } = lireRecettes(lire(f), parId);
+    assert.deepEqual(erreurs, [], `${f} : ${erreurs.join('\n')}`);
+    return recettes;
+  });
+
+  it('au moins 500 recettes, sans doublon', () => {
+    assert.ok(toutes.length >= 500, `${toutes.length} recettes`);
+    const ids = toutes.map((r) => r.id);
+    assert.equal(new Set(ids).size, ids.length, `doublons : ${ids.filter((x, i) => ids.indexOf(x) !== i).join(', ')}`);
+  });
+
+  it('identifiants d’ingrédients uniques ; toutes les cuisines et tous les repas sont couverts', () => {
+    assert.equal(new Set(ingredients.map((i) => i.id)).size, ingredients.length);
+    for (const c of ['Italienne', 'Française', 'Méditerranéenne', 'Orientale', 'Indienne', 'Asiatique', 'Mexicaine', 'Américaine']) {
+      assert.ok(toutes.filter((r) => r.cuisine === c).length >= 20, `${c} : trop peu de recettes`);
+    }
+    assert.ok(toutes.filter((r) => r.typesRepas.includes('petitDejeuner')).length >= 60);
+    assert.ok(toutes.filter((r) => r.regimesCompatibles.includes('vegane')).length >= 60);
+    assert.ok(toutes.filter((r) => r.regimesCompatibles.includes('sansGluten')).length >= 150);
+  });
+
+  it('pas de recette en double avec les 22 recettes de départ', () => {
+    const depart = JSON.parse(readFileSync(new URL('../../../mobile/assets/donnees/recettes.json', import.meta.url), 'utf8')) as Array<{ titre: string }>;
+    const titres = new Set(depart.map((r) => identifiant(r.titre)));
+    assert.deepEqual(toutes.filter((r) => titres.has(identifiant(r.titre))).map((r) => r.titre), []);
+  });
+});

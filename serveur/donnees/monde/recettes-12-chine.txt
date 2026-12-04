@@ -1,0 +1,92 @@
+# Chine, Taïwan, Hong Kong
+Riz cantonais | AS | dj,di | 25 | 4 | pl,ca,po | Chine | fried rice
+riz 300 g, oeuf 3 p, petits-pois 150 g, carotte 1 p, oignon-vert 3 p, dinde 150 g, sauce-soja 30 ml, huile-tournesol 30 ml
+Faites cuire et refroidir le riz. {15} | Faites sauter la dinde et les légumes. {5} | Ajoutez le riz et les œufs battus. {4} | Assaisonnez de sauce soja.
+
+Poulet aux noix de cajou | AS | dj,di | 30 | 4 | pl,po,ca | Chine | cashew chicken
+poulet 600 g, cajou 80 g, poivron 2 p, oignon 1 p, sauce-soja 40 ml, maizena 15 g, gingembre 10 g, riz 300 g
+Faites sauter le poulet. {6} | Ajoutez légumes et gingembre. {4} | Ajoutez sauce soja et fécule délayée. {2} | Ajoutez les noix et servez avec le riz.
+
+Poulet kung pao | AS | dj,di | 30 | 4 | pl,po,ca | Chine | kung pao chicken
+poulet 600 g, cacahuete 70 g, piment 3 p, ail 3 p, gingembre 10 g, sauce-soja 40 ml, vinaigre 15 ml, sucre 15 g, maizena 15 g, riz 300 g
+Faites sauter le poulet en dés. {6} | Ajoutez piments, ail et gingembre. {2} | Ajoutez la sauce et la fécule. {2} | Ajoutez les cacahuètes et servez avec le riz.
+
+Bœuf sauté aux brocolis | AS | dj,di | 25 | 4 | pl,po,ca | Chine | beef broccoli
+boeuf 500 g, brocoli 1 p, ail 3 p, gingembre 10 g, sauce-soja 40 ml, maizena 15 g, huile-tournesol 30 ml, riz 300 g
+Faites blanchir le brocoli. {3} | Saisissez le bœuf en lamelles. {4} | Ajoutez ail, gingembre, sauce et brocoli. {3} | Servez avec le riz.
+
+Poulet aigre-doux | AS | dj,di | 35 | 4 | pl,po,ca | Chine | sweet and sour chicken
+poulet 600 g, ananas 300 g, poivron 2 p, oignon 1 p, ketchup 60 g, vinaigre 30 ml, sucre 30 g, maizena 30 g, riz 300 g
+Enrobez le poulet de fécule et faites-le dorer. {8} | Faites sauter légumes et ananas. {4} | Ajoutez ketchup, vinaigre, sucre et un peu d’eau. {3} | Mélangez et servez avec le riz.
+
+Mapo tofu | AS | dj,di | 25 | 4 | pl,po,ca | Chine | mapo tofu
+tofu 400 g, viande-hachee 150 g, ail 3 p, gingembre 10 g, piment-poudre 4 g, sauce-soja 30 ml, maizena 10 g, oignon-vert 2 p, riz 300 g
+Faites revenir la viande avec ail, gingembre et piment. {5} | Ajoutez le tofu en cubes et un peu d’eau. {6} | Liez avec la fécule et la sauce soja. {2} | Parsemez d’oignon vert et servez avec le riz.
+
+Tofu sauté aux légumes | AS | dj,di | 20 | 4 | pl,po,ca | Chine | tofu stir fry
+tofu 400 g, brocoli 0.5 p, carotte 2 p, poivron 1 p, sauce-soja 40 ml, gingembre 10 g, huile-sesame 15 ml, riz 300 g
+Faites dorer le tofu en cubes. {6} | Faites sauter les légumes avec le gingembre. {5} | Ajoutez tofu et sauce soja. {2} | Servez avec le riz.
+
+Nouilles sautées au poulet | AS | dj,di | 25 | 4 | pl,po,ca | Chine | chow mein
+nouilles 300 g, poulet 400 g, chou 0.25 p, carotte 2 p, germes-soja 150 g, sauce-soja 40 ml, huile-tournesol 30 ml
+Faites cuire les nouilles. {5} | Faites sauter le poulet puis les légumes. {8} | Ajoutez les nouilles et la sauce soja. {3} | Servez aussitôt.
+
+Raviolis chinois à la vapeur | AS | dj,di | 60 | 4 | pl,ca | Chine | dumplings
+farine 300 g, viande-hachee 300 g, chou 0.2 p, oignon-vert 3 p, gingembre 10 g, sauce-soja 30 ml
+Préparez une pâte souple. | Mélangez viande, chou, oignon et gingembre. | Formez les raviolis. | Faites-les cuire à la vapeur. {12}
+
+Soupe aigre-piquante | AS | dj,di | 25 | 4 | pl,ca | Chine | hot and sour soup
+tofu 200 g, champignon 150 g, oeuf 2 p, vinaigre 30 ml, sauce-soja 30 ml, maizena 20 g, poivre 2 g, oignon-vert 2 p
+Faites chauffer 1,2 L d’eau avec champignons et tofu. {8} | Ajoutez vinaigre, sauce soja et poivre. | Épaississez avec la fécule. {2} | Versez les œufs battus en filet et ajoutez l’oignon.
+
+Soupe de maïs au poulet | AS | dj,di | 25 | 4 | pl,ca | Chine | chicken corn soup
+mais 300 g, poulet 200 g, oeuf 2 p, maizena 20 g, gingembre 5 g, oignon-vert 2 p
+Faites cuire poulet émincé et maïs dans 1,2 L d’eau. {12} | Épaississez avec la fécule. {2} | Versez les œufs battus en filet. | Ajoutez l’oignon vert.
+
+Congee au poulet et gingembre | AS | pd,di | 60 | 4 | pl,ca | Chine | chicken congee
+riz 150 g, poulet 250 g, gingembre 15 g, oignon-vert 3 p, sauce-soja 20 ml
+Faites cuire le riz dans 2 L d’eau très longtemps en remuant. {50} | Ajoutez le poulet émincé et le gingembre. {8} | Assaisonnez de sauce soja. | Parsemez d’oignon vert.
+
+Œufs aux tomates à la chinoise | AS | dj,di | 15 | 2 | pl,po | Chine | tomato egg stir fry
+oeuf 4 p, tomate 3 p, sucre 5 g, oignon-vert 2 p, huile-tournesol 20 ml, riz 150 g
+Brouillez légèrement les œufs et réservez. {2} | Faites fondre les tomates avec le sucre. {5} | Remettez les œufs. {1} | Servez avec le riz.
+
+Aubergines à l’ail | AS | dj,di | 25 | 4 | pl,po | Chine | garlic eggplant
+aubergine 3 p, ail 5 p, sauce-soja 40 ml, sucre 10 g, vinaigre 15 ml, huile-tournesol 50 ml, riz 300 g
+Faites dorer les aubergines en bâtonnets. {12} | Ajoutez l’ail. {1} | Ajoutez sauce soja, sucre et vinaigre. {3} | Servez avec le riz.
+
+Crevettes sautées à l’ail | AS | dj,di | 20 | 4 | pl,po,ca | Chine | garlic shrimp
+crevette 500 g, ail 5 p, gingembre 10 g, oignon-vert 3 p, sauce-soja 20 ml, huile-tournesol 20 ml, riz 300 g
+Faites sauter l’ail et le gingembre. {1} | Ajoutez les crevettes. {4} | Ajoutez sauce soja et oignon vert. | Servez avec le riz.
+
+Pain bao au poulet | AS | dj,di | 90 | 6 | pl,ca,po | Chine | bao buns
+farine 400 g, levure-boulanger 7 g, sucre 20 g, lait 220 ml, poulet 400 g, sauce-soja 30 ml, concombre 1 p
+Préparez une pâte, laissez lever. {60} | Formez des petits pains pliés et faites-les cuire à la vapeur. {12} | Faites sauter le poulet à la sauce soja. {8} | Garnissez avec le concombre.
+
+Nouilles froides au sésame | AS | dj | 20 | 4 | pl,ca | Chine | sesame noodles
+nouilles 300 g, tahini 60 g, sauce-soja 40 ml, vinaigre 15 ml, concombre 1 p, huile-sesame 15 ml
+Faites cuire et refroidir les nouilles. {5} | Mélangez tahini, sauce soja, vinaigre et huile. | Ajoutez le concombre en bâtonnets. | Mélangez le tout.
+
+Poulet au gingembre et oignon vert | AS | dj,di | 30 | 4 | pl,ca | Chine | ginger scallion chicken
+poulet 600 g, gingembre 25 g, oignon-vert 6 p, huile-tournesol 40 ml, sauce-soja 20 ml, riz 300 g
+Pochez le poulet doucement. {15} | Hachez gingembre et oignon vert. | Versez dessus l’huile très chaude. | Servez le poulet avec cette sauce et le riz.
+
+Chou sauté au vinaigre | AS | dj,di | 15 | 4 | pl,po | Chine | stir fried cabbage
+chou 0.5 p, ail 3 p, piment 1 p, vinaigre 20 ml, sauce-soja 20 ml, huile-tournesol 20 ml
+Faites sauter l’ail et le piment. {1} | Ajoutez le chou en morceaux. {5} | Ajoutez vinaigre et sauce soja. {1} | Servez croquant.
+
+Riz gluant à la mangue | AS | pd | 40 | 4 | pl,ca | Thaïlande | mango sticky rice
+riz 250 g, lait-coco 300 ml, sucre 50 g, mangue 2 p
+Faites cuire le riz. {20} | Mélangez-le avec la moitié du lait de coco sucré. | Laissez reposer. {15} | Servez avec la mangue et le reste du lait de coco.
+
+Œuf au plat et riz à la sauce soja | AS | pd | 15 | 1 | pl,ca,po | Taïwan | soy egg rice
+riz 100 g, oeuf 2 p, sauce-soja 10 ml, oignon-vert 1 p, huile-sesame 5 ml
+Faites cuire le riz. {15} | Faites cuire les œufs au plat. {3} | Posez-les sur le riz. | Ajoutez sauce soja, huile de sésame et oignon.
+
+Soupe de nouilles au bœuf de Taïwan | AS | dj,di | 120 | 4 | pl,ca | Taïwan | beef noodle soup
+boeuf 600 g, nouilles 300 g, tomate 2 p, gingembre 15 g, ail 4 p, sauce-soja 50 ml, epinard 200 g
+Faites mijoter le bœuf avec tomates, gingembre, ail, sauce soja et 2 L d’eau. {90} | Faites cuire les nouilles. {5} | Faites blanchir les épinards. {1} | Servez nouilles, viande et légumes dans le bouillon.
+
+Toast aux œufs de Hong Kong | AS | pd | 15 | 2 | po | Hong Kong | hk french toast
+pain-mie 4 p, oeuf 2 p, beurre-cacahuete 40 g, lait 60 ml, miel 20 g, beurre 15 g
+Tartinez le pain de beurre de cacahuète et refermez. | Trempez dans l’œuf battu avec le lait. | Faites dorer au beurre. {5} | Arrosez de miel.

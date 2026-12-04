@@ -5,10 +5,23 @@ Pas de serveur à payer : Firebase reste en formule **Spark**, les tâches tourn
 
 | Quoi | Commande | Quand |
 |---|---|---|
-| Envoyer les 22 recettes de départ | `npm run semer` | une fois |
+| Envoyer les ingrédients et les 541 recettes (22 de départ + 519 du monde) | `npm run semer` | une fois, puis après chaque modification des fichiers |
+| Chercher une photo libre pour les recettes sans photo | `npm run photos -- --max=600` | une fois, puis 60 par nuit |
 | Lire les prix de carrefour.tn | `npm run prix` | chaque nuit à 3 h |
 | Ajouter 5 recettes du monde (Wikibooks) | `npm run recettes:du-jour` | chaque nuit, après les prix |
 | Remplir la base au début (Wikibooks) | `npm run recettes:initiales -- --max=300` | à la main, autant de fois qu'on veut |
+
+## Les 519 recettes du monde (`donnees/monde/`)
+
+Écrites par l'équipe dans un format court, lisible et modifiable sans programmer (voir l'en-tête de
+`src/recettes/monde.ts`) : 8 cuisines, plus de 60 pays, 129 petits-déjeuners, 136 végétaliennes,
+237 sans gluten. Les calories, les régimes et les allergènes sont calculés par le code depuis
+`ingredients.txt`. Les tests vérifient chaque fichier (ingrédient inconnu, calories impossibles, doublon).
+
+**À faire par une personne de l'équipe, une seule fois :** relire les allergènes des ingrédients de
+`ingredients.txt` qui n'ont pas de « ✓ » (environ 150 lignes), mettre « ✓ » devant chaque ligne vérifiée,
+puis relancer `npm run semer` (ou le bouton « mise en route » de GitHub Actions). Tant qu'un ingrédient n'a
+pas de « ✓ », les recettes qui l'utilisent ne sont pas proposées aux familles qui ont une allergie.
 
 La semaine de chaque famille n'est **pas** faite ici : elle est faite dans l'application, avec Gemini gratuit
 (Firebase AI Logic), ou par le code si Gemini ne répond pas.
