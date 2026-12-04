@@ -5,7 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../composants/assiette.dart';
+import '../composants/boutons.dart';
 import '../composants/elements.dart';
+import '../composants/curseur.dart';
 import '../composants/formulaire.dart';
 import '../donnees/depot_donnees.dart';
 import '../modeles/enseigne.dart';
@@ -26,99 +29,96 @@ class EtapeFoyerBudget extends StatefulWidget {
 
 class _EtapeFoyerBudgetState extends EtatEtape<EtapeFoyerBudget> {
   late int _personnes = widget.profil.nbPersonnes;
-  late final _budget = TextEditingController(
-    text: widget.profil.budgetHebdoDT == null ? '' : formaterDT(widget.profil.budgetHebdoDT!, unite: false).replaceAll(RegExp(r',000$'), ''),
-  );
+  late int _budget = (widget.profil.budgetHebdoDT ?? 100).round();
   late Enseigne? _enseigne = widget.profil.enseigne;
 
-  double? get _budgetSaisi => double.tryParse(_budget.text.trim().replaceAll(',', '.'));
-
   @override
-  void dispose() {
-    _budget.dispose();
-    super.dispose();
-  }
-
-  @override
-  Map<String, dynamic> reponses() => {'nbPersonnes': _personnes, 'budgetHebdoDT': _budgetSaisi, 'enseigne': _enseigne};
+  Map<String, dynamic> reponses() =>
+      {'nbPersonnes': _personnes, 'budgetHebdoDT': _budget.toDouble(), 'enseigne': _enseigne};
 
   @override
   Widget build(BuildContext context) {
-    final enseignes = context.read<DepotDonnees>().enseignes;
     final e = widget.erreurs;
-    final parJour = _budgetSaisi;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 14,
       children: [
-        const EnteteEcran(
-          titre: 'Votre foyer et votre budget',
-          sousTitre: 'Pour calculer les quantités et le coût de vos courses.',
+        _table(),
+        Curseur(
+          key: const Key('curseur-budget'),
+          libelle: 'Budget de la semaine',
+          valeur: _budget,
+          min: 10,
+          max: _budget > 500 ? 1000 : 500,
+          pas: 5,
+          unite: 'DT',
+          teinte: Teinte.miel,
+          onChanged: (v) => setState(() => _budget = v),
         ),
-        const SizedBox(height: 16),
-        Text('Nombre de personnes', style: Textes.libelleChamp),
-        const SizedBox(height: 6),
-        Container(
-          height: 52,
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          decoration: BoxDecoration(
-            color: Couleurs.carte,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Couleurs.traitFort, width: 1.5),
+        Text('Soit environ ${formaterDT(_budget / 7)} par jour.', style: Textes.aide),
+        if (e['budget'] != null) MessageErreur(e['budget']!),
+        Text('Magasin', style: Textes.corpsFort),
+        for (final m in context.read<DepotDonnees>().enseignes)
+          Option(
+            key: Key('enseigne-${m.id}'),
+            titre: m.nom,
+            detail: m.description,
+            selectionnee: _enseigne == m,
+            onTap: () => setState(() => _enseigne = m),
+            fin: Pastille(cochee: _enseigne == m),
           ),
-          child: Row(
+        if (e['enseigne'] != null) MessageErreur(e['enseigne']!),
+      ],
+    );
+  }
+
+  /// Une assiette par personne autour de la table.
+  Widget _table() {
+    final depot = context.read<DepotDonnees>();
+    const plats = ['r-curry', 'r-grecque', 'r-ojja', 'r-porridge'];
+    return Bloc(
+      child: Column(
+        spacing: 12,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              IconButton(
-                tooltip: 'Une personne de moins',
+              BoutonRond(
+                icone: LucideIcons.minus,
+                nom: 'Une personne de moins',
+                teinte: Teinte.blanc,
                 onPressed: _personnes > 1 ? () => setState(() => _personnes--) : null,
-                icon: const Icon(LucideIcons.minus, size: 18),
               ),
               Expanded(
-                child: Text(
-                  '$_personnes personne${_personnes > 1 ? 's' : ''}',
-                  textAlign: TextAlign.center,
-                  style: Textes.poppins(18, FontWeight.w600),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(children: [
+                    Text('$_personnes', style: Textes.titre(46)),
+                    Text(_personnes > 1 ? 'personnes' : 'personne', style: Textes.doux),
+                  ]),
                 ),
               ),
-              IconButton(
-                tooltip: 'Une personne de plus',
+              BoutonRond(
+                icone: LucideIcons.plus,
+                nom: 'Une personne de plus',
+                teinte: Teinte.miel,
                 onPressed: _personnes < 10 ? () => setState(() => _personnes++) : null,
-                icon: const Icon(LucideIcons.plus, size: 18),
               ),
             ],
           ),
-        ),
-        if (e['personnes'] != null) ...[const SizedBox(height: 6), MessageErreur(e['personnes']!)],
-        const SizedBox(height: 14),
-        ChampSaisie(
-          cleChamp: const Key('champ-budget'),
-          libelle: 'Budget courses par semaine',
-          controleur: _budget,
-          unite: 'DT',
-          indice: '60',
-          numerique: true,
-          decimal: true,
-          erreur: e['budget'],
-          onChanged: (_) => setState(() {}),
-          aide: parJour == null || parJour <= 0 ? 'Le budget de la semaine, en dinars.' : 'Soit environ ${formaterDT(parJour / 7)} par jour.',
-        ),
-        const SizedBox(height: 14),
-        Text('Où faites-vous vos courses ?', style: Textes.libelleChamp),
-        const SizedBox(height: 6),
-        for (final enseigne in enseignes) ...[
-          CarteChoix(
-            key: Key('enseigne-${enseigne.id}'),
-            compacte: true,
-            icone: LucideIcons.store,
-            titre: enseigne.nom,
-            description: enseigne.description,
-            selectionnee: _enseigne == enseigne,
-            onTap: () => setState(() => _enseigne = enseigne),
+          ExcludeSemantics(
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 4,
+              runSpacing: 4,
+              children: [
+                for (var i = 0; i < _personnes; i++)
+                  Plat(recette: depot.recette(plats[i % 4]), teinte: Teinte.tour(i), taille: 50),
+              ],
+            ),
           ),
-          const SizedBox(height: 10),
         ],
-        if (e['enseigne'] != null) ...[MessageErreur(e['enseigne']!), const SizedBox(height: 6)],
-        Text('D’autres enseignes arriveront après le lancement.', style: Textes.aide),
-      ],
+      ),
     );
   }
 }

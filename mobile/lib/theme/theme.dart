@@ -3,72 +3,62 @@ import 'package:flutter/material.dart';
 import 'couleurs.dart';
 import 'typographie.dart';
 
-/// Espacements : marges de 20 dp, multiples de 4 dp (semaine 3).
+/// Espacements : marges de 20 dp, multiples de 4 dp.
 abstract final class Espaces {
   static const marge = 20.0;
   static const ciblePouce = 48.0; // cibles tactiles d'au moins 48 dp
+  static const sousNavigation = 108.0; // place de la barre flottante
 }
+
+/// Ombre douce posée sous les blocs blancs.
+const ombreBloc = [BoxShadow(color: Color(0x332B1B13), blurRadius: 18, offset: Offset(0, 12), spreadRadius: -12)];
 
 ThemeData themeDbarti() {
   final schema = ColorScheme.fromSeed(
-    seedColor: Couleurs.primaire,
-    primary: Couleurs.primaire,
+    seedColor: Couleurs.vert,
+    primary: Couleurs.vert,
     onPrimary: Colors.white,
-    secondary: Couleurs.olive,
-    tertiary: Couleurs.safran,
+    secondary: Couleurs.miel,
+    tertiary: Couleurs.cobalt,
     error: Couleurs.erreur,
-    surface: Couleurs.fond,
-    onSurface: Couleurs.encre,
+    surface: Couleurs.email,
+    onSurface: Couleurs.brun,
   );
   return ThemeData(
     useMaterial3: true,
     colorScheme: schema,
-    scaffoldBackgroundColor: Couleurs.fond,
-    fontFamily: 'Inter',
-    textTheme: TextTheme(
-      bodyMedium: Textes.corps,
-      bodyLarge: Textes.inter(15, FontWeight.w400),
-      bodySmall: Textes.aide,
-      titleLarge: Textes.barreApp,
-      titleMedium: Textes.titreCarte,
-      labelLarge: Textes.bouton,
-    ),
-    appBarTheme: AppBarTheme(
-      backgroundColor: Couleurs.fond,
-      surfaceTintColor: Colors.transparent,
-      foregroundColor: Couleurs.encre,
-      elevation: 0,
-      titleTextStyle: Textes.barreApp,
-      centerTitle: false,
-    ),
+    scaffoldBackgroundColor: Couleurs.email,
+    fontFamily: 'Rubik',
+    textTheme: TextTheme(bodyMedium: Textes.corps, bodyLarge: Textes.texte(16), bodySmall: Textes.aide),
     materialTapTargetSize: MaterialTapTargetSize.padded,
     visualDensity: VisualDensity.standard,
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: Couleurs.sombre,
-      contentTextStyle: Textes.inter(14, FontWeight.w500, couleur: Colors.white),
+      backgroundColor: Couleurs.vertFonce,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+      contentTextStyle: Textes.texte(15, fort: true, couleur: Colors.white),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: Couleurs.fond,
+      backgroundColor: Couleurs.email,
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
       dragHandleColor: Couleurs.traitFort,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(40))),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: Couleurs.carte,
+      backgroundColor: Couleurs.blanc,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-      titleTextStyle: Textes.poppins(19, FontWeight.w600),
-      contentTextStyle: Textes.inter(14, FontWeight.w400, couleur: Couleurs.doux, hauteur: 1.45),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(34)),
+      titleTextStyle: Textes.titre(23),
+      contentTextStyle: Textes.doux,
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: Couleurs.primaire,
+        foregroundColor: Couleurs.vertFonce,
         minimumSize: const Size(Espaces.ciblePouce, Espaces.ciblePouce),
-        textStyle: Textes.inter(14, FontWeight.w600),
+        textStyle: Textes.texte(15, fort: true),
       ),
     ),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(color: Couleurs.primaire),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(color: Couleurs.vert),
   );
 }

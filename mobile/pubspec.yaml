@@ -34,21 +34,12 @@ flutter:
     - assets/images/plats/
 
   fonts:
-    - family: Poppins
+    - family: BagelFatOne
       fonts:
-        - asset: assets/polices/Poppins-Regular.ttf
-          weight: 400
-        - asset: assets/polices/Poppins-Medium.ttf
-          weight: 500
-        - asset: assets/polices/Poppins-SemiBold.ttf
-          weight: 600
-        - asset: assets/polices/Poppins-Bold.ttf
-          weight: 700
-        - asset: assets/polices/Poppins-ExtraBold.ttf
-          weight: 800
-    - family: Inter
+        - asset: assets/polices/BagelFatOne.ttf
+    - family: Rubik
       fonts:
-        - asset: assets/polices/Inter.ttf
+        - asset: assets/polices/Rubik.ttf
 
 # Icône de l'application, générée depuis le logo (carré rouge harissa et marmite) :
 #   dart run flutter_launcher_icons

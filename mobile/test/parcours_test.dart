@@ -1,220 +1,279 @@
-// Test de widget du parcours principal : inscription (écrans 02 et 02E), questionnaire
-// (écrans 04 à 09, avec une erreur de poids), analyse (10), profil (11), planning (12).
+// Parcours complets, de l'écran de bienvenue à la semaine, avec les vrais services.
 import 'package:dbarti/app.dart';
 import 'package:dbarti/demarrage.dart';
-import 'package:flutter/material.dart';
+import 'package:dbarti/externes/agent_ia.dart';
+import 'package:dbarti/externes/agent_ia_local.dart';
+import 'package:dbarti/modeles/adaptation.dart';
+import 'package:dbarti/modeles/enumerations.dart';
+import 'package:dbarti/modeles/equipement.dart';
+import 'package:dbarti/modeles/profil_nutritionnel.dart';
+import 'package:dbarti/modeles/recette.dart';
+import 'package:dbarti/modeles/repas.dart';
+import 'package:dbarti/outils/horloge.dart';
+import 'package:flutter/material.dart' hide Adaptation;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'aide.dart';
 
-void main() {
-  testWidgets('parcours : inscription → questionnaire → planning de la semaine', (tester) async {
-    tester.view
-      ..physicalSize = const Size(1080, 2400) // écran de référence 360 × 800 dp
-      ..devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
+/// Dans l'application, les nombres utilisent une espace insécable.
+String _n(String s) => s.replaceAll(' ', '\u00A0');
 
-    final Dependances d = (await tester.runAsync(preparer))!;
-    await tester.pumpWidget(AppDbarti(dependances: d));
-    await tester.pumpAndSettle();
+void _telephone(WidgetTester t) {
+  t.view
+    ..physicalSize = const Size(1080, 2400) // 360 × 800 dp
+    ..devicePixelRatio = 3;
+  addTearDown(t.view.reset);
+}
 
-    Future<void> appuyer(Finder f) async {
-      await tester.ensureVisible(f);
-      await tester.pumpAndSettle();
-      await tester.tap(f);
-      await tester.pumpAndSettle();
-    }
+Future<void> _appuyer(WidgetTester t, Finder f) async {
+  await t.ensureVisible(f);
+  await t.pumpAndSettle();
+  await t.tap(f);
+  await t.pumpAndSettle();
+}
 
-    // Écran 01 — Bienvenue
-    expect(find.text('Créer mon compte'), findsOneWidget);
-    await appuyer(find.text('Créer mon compte'));
-
-    // Écran 02 → 02E : adresse incomplète, consentement non coché
-    await tester.enterText(find.byKey(const Key('champ-nom')), 'Yasmine Trabelsi');
-    await tester.enterText(find.byKey(const Key('champ-email')), 'yasmine@exemple');
-    await tester.enterText(find.byKey(const Key('champ-mot-de-passe')), 'soleil2024');
-    await appuyer(find.byKey(const Key('bouton-continuer-inscription')));
-    expect(find.textContaining('Adresse incomplète'), findsOneWidget);
-    expect(find.textContaining('Cochez la case'), findsOneWidget);
-
-    // Correction, puis consentement explicite
-    await tester.enterText(find.byKey(const Key('champ-email')), 'yasmine@exemple.tn');
-    await appuyer(find.byKey(const Key('case-consentement')));
-    await appuyer(find.byKey(const Key('bouton-continuer-inscription')));
-
-    // Écran 04 — Étape 1 sur 6 : poids hors limites refusé
-    expect(find.text('Étape 1 sur 6 · Votre corps'), findsOneWidget);
-    await tester.enterText(find.byKey(const Key('champ-age')), '21');
-    await appuyer(find.text('Femme'));
-    await tester.enterText(find.byKey(const Key('champ-taille')), '165');
-    await tester.enterText(find.byKey(const Key('champ-poids')), '251');
-    await appuyer(find.byKey(const Key('activite-moderementActif')));
-    await appuyer(find.byKey(const Key('bouton-questionnaire')));
-    expect(find.textContaining('entre 30 et 250 kg'), findsOneWidget);
-    expect(find.text('Étape 1 sur 6 · Votre corps'), findsOneWidget); // étape non validée
-    await tester.enterText(find.byKey(const Key('champ-poids')), '58');
-    await appuyer(find.byKey(const Key('bouton-questionnaire')));
-
-    // Écran 05 — Objectif : avertissement si GLYCEMIE, puis retour à « Manger équilibré »
-    expect(find.text('Étape 2 sur 6 · Objectif'), findsOneWidget);
-    await appuyer(find.byKey(const Key('objectif-glycemie')));
-    expect(find.byKey(const Key('avertissement-medecin')), findsOneWidget);
-    await appuyer(find.byKey(const Key('objectif-equilibre')));
-    expect(find.byKey(const Key('avertissement-medecin')), findsNothing);
-    await appuyer(find.byKey(const Key('bouton-questionnaire')));
-
-    // Écran 06 — Contraintes : arachides, et l'aubergine exclue
-    expect(find.text('Étape 3 sur 6 · Contraintes'), findsOneWidget);
-    await appuyer(find.byKey(const Key('allergie-arachides')));
-    await appuyer(find.byKey(const Key('ajouter-aliment')));
-    await appuyer(find.byKey(const Key('aliment-aubergine')));
-    expect(find.text('Aubergine'), findsOneWidget);
-    await appuyer(find.byKey(const Key('bouton-questionnaire')));
-
-    // Écran 07 — Préférences (facultative)
-    expect(find.text('Étape 4 sur 6 · Préférences'), findsOneWidget);
-    expect(find.text('Passer'), findsOneWidget);
-    await appuyer(find.byKey(const Key('cuisine-Italienne')));
-    await appuyer(find.byKey(const Key('bouton-questionnaire')));
-
-    // Écran 08 — Foyer et budget
-    expect(find.text('Étape 5 sur 6 · Foyer et budget'), findsOneWidget);
-    await tester.enterText(find.byKey(const Key('champ-budget')), '60');
-    await tester.pump();
-    expect(find.textContaining('8,571'), findsOneWidget); // « Soit environ 8,571 DT par jour. »
-    await appuyer(find.byKey(const Key('enseigne-carrefour')));
-    await appuyer(find.byKey(const Key('bouton-questionnaire')));
-
-    // Écran 09 — Équipement : plaque, casserole, poêle, micro-ondes (ni four ni mixeur)
-    expect(find.text('Étape 6 sur 6 · Équipement'), findsOneWidget);
-    for (final t in ['plaque', 'casserole', 'poele', 'microOndes']) {
-      await appuyer(find.byKey(Key('equipement-$t')));
-    }
-    expect(find.text('Créer mon profil'), findsOneWidget);
-    await appuyer(find.byKey(const Key('bouton-questionnaire')));
-
-    // Écrans 10 puis 11 — Analyse IA, puis profil nutritionnel
-    await tester.pumpAndSettle(const Duration(seconds: 3));
-    expect(find.text('Votre profil nutritionnel'), findsOneWidget);
-    expect(find.text('2 090'), findsOneWidget);
-    expect(find.text('94 g · 18 %'), findsOneWidget);
-
-    // Écran 12 — « Générer ma semaine » → planning du lundi
-    await appuyer(find.byKey(const Key('bouton-generer')));
-    expect(find.text('Bonjour Yasmine'), findsOneWidget);
-    expect(find.text('Porridge aux dattes'), findsOneWidget);
-    expect(find.text('Curry de pois chiches et riz'), findsOneWidget);
-    expect(find.text('Penne au thon et tomates'), findsOneWidget);
-    expect(find.text('Sans mixeur'), findsOneWidget);
-    expect(find.text('Ingrédient local'), findsOneWidget);
-    await tester.scrollUntilVisible(find.byKey(const Key('carte-panier')), 200, scrollable: find.byType(Scrollable).first);
-    expect(find.textContaining('55,830 DT sur 60 DT', findRichText: true), findsOneWidget);
-    expect(find.text('Semaine'), findsOneWidget);
-    expect(find.text('Courses'), findsOneWidget);
-    expect(find.text('Profil'), findsOneWidget);
-    expect(d.planning.planning!.repas, hasLength(21));
-  });
-
-  testWidgets('liste de courses : total, reste du budget et « déjà à la maison »', (tester) async {
-    tester.view
-      ..physicalSize = const Size(1080, 2400)
-      ..devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-
-    final Dependances d = (await tester.runAsync(() async {
+Future<Dependances> _yasmine(WidgetTester t) async => (await t.runAsync(() async {
       final d = await preparer();
       await d.planning.genererSemaine(await inscrireYasmine(d));
       return d;
     }))!;
-    await tester.pumpWidget(AppDbarti(dependances: d));
-    await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Courses'));
-    await tester.pumpAndSettle();
-    expect(find.text('Liste de courses'), findsOneWidget);
-    expect(find.byKey(const Key('total-liste')), findsOneWidget);
-    expect(find.text('55,830 DT'), findsOneWidget);
-    expect(find.text('Dans votre budget : il reste 4,170 DT.'), findsOneWidget);
+Future<void> _ouvrir(WidgetTester t, Dependances d) async {
+  await t.pumpWidget(AppDbarti(dependances: d));
+  await t.pumpAndSettle();
+}
 
-    final dattes = find.byKey(const Key('article-datte'));
-    await tester.ensureVisible(dattes);
-    await tester.tap(dattes);
-    await tester.pumpAndSettle();
-    expect(find.text('Déjà à la maison · non compté'), findsOneWidget);
+/// Appuie sur « + » ou « − » jusqu'à la valeur voulue.
+Future<void> _regler(WidgetTester t, String cle, int ecart) async {
+  final bouton = find.descendant(of: find.byKey(Key(cle)), matching: find.byType(IconButton));
+  await t.ensureVisible(find.byKey(Key(cle)));
+  await t.pumpAndSettle();
+  for (var i = 0; i < ecart.abs(); i++) {
+    await t.tap(ecart < 0 ? bouton.first : bouton.last);
+    await t.pump();
+  }
+  await t.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('inscription, questionnaire, semaine', (t) async {
+    _telephone(t);
+    final d = (await t.runAsync(preparer))!;
+    await _ouvrir(t, d);
+    await _appuyer(t, find.text('Créer un compte'));
+
+    await t.enterText(find.byKey(const Key('champ-nom')), 'Yasmine Trabelsi');
+    await t.enterText(find.byKey(const Key('champ-email')), 'yasmine@exemple');
+    await t.enterText(find.byKey(const Key('champ-mot-de-passe')), 'soleil2024');
+    await _appuyer(t, find.byKey(const Key('bouton-continuer-inscription')));
+    expect(find.textContaining('Adresse incomplète'), findsOneWidget);
+    expect(find.textContaining('Cochez la case', skipOffstage: false), findsOneWidget);
+    await t.enterText(find.byKey(const Key('champ-email')), 'yasmine@exemple.tn');
+    await _appuyer(t, find.byKey(const Key('case-consentement')));
+    await _appuyer(t, find.byKey(const Key('bouton-continuer-inscription')));
+
+    // 1. Corps : une réponse manquante est demandée, puis les calories se calculent en direct
+    expect(find.text('Votre corps'), findsOneWidget);
+    expect(find.text('Vos calories se calculent ici.'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('bouton-questionnaire')));
+    expect(find.textContaining('Choisissez Femme ou Homme'), findsOneWidget);
+    await _appuyer(t, find.text('Femme'));
+    await _regler(t, 'curseur-age', -9); // 30 → 21
+    await _regler(t, 'curseur-poids', -7); // 65 → 58
+    await _appuyer(t, find.byKey(const Key('activite-moderementActif')));
+    await t.drag(find.byType(ListView), const Offset(0, 3000));
+    await t.pumpAndSettle();
+    expect(find.textContaining(_n('2 090')), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('bouton-questionnaire')));
+
+    // 2. Objectif
+    await _appuyer(t, find.byKey(const Key('objectif-glycemie')));
+    expect(find.byKey(const Key('avertissement-medecin')), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('objectif-equilibre')));
+    expect(find.byKey(const Key('avertissement-medecin')), findsNothing);
+    await _appuyer(t, find.byKey(const Key('bouton-questionnaire')));
+
+    // 3. Contraintes
+    expect(find.text('Ce qu’on ne mange pas'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('allergie-arachides')));
+    await _appuyer(t, find.byKey(const Key('ajouter-aliment')));
+    await _appuyer(t, find.byKey(const Key('aliment-aubergine')));
+    expect(find.byKey(const Key('exclu-aubergine')), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('bouton-questionnaire')));
+
+    // 4. Goûts, 5. Table
+    expect(find.text('Passer'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('cuisine-Italienne')));
+    await _appuyer(t, find.byKey(const Key('bouton-questionnaire')));
+    await _regler(t, 'curseur-budget', -8); // 100 → 60
+    expect(find.textContaining('8,571'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('enseigne-carrefour')));
+    await _appuyer(t, find.byKey(const Key('bouton-questionnaire')));
+
+    // 6. Cuisine : le compteur de recettes suit les appareils
+    for (final a in ['plaque', 'casserole', 'poele', 'microOndes']) {
+      await _appuyer(t, find.byKey(Key('equipement-$a')));
+    }
+    expect(find.textContaining('recettes sur 22', findRichText: true), findsOneWidget);
+    await _appuyer(t, find.text('Créer mon profil'));
+    await t.pumpAndSettle(const Duration(seconds: 3));
+
+    expect(find.text('${_n('2 090')} kcal'), findsOneWidget);
+    expect(find.text('94 g'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('bouton-generer')));
+    await t.pumpAndSettle(const Duration(milliseconds: 120));
+    expect(find.text('21 repas vérifiés'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('voir-semaine')));
+
+    // Accueil : le plat du moment (mardi 9 h), sans calendrier
+    expect(find.text('Bonjour Yasmine'), findsOneWidget);
+    expect(find.text(_n('55,830 DT')), findsOneWidget);
+    expect(d.planning.planning!.repas, hasLength(21));
+    expect(d.auth.utilisateurCourant!.plannings, hasLength(1));
+    await _appuyer(t, find.byKey(const Key('voir-7-jours')));
+    expect(find.text('Lundi 23'), findsOneWidget);
+  });
+
+  testWidgets('courses : total, reste et « déjà à la maison »', (t) async {
+    _telephone(t);
+    final d = await _yasmine(t);
+    await _ouvrir(t, d);
+    await _appuyer(t, find.text('Courses').last);
+    expect(find.text(_n('55,830 DT')), findsOneWidget);
+    expect(find.text('Il reste ${_n('4,170 DT')} sur 60'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('article-datte')));
+    expect(find.text('Déjà à la maison'), findsOneWidget);
     expect(d.courses.liste!.totalDT, closeTo(49.330, 1e-9));
-    await tester.drag(find.byType(ListView).first, const Offset(0, 800));
-    await tester.pumpAndSettle();
-    expect(find.text('49,330 DT'), findsOneWidget);
-    expect(find.text('Dans votre budget : il reste 10,670 DT.'), findsOneWidget);
-
-    await tester.scrollUntilVisible(find.byKey(const Key('article-huile-olive')), 200,
-        scrollable: find.byType(Scrollable).first);
+    await t.scrollUntilVisible(find.byKey(const Key('article-huile-olive')), 200, scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('À acheter ailleurs'), findsOneWidget);
   });
 
-  testWidgets('connexion : identifiants incorrects, puis corrects → planning', (tester) async {
-    tester.view
-      ..physicalSize = const Size(1080, 2400)
-      ..devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-
-    final Dependances d = (await tester.runAsync(() async {
-      final d = await preparer();
-      await d.planning.genererSemaine(await inscrireYasmine(d));
-      d.auth.seDeconnecter();
-      return d;
-    }))!;
-    await tester.pumpWidget(AppDbarti(dependances: d));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('J’ai déjà un compte'));
-    await tester.pumpAndSettle();
-    expect(find.text('Bon retour !'), findsOneWidget);
-
-    await tester.enterText(find.byKey(const Key('connexion-email')), 'yasmine@exemple.tn');
-    await tester.enterText(find.byKey(const Key('connexion-mot-de-passe')), 'mauvais123');
-    await tester.tap(find.byKey(const Key('bouton-se-connecter')));
-    await tester.pumpAndSettle();
+  testWidgets('connexion : mauvais mot de passe, puis le bon', (t) async {
+    _telephone(t);
+    final d = await _yasmine(t);
+    d.auth.seDeconnecter();
+    await _ouvrir(t, d);
+    await _appuyer(t, find.text('J’ai un compte'));
+    await t.enterText(find.byKey(const Key('connexion-email')), 'yasmine@exemple.tn');
+    await t.enterText(find.byKey(const Key('connexion-mot-de-passe')), 'mauvais123');
+    await _appuyer(t, find.byKey(const Key('bouton-se-connecter')));
     expect(find.text('E-mail ou mot de passe incorrect'), findsOneWidget);
-
-    await tester.enterText(find.byKey(const Key('connexion-mot-de-passe')), 'soleil2024');
-    await tester.tap(find.byKey(const Key('bouton-se-connecter')));
-    await tester.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('connexion-mot-de-passe')), 'soleil2024');
+    await _appuyer(t, find.byKey(const Key('bouton-se-connecter')));
     expect(find.text('Bonjour Yasmine'), findsOneWidget);
   });
 
-  testWidgets('profil : modifier le budget recalcule et signale le dépassement', (tester) async {
-    tester.view
-      ..physicalSize = const Size(1080, 2400)
-      ..devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
+  testWidgets('profil : ajouter une allergie corrige la semaine et le dit', (t) async {
+    _telephone(t);
+    final d = await _yasmine(t);
+    await _ouvrir(t, d);
+    await _appuyer(t, find.text('Profil'));
+    await _appuyer(t, find.byKey(const Key('modifier-3')));
+    await _appuyer(t, find.byKey(const Key('allergie-gluten')));
+    await _appuyer(t, find.text('Enregistrer'));
+    expect(find.textContaining('Semaine revérifiée'), findsOneWidget);
+    expect(d.planning.planning!.repas.any((r) => r.recette.contientAllergene([Allergene.gluten])), isFalse);
+  });
 
-    final Dependances d = (await tester.runAsync(() async {
-      final d = await preparer();
+  testWidgets('profil : un budget plus bas signale le dépassement sur l’accueil', (t) async {
+    _telephone(t);
+    final d = await _yasmine(t);
+    await _ouvrir(t, d);
+    await _appuyer(t, find.text('Profil'));
+    await _appuyer(t, find.byKey(const Key('modifier-5')));
+    await _regler(t, 'curseur-budget', -2); // 60 → 50
+    await _appuyer(t, find.text('Enregistrer'));
+    expect(d.planning.depassement!.ecart, closeTo(5.830, 1e-9));
+    await _appuyer(t, find.text('Semaine'));
+    await t.scrollUntilVisible(find.byKey(const Key('depassement')), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.textContaining('dépasse votre budget de 5,830'), findsOneWidget);
+  });
+
+  testWidgets('visiteur : lit et cherche les recettes ; le reste demande un compte', (t) async {
+    _telephone(t);
+    final d = (await t.runAsync(preparer))!;
+    await _ouvrir(t, d);
+    await _appuyer(t, find.text('Voir les recettes'));
+    await t.enterText(find.byKey(const Key('chercher-recette')), 'curry');
+    await t.pumpAndSettle();
+    await _appuyer(t, find.byKey(const Key('recette-r-curry')));
+    expect(find.byKey(const Key('commencer')), findsNothing);
+    expect(find.text('Créer un compte'), findsOneWidget);
+    await _appuyer(t, find.byTooltip('Retour'));
+    await _appuyer(t, find.text('Profil'));
+    expect(find.text('Votre semaine vous attend'), findsOneWidget);
+    expect(d.auth.utilisateurCourant, isNull);
+  });
+
+  testWidgets('recettes : « Sûres pour nous » cache l’interdit ; sa fiche l’annonce et bloque la cuisine', (t) async {
+    _telephone(t);
+    final d = await _yasmine(t);
+    await _ouvrir(t, d);
+    await _appuyer(t, find.text('Recettes'));
+    await t.enterText(find.byKey(const Key('chercher-recette')), 'cacahuète');
+    await t.pumpAndSettle();
+    expect(find.text('Aucune recette'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('filtre-sures')));
+    await _appuyer(t, find.byKey(const Key('recette-r-nouilles-cacahuete')));
+    expect(find.textContaining('Allergie : arachides'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('commencer')));
+    expect(find.byKey(const Key('consigne')), findsNothing);
+  });
+
+  testWidgets('cuisine : le minuteur continue quand on change d’étape', (t) async {
+    _telephone(t);
+    final d = await _yasmine(t);
+    await _ouvrir(t, d);
+    await _appuyer(t, find.byKey(const Key('moment-dejeuner')));
+    final plat = d.planning.planning!.repasDe(jourSeul(maintenant()), TypeRepas.dejeuner).recette;
+    final etape = plat.etapes.indexWhere((e) => e.dureeMinuteur != null);
+    expect(etape, isNonNegative);
+    await _appuyer(t, find.byKey(const Key('voir-recette')));
+    await _appuyer(t, find.byKey(const Key('commencer')));
+    for (var i = 0; i < etape; i++) {
+      await _appuyer(t, find.byKey(const Key('etape-suivante')));
+    }
+    await _appuyer(t, find.byKey(const Key('bouton-minuteur')));
+    await t.pump(const Duration(seconds: 2));
+    await t.tap(etape == plat.etapes.length - 1 ? find.text('Avant') : find.byKey(const Key('etape-suivante')));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('minuteur-autre-etape')), findsOneWidget);
+  });
+
+  testWidgets('panne de l’IA : message, ancienne semaine gardée, « Réessayer » marche', (t) async {
+    _telephone(t);
+    final agent = _AgentEnPanne();
+    final d = (await t.runAsync(() async {
+      final d = await preparer(agent: agent);
+      agent.local = AgentIALocal(d.depot);
       await d.planning.genererSemaine(await inscrireYasmine(d));
       return d;
     }))!;
-    await tester.pumpWidget(AppDbarti(dependances: d));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Profil'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Foyer et budget'));
-    await tester.pumpAndSettle();
-    expect(find.text('Étape 5 sur 6 · Foyer et budget'), findsOneWidget);
-    await tester.enterText(find.byKey(const Key('champ-budget')), '50');
-    await tester.tap(find.text('Enregistrer'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Votre profil nutritionnel'), findsOneWidget); // écran 11 recalculé
-    expect(d.auth.utilisateurCourant!.profil!.budgetHebdoDT, 50);
-    expect(d.planning.depassement!.ecart, closeTo(5.830, 1e-9));
-
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Semaine'));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('depassement')), 200, scrollable: find.byType(Scrollable).first);
-    expect(find.textContaining('dépasse votre budget de 5,830', findRichText: true), findsOneWidget);
+    final ancienne = d.planning.planning;
+    await _ouvrir(t, d);
+    await _appuyer(t, find.byKey(const Key('voir-7-jours')));
+    agent.panne = true;
+    await _appuyer(t, find.byTooltip('Refaire la semaine'));
+    expect(find.text('L’assiette est vide'), findsOneWidget);
+    expect(d.planning.planning, same(ancienne));
+    agent.panne = false;
+    await _appuyer(t, find.text('Réessayer'));
+    await t.pumpAndSettle(const Duration(milliseconds: 120));
+    expect(find.text('21 repas vérifiés'), findsOneWidget);
   });
+}
+
+class _AgentEnPanne implements AgentIA {
+  late AgentIALocal local;
+  bool panne = false;
+
+  @override
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p) async =>
+      panne ? throw ErreurAgentIA('L’IA ne répond pas.') : local.composerMenus(p);
+
+  @override
+  Future<List<Adaptation>> adapterRecette(Recette r, List<Equipement> manquants) => local.adapterRecette(r, manquants);
+
+  @override
+  Future<List<Recette>> proposerRecettes(Repas repas, int n) => local.proposerRecettes(repas, n);
 }

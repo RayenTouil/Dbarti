@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../composants/compteur_recettes.dart';
 import '../composants/elements.dart';
 import '../composants/formulaire.dart';
 import '../donnees/depot_donnees.dart';
@@ -48,82 +49,63 @@ class _EtapeContraintesState extends EtatEtape<EtapeContraintes> {
     if (choix != null) setState(() => _exclus.add(choix));
   }
 
+  ProfilNutritionnel get _essai => widget.profil.copie(context.read<DepotDonnees>())
+    ..allergies = _allergies.toList()
+    ..regime = _regime
+    ..exclus = _exclus;
+
   @override
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
         children: [
-          const EnteteEcran(titre: 'Allergies et régimes', sousTitre: 'Sélectionnez tout ce qui vous concerne.'),
-          const SizedBox(height: 16),
-          Text('Allergies et intolérances', style: Textes.libelleChamp),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final a in Allergene.values)
-                Puce(
-                  key: Key('allergie-${a.name}'),
-                  libelle: a.libelle,
-                  selectionnee: _allergies.contains(a),
-                  onTap: () => setState(() => _allergies.contains(a) ? _allergies.remove(a) : _allergies.add(a)),
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text('Régime', style: Textes.libelleChamp),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final r in Regime.values)
-                Puce(
-                  key: Key('regime-${r.name}'),
-                  libelle: r.libelle,
-                  selectionnee: _regime == r,
-                  onTap: () => setState(() => _regime = r),
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text('Aliments que je ne mange pas', style: Textes.libelleChamp),
-          const SizedBox(height: 8),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Couleurs.carte,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Couleurs.traitFort, width: 1.5),
+          if (widget.profil.equipements.isNotEmpty) CompteurRecettes(profil: _essai),
+          Text('Allergies et intolérances', style: Textes.corpsFort),
+          _puces([
+            for (final a in Allergene.values)
+              Puce(
+                key: Key('allergie-${a.name}'),
+                libelle: a.libelle,
+                teinte: Teinte.piment,
+                selectionnee: _allergies.contains(a),
+                onTap: () => setState(() => _allergies.contains(a) ? _allergies.remove(a) : _allergies.add(a)),
+              ),
+          ]),
+          Text('Aliments qu’on ne mange pas', style: Textes.corpsFort),
+          _puces([
+            for (final i in _exclus)
+              Puce(
+                key: Key('exclu-${i.id}'),
+                libelle: i.nom,
+                teinte: Teinte.piment,
+                selectionnee: true,
+                onTap: () => setState(() => _exclus.remove(i)),
+              ),
+            Puce(
+              key: const Key('ajouter-aliment'),
+              libelle: 'Ajouter un aliment',
+              selectionnee: false,
+              onTap: _ajouterAliment,
             ),
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                for (final i in _exclus)
-                  Puce(libelle: i.nom, selectionnee: true, onSupprimer: () => setState(() => _exclus.remove(i))),
-                TextButton.icon(
-                  key: const Key('ajouter-aliment'),
-                  onPressed: _ajouterAliment,
-                  icon: const Icon(LucideIcons.plus, size: 16),
-                  label: const Text('Ajouter un aliment…'),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Encadre(
-            ton: TonEncadre.olive,
+          ]),
+          Text('Régime', style: Textes.corpsFort),
+          _puces([
+            for (final r in Regime.values)
+              Puce(
+                key: Key('regime-${r.name}'),
+                libelle: r.libelle,
+                selectionnee: _regime == r,
+                onTap: () => setState(() => _regime = r),
+              ),
+          ]),
+          const Info(
             icone: LucideIcons.shieldCheck,
-            child: const Text.rich(TextSpan(children: [
-              TextSpan(text: 'Une recette qui contient un aliment exclu ne vous sera '),
-              TextSpan(text: 'jamais', style: TextStyle(fontWeight: FontWeight.w700)),
-              TextSpan(text: ' proposée.'),
-            ])),
+            child: Text('Une recette qui contient un de ces aliments ne sera jamais proposée.'),
           ),
         ],
       );
+
+  Widget _puces(List<Widget> puces) => Wrap(spacing: 8, runSpacing: 8, children: puces);
 }
 
 /// Feuille du bas pour choisir un aliment à exclure, avec une recherche.
@@ -156,8 +138,8 @@ class _ChoixAlimentState extends State<_ChoixAliment> {
                 hintText: 'Chercher un aliment',
                 prefixIcon: const Icon(LucideIcons.search, size: 18),
                 filled: true,
-                fillColor: Couleurs.carte,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                fillColor: Couleurs.blanc,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide.none),
               ),
             ),
           ),

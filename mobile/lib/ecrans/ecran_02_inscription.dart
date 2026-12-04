@@ -3,10 +3,11 @@
 // consentement explicite aux données de santé (loi organique n° 2004-63), non coché par défaut.
 // Le bouton reste actif : un appui montre toutes les erreurs en une fois.
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../composants/boutons.dart';
+import '../composants/ecran_glacure.dart';
+import '../composants/elements.dart';
 import '../composants/formulaire.dart';
 import '../services/service_authentification.dart';
 import '../services/service_profil.dart';
@@ -14,6 +15,7 @@ import '../outils/validation.dart';
 import '../theme/couleurs.dart';
 import '../theme/theme.dart';
 import '../theme/typographie.dart';
+import 'ecran_03_connexion.dart';
 import 'ecran_questionnaire.dart';
 
 class EcranInscription extends StatefulWidget {
@@ -72,7 +74,7 @@ class _EcranInscriptionState extends State<EcranInscription> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Vos données de santé', style: Textes.poppins(19, FontWeight.w600)),
+              Text('Vos données de santé', style: Textes.titre(24)),
               const SizedBox(height: 10),
               Text(
                 'Votre poids, votre objectif et vos allergies servent uniquement à calculer votre besoin en '
@@ -88,121 +90,85 @@ class _EcranInscriptionState extends State<EcranInscription> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Créer un compte')),
-        body: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(Espaces.marge, 4, Espaces.marge, 16),
+        body: AutofillGroup(
+          child: EcranGlacure(
+            teinte: Teinte.cobalt,
+            titre: 'Créer un compte',
+            retour: true,
+            pied: [
+              Bouton(
+                key: const Key('bouton-continuer-inscription'),
+                libelle: 'Créer mon compte',
+                chargement: _envoi,
+                onPressed: _continuer,
+              ),
+              Lien(
+                libelle: 'J’ai déjà un compte',
+                onPressed: () => Navigator.of(context)
+                    .pushReplacement(MaterialPageRoute<void>(builder: (_) => const EcranConnexion())),
+              ),
+            ],
+            children: [
+              ChampSaisie(
+                cleChamp: const Key('champ-nom'),
+                libelle: 'Prénom et nom',
+                controleur: _nom,
+                erreur: _erreurs['nom'],
+                clavier: TextInputType.name,
+                remplissage: const [AutofillHints.name],
+              ),
+              ChampSaisie(
+                cleChamp: const Key('champ-email'),
+                libelle: 'Adresse e-mail',
+                controleur: _email,
+                indice: 'nom@exemple.tn',
+                erreur: _erreurs['email'],
+                clavier: TextInputType.emailAddress,
+                remplissage: const [AutofillHints.email],
+              ),
+              ChampSaisie(
+                cleChamp: const Key('champ-mot-de-passe'),
+                libelle: 'Mot de passe',
+                controleur: _motDePasse,
+                motDePasse: _masque,
+                erreur: _erreurs['motDePasse'],
+                aide: '8 caractères minimum, dont un chiffre.',
+                remplissage: const [AutofillHints.newPassword],
+                fin: OeilMotDePasse(masque: _masque, onPressed: () => setState(() => _masque = !_masque)),
+              ),
+              _consentementBloc(),
+            ],
+          ),
+        ),
+      );
+
+  Widget _consentementBloc() => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            checked: _consentement,
+            child: Bloc(
+              key: const Key('case-consentement'),
+              padding: const EdgeInsets.all(16),
+              onTap: () => setState(() => _consentement = !_consentement),
+              child: Row(
+                spacing: 14,
                 children: [
-                  ChampSaisie(
-                    cleChamp: const Key('champ-nom'),
-                    libelle: 'Prénom et nom',
-                    controleur: _nom,
-                    icone: LucideIcons.user,
-                    indice: 'Yasmine Trabelsi',
-                    erreur: _erreurs['nom'],
-                    clavier: TextInputType.name,
-                  ),
-                  const SizedBox(height: 14),
-                  ChampSaisie(
-                    cleChamp: const Key('champ-email'),
-                    libelle: 'Adresse e-mail',
-                    controleur: _email,
-                    icone: LucideIcons.mail,
-                    indice: 'yasmine@exemple.tn',
-                    erreur: _erreurs['email'],
-                    clavier: TextInputType.emailAddress,
-                  ),
-                  const SizedBox(height: 14),
-                  ChampSaisie(
-                    cleChamp: const Key('champ-mot-de-passe'),
-                    libelle: 'Mot de passe',
-                    controleur: _motDePasse,
-                    icone: LucideIcons.lock,
-                    motDePasse: _masque,
-                    erreur: _erreurs['motDePasse'],
-                    aide: '8 caractères minimum, dont un chiffre.',
-                    fin: IconButton(
-                      tooltip: _masque ? 'Afficher le mot de passe' : 'Masquer le mot de passe',
-                      onPressed: () => setState(() => _masque = !_masque),
-                      icon: Icon(_masque ? LucideIcons.eye : LucideIcons.eyeOff, size: 18, color: Couleurs.doux),
+                  Pastille(cochee: _consentement),
+                  Expanded(
+                    child: Text(
+                      'J’accepte que Dbarti utilise mon poids, mon objectif et mes allergies, '
+                      'seulement pour préparer mes repas.',
+                      style: Textes.texte(14.5),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  _Consentement(
-                    coche: _consentement,
-                    erreur: _erreurs['consentement'],
-                    onChanged: () => setState(() => _consentement = !_consentement),
-                    onEnSavoirPlus: _enSavoirPlus,
                   ),
                 ],
               ),
             ),
-            PiedFixe(children: [
-              BoutonPrincipal(
-                key: const Key('bouton-continuer-inscription'),
-                libelle: 'Continuer',
-                chargement: _envoi,
-                onPressed: _continuer,
-              ),
-            ]),
-          ],
-        ),
-      );
-}
-
-class _Consentement extends StatelessWidget {
-  const _Consentement({required this.coche, required this.onChanged, required this.onEnSavoirPlus, this.erreur});
-  final bool coche;
-  final VoidCallback onChanged;
-  final VoidCallback onEnSavoirPlus;
-  final String? erreur;
-
-  @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(
-            checked: coche,
-            child: Material(
-              color: Couleurs.carte,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-                side: BorderSide(color: erreur != null ? Couleurs.erreur : Couleurs.trait, width: erreur != null ? 2 : 1),
-              ),
-              child: InkWell(
-                key: const Key('case-consentement'),
-                borderRadius: BorderRadius.circular(14),
-                onTap: onChanged,
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CaseACocher(cochee: coche),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text.rich(
-                          TextSpan(children: [
-                            const TextSpan(text: 'J’accepte que Dbarti utilise mon poids, mon objectif et mes allergies '),
-                            TextSpan(
-                              text: 'uniquement pour personnaliser mes repas',
-                              style: Textes.inter(13, FontWeight.w700),
-                            ),
-                            const TextSpan(text: '.'),
-                          ]),
-                          style: Textes.inter(13, FontWeight.w400, couleur: Couleurs.doux, hauteur: 1.45),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
           ),
-          TextButton(onPressed: onEnSavoirPlus, child: const Text('En savoir plus')),
-          if (erreur != null) MessageErreur(erreur!),
+          if (_erreurs['consentement'] case final e?)
+            Padding(padding: const EdgeInsets.only(top: 8), child: MessageErreur(e)),
+          Lien(libelle: 'En savoir plus', onPressed: _enSavoirPlus),
         ],
       );
 }

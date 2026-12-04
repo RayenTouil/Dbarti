@@ -6,11 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../composants/boutons.dart';
+import '../composants/ecran_glacure.dart';
 import '../composants/elements.dart';
 import '../modeles/profil_nutritionnel.dart';
 import '../services/service_authentification.dart';
 import '../services/service_profil.dart';
-import '../theme/theme.dart';
+import '../outils/format.dart';
+import '../theme/couleurs.dart';
+import '../theme/typographie.dart';
 import 'ecran_04_corps.dart';
 import 'ecran_05_objectif.dart';
 import 'ecran_06_contraintes.dart';
@@ -40,17 +43,19 @@ class _EcranQuestionnaireState extends State<EcranQuestionnaire> {
   Map<String, String> _erreurs = {};
   bool _envoi = false;
   final _defilement = ScrollController();
+  final _estimation = ValueNotifier<int?>(null);
 
   bool get _modification => widget.etapeAModifier != null;
 
   @override
   void dispose() {
     _defilement.dispose();
+    _estimation.dispose();
     super.dispose();
   }
 
   Widget _contenuEtape(ProfilNutritionnel p) => switch (_etape) {
-        1 => EtapeCorps(key: _cle, profil: p, erreurs: _erreurs),
+        1 => EtapeCorps(key: _cle, profil: p, erreurs: _erreurs, estimation: _estimation),
         2 => EtapeObjectif(key: _cle, profil: p),
         3 => EtapeContraintes(key: _cle, profil: p),
         4 => EtapePreferences(key: _cle, profil: p),
@@ -108,6 +113,7 @@ class _EcranQuestionnaireState extends State<EcranQuestionnaire> {
   Widget build(BuildContext context) {
     final profil = context.watch<ServiceProfil>().brouillon;
     final peutRevenir = _etape > 1 || Navigator.of(context).canPop();
+    final (titre, teinte) = _entetes[_etape - 1];
     final libelle = _modification ? 'Enregistrer' : (_etape == 6 ? 'Créer mon profil' : 'Continuer');
     return PopScope(
       canPop: _etape == 1 || _modification,
@@ -115,40 +121,59 @@ class _EcranQuestionnaireState extends State<EcranQuestionnaire> {
         if (!aQuitte) _precedent();
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Mon profil'),
-          automaticallyImplyLeading: false,
-          leading: peutRevenir ? BackButton(onPressed: _precedent) : null,
-          actions: [
-            if (_etape == 4 && !_modification)
-              TextButton(onPressed: () => _continuer(passer: true), child: const Text('Passer')),
-            const SizedBox(width: 4),
-          ],
-        ),
-        body: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                controller: _defilement,
-                padding: const EdgeInsets.fromLTRB(Espaces.marge, 4, Espaces.marge, 20),
-                children: [
-                  BarreEtapes(etape: _etape, total: 6, theme: ProfilNutritionnel.etapes[_etape - 1]),
-                  const SizedBox(height: 16),
-                  _contenuEtape(profil),
-                ],
-              ),
+        body: EcranGlacure(
+          teinte: teinte,
+          titre: titre,
+          retour: peutRevenir,
+          onRetour: _precedent,
+          defilement: _defilement,
+          finEntete: _modification
+              ? null
+              : Row(
+                  children: [
+                    Expanded(child: Pas(etape: _etape, total: 6, sur: teinte)),
+                    if (_etape == 4)
+                      TextButton(
+                        onPressed: () => _continuer(passer: true),
+                        child: Text('Passer', style: Textes.texte(15, fort: true, couleur: teinte.texte)),
+                      ),
+                  ],
+                ),
+          sousTitre: _sousTitre(),
+          pied: [
+            Bouton(
+              key: const Key('bouton-questionnaire'),
+              libelle: libelle,
+              teinte: _modification ? Teinte.vert : Teinte.miel,
+              chargement: _envoi,
+              onPressed: _continuer,
             ),
-            PiedFixe(children: [
-              BoutonPrincipal(
-                key: const Key('bouton-questionnaire'),
-                libelle: libelle,
-                chargement: _envoi,
-                onPressed: _continuer,
-              ),
-            ]),
           ],
+          children: [_contenuEtape(profil)],
         ),
       ),
     );
   }
+
+  static const _entetes = [
+    ('Votre corps', Teinte.vert),
+    ('Votre objectif', Teinte.miel),
+    ('Ce qu’on ne mange pas', Teinte.piment),
+    ('Vos goûts', Teinte.cobalt),
+    ('Votre table', Teinte.vert),
+    ('Votre cuisine', Teinte.miel),
+  ];
+
+  /// Étape 1 : les calories, calculées en direct.
+  Widget? _sousTitre() => switch (_etape) {
+        1 => ValueListenableBuilder(
+            valueListenable: _estimation,
+            builder: (_, kcal, _) => Text(
+              kcal == null ? 'Vos calories se calculent ici.' : 'Besoin estimé : ${formaterEntier(kcal)} kcal par jour',
+              key: const Key('calories-en-direct'),
+            ),
+          ),
+        3 => const Text('Pour toute la famille.'),
+        _ => null,
+      };
 }

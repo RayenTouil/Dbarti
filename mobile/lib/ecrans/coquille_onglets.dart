@@ -1,85 +1,90 @@
-// Navigation principale : trois onglets fixes en bas — Semaine, Courses, Profil —
-// identiques sur tous les écrans (critère « homogénéité »).
+// Navigation principale : quatre onglets dans une barre flottante — Recettes, Semaine, Courses, Profil.
+// Un visiteur voit les mêmes onglets ; tout sauf les recettes demande un compte.
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../composants/barre_navigation.dart';
 import '../theme/couleurs.dart';
-import '../theme/typographie.dart';
-import 'ecran_12_planning.dart';
+import 'ecran_12_aujourdhui.dart';
 import 'ecran_16_liste_courses.dart';
 import 'ecran_18_profil.dart';
+import 'ecran_19_recettes.dart';
+import 'feuille_compte.dart';
 
-/// Onglet affiché ; l'écran 12 s'en sert pour ouvrir les courses depuis la carte « Panier ».
+export '../composants/barre_navigation.dart' show Onglet;
+
+/// Onglet affiché ; l'accueil s'en sert pour ouvrir les courses.
 class NavigationOnglets extends ChangeNotifier {
-  NavigationOnglets(this._index);
-  int _index;
-  int get index => _index;
+  NavigationOnglets(this._onglet);
+  Onglet _onglet;
+  Onglet get onglet => _onglet;
 
-  void aller(int index) {
-    if (index == _index) return;
-    _index = index;
+  void aller(Onglet o) {
+    if (o == _onglet) return;
+    _onglet = o;
     notifyListeners();
   }
 }
 
-/// Remplace toute la pile par les onglets (après connexion ou génération du planning).
-void allerAuxOnglets(NavigatorState navigateur, {int onglet = 0}) => navigateur.pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => CoquilleOnglets(ongletInitial: onglet)),
+/// Remplace toute la pile par les onglets (après connexion ou préparation de la semaine).
+void allerAuxOnglets(NavigatorState navigateur, {Onglet onglet = Onglet.semaine}) => navigateur.pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => CoquilleOnglets(ongletInitial: onglet)),
       (_) => false,
     );
 
 class CoquilleOnglets extends StatelessWidget {
-  const CoquilleOnglets({super.key, this.ongletInitial = 0});
-  final int ongletInitial;
+  const CoquilleOnglets({super.key, this.ongletInitial = Onglet.semaine});
+  final Onglet ongletInitial;
 
   @override
   Widget build(BuildContext context) => ChangeNotifierProvider(
         create: (_) => NavigationOnglets(ongletInitial),
         child: Consumer<NavigationOnglets>(
           builder: (context, nav, _) => PopScope(
-            canPop: nav.index == 0,
+            canPop: nav.onglet == Onglet.semaine,
             onPopInvokedWithResult: (aQuitte, _) {
-              if (!aQuitte) nav.aller(0); // retour Android : d'abord vers « Semaine »
+              if (!aQuitte) nav.aller(Onglet.semaine); // retour Android : d'abord vers « Semaine »
             },
-            child: Scaffold(
-              body: switch (nav.index) {
-                0 => const EcranPlanning(),
-                1 => const EcranListeCourses(),
-                _ => const EcranProfil(),
+            child: _Cadre(
+              onglet: nav.onglet,
+              onChanged: nav.aller,
+              child: switch (nav.onglet) {
+                Onglet.recettes => const EcranRecettes(),
+                Onglet.semaine => const EcranAujourdhui(),
+                Onglet.courses => const EcranListeCourses(),
+                Onglet.profil => const EcranProfil(),
               },
-              bottomNavigationBar: Container(
-                decoration: const BoxDecoration(border: Border(top: BorderSide(color: Couleurs.trait))),
-                child: NavigationBarTheme(
-                  data: NavigationBarThemeData(
-                    backgroundColor: Couleurs.carte,
-                    surfaceTintColor: Colors.transparent,
-                    indicatorColor: Couleurs.primaireClair,
-                    height: 72,
-                    labelTextStyle: WidgetStateProperty.resolveWith(
-                      (s) => Textes.inter(12, FontWeight.w600,
-                          couleur: s.contains(WidgetState.selected) ? Couleurs.encre : Couleurs.doux),
-                    ),
-                    iconTheme: WidgetStateProperty.resolveWith(
-                      (s) => IconThemeData(
-                        size: 22,
-                        color: s.contains(WidgetState.selected) ? Couleurs.primaireFonce : Couleurs.doux,
-                      ),
-                    ),
-                  ),
-                  child: NavigationBar(
-                    selectedIndex: nav.index,
-                    onDestinationSelected: nav.aller,
-                    destinations: const [
-                      NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Semaine'),
-                      NavigationDestination(icon: Icon(LucideIcons.shoppingBasket), label: 'Courses'),
-                      NavigationDestination(icon: Icon(LucideIcons.user), label: 'Profil'),
-                    ],
-                  ),
-                ),
-              ),
             ),
           ),
         ),
+      );
+}
+
+/// Sans compte : seulement les recettes. Rien n'est enregistré.
+class CoquilleVisiteur extends StatelessWidget {
+  const CoquilleVisiteur({super.key});
+
+  @override
+  Widget build(BuildContext context) => _Cadre(
+        onglet: Onglet.recettes,
+        onChanged: (o) {
+          if (o != Onglet.recettes) demanderCompte(context);
+        },
+        child: const EcranRecettes(visiteur: true),
+      );
+}
+
+class _Cadre extends StatelessWidget {
+  const _Cadre({required this.onglet, required this.onChanged, required this.child});
+  final Onglet onglet;
+  final ValueChanged<Onglet> onChanged;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: Couleurs.email,
+        extendBody: true,
+        body: child,
+        bottomNavigationBar: BarreNavigation(onglet: onglet, onChanged: onChanged),
       );
 }

@@ -1,22 +1,23 @@
-// Écran 17 — Faire ses courses (séquence 6).
-// Deux options présentées de la même manière, l'option choisie est encadrée ;
-// la livraison est assurée par l'enseigne, et c'est dit avant de quitter l'application.
+// Écran 17 — Faire ses courses (séquence 6) : livraison ou magasin. Dbarti ne prend aucun paiement.
+// Si le téléphone ne peut pas ouvrir le lien, un message le dit et la liste reste dans Courses.
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../composants/assiette.dart';
 import '../composants/boutons.dart';
-import '../composants/elements.dart';
+import '../composants/ecran_glacure.dart';
 import '../composants/formulaire.dart';
+import '../composants/mouvement.dart';
+import '../modeles/enseigne.dart';
 import '../modeles/enumerations.dart';
+import '../modeles/liste_courses.dart';
 import '../outils/format.dart';
 import '../services/service_authentification.dart';
 import '../services/service_courses.dart';
 import '../theme/couleurs.dart';
-import '../theme/theme.dart';
 import '../theme/typographie.dart';
-import 'ecran_17d_confirmation.dart';
 
 class EcranAchat extends StatefulWidget {
   const EcranAchat({super.key});
@@ -26,227 +27,147 @@ class EcranAchat extends StatefulWidget {
 }
 
 class _EcranAchatState extends State<EcranAchat> {
-  ModeAchat _mode = ModeAchat.livraison;
-  bool _copiee = false;
+  late ModeAchat _mode = _enseigne?.livraisonDisponible ?? false ? ModeAchat.livraison : ModeAchat.magasin;
   bool _envoi = false;
 
-  Future<void> _ouvrir(String lien) async {
-    final ok = await launchUrl(Uri.parse(lien), mode: LaunchMode.externalApplication);
-    if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Impossible d’ouvrir $lien. Votre liste reste dans l’onglet Courses.')),
-      );
-    }
+  Enseigne? get _enseigne => context.read<ServiceAuthentification>().utilisateurCourant?.profil?.enseigne;
+
+  Future<void> _continuer(ListeCourses liste) async {
+    setState(() => _envoi = true);
+    await context.read<ServiceCourses>().acheter(liste, _mode); // 4 : acheter(liste, mode)
+    if (!mounted) return;
+    setState(() => _envoi = false);
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => EcranListePrete(mode: _mode, liste: liste, domaine: _enseigne!.domaine)),
+    );
   }
 
-  Future<void> _continuer() async {
-    final courses = context.read<ServiceCourses>();
-    final liste = courses.liste;
-    if (liste == null) return;
-    setState(() => _envoi = true);
-    await courses.acheter(liste, _mode); // 4 : acheter(liste, mode)
-    if (!mounted) return;
-    setState(() {
-      _envoi = false;
-      _copiee = _mode == ModeAchat.livraison;
-    });
-    final lien = courses.lien!;
-    if (_mode == ModeAchat.livraison) {
-      final enseigne = context.read<ServiceAuthentification>().utilisateurCourant!.profil!.enseigne!;
-      final ouvrir = await confirmerOuvertureEnseigne(context, enseigne.domaine); // 13 : écran 17D
-      if (ouvrir == true) await _ouvrir(lien); // 14-15 : redirection vers le site de l'enseigne
-    } else {
-      await _ouvrir(lien); // 16-19 : itinéraire vers le magasin
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Votre liste reste dans l’onglet Courses.')),
-        );
-      }
+  @override
+  Widget build(BuildContext context) {
+    final liste = context.watch<ServiceCourses>().liste;
+    final enseigne = _enseigne;
+    if (liste == null || enseigne == null) return const Scaffold();
+    return Scaffold(
+      body: EcranGlacure(
+        teinte: Teinte.cobalt,
+        titre: 'Comment ?',
+        retour: true,
+        pied: [
+          Bouton(
+            key: const Key('bouton-continuer-achat'),
+            libelle: _mode == ModeAchat.livraison ? 'Copier la liste' : 'Voir le chemin',
+            chargement: _envoi,
+            onPressed: () => _continuer(liste),
+          ),
+        ],
+        children: [
+          _option(
+            mode: ModeAchat.livraison,
+            titre: 'Livraison',
+            detail: enseigne.livraisonDisponible
+                ? 'Vous collez la liste sur ${enseigne.domaine} et vous payez là-bas.'
+                : 'Pas de livraison chez ${enseigne.nom} pour le moment.',
+            icone: LucideIcons.truck,
+            teinte: Teinte.miel,
+            possible: enseigne.livraisonDisponible,
+          ),
+          _option(
+            mode: ModeAchat.magasin,
+            titre: 'En magasin',
+            detail: 'La liste par rayon et le chemin du magasin.',
+            icone: LucideIcons.store,
+            teinte: Teinte.cobalt,
+          ),
+          Center(child: Text('Dbarti ne prend aucun paiement.', textAlign: TextAlign.center, style: Textes.doux)),
+        ],
+      ),
+    );
+  }
+
+  Widget _option({
+    required ModeAchat mode,
+    required String titre,
+    required String detail,
+    required IconData icone,
+    required Teinte teinte,
+    bool possible = true,
+  }) =>
+      Option(
+        key: Key('option-${mode.name}'),
+        titre: titre,
+        detail: detail,
+        selectionnee: _mode == mode,
+        onTap: possible ? () => setState(() => _mode = mode) : null,
+        debut: Assiette(teinte: teinte, taille: 92, child: Icon(icone, size: 38, color: teinte.texte)),
+      );
+}
+
+/// La liste est copiée (livraison) ou prête (magasin) : on ouvre le site ou la carte.
+class EcranListePrete extends StatelessWidget {
+  const EcranListePrete({super.key, required this.mode, required this.liste, required this.domaine});
+  final ModeAchat mode;
+  final ListeCourses liste;
+  final String domaine;
+
+  Future<void> _ouvrir(BuildContext context) async {
+    final messager = ScaffoldMessenger.of(context);
+    final lien = context.read<ServiceCourses>().lien;
+    var ouvert = false;
+    try {
+      ouvert = lien != null && await launchUrl(Uri.parse(lien), mode: LaunchMode.externalApplication);
+    } catch (_) {
+      // aucun navigateur ou aucune carte sur ce téléphone
+    }
+    if (!ouvert) {
+      messager.showSnackBar(
+        const SnackBar(content: Text('Ce téléphone ne peut pas ouvrir le lien. Votre liste reste dans Courses.')),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final courses = context.watch<ServiceCourses>();
-    final enseigne = context.watch<ServiceAuthentification>().utilisateurCourant?.profil?.enseigne;
-    final liste = courses.liste;
-    if (liste == null || enseigne == null) return const Scaffold();
-    final domaine = enseigne.domaine;
-    final livraison = _mode == ModeAchat.livraison;
+    final livraison = mode == ModeAchat.livraison;
     return Scaffold(
-      appBar: AppBar(title: const Text('Faire mes courses')),
-      body: Column(
+      body: EcranGlacure(
+        teinte: Teinte.vert,
+        titre: livraison ? 'Liste copiée' : 'Liste prête',
+        retour: true,
+        pied: [
+          Bouton(
+            key: const Key('ouvrir-enseigne'),
+            libelle: livraison ? 'Ouvrir $domaine' : 'Ouvrir la carte',
+            onPressed: () => _ouvrir(context),
+          ),
+          Lien(
+            libelle: 'Retour aux courses',
+            onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
+          ),
+        ],
         children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(Espaces.marge, 4, Espaces.marge, 16),
-              children: [
-                EnteteEcran(
-                  titre: 'Comment voulez-vous acheter ?',
-                  sousTitre: '${formaterDT(liste.totalDT)} · ${liste.nbArticlesComptes} articles · ${enseigne.nom}',
-                ),
-                const SizedBox(height: 16),
-                _OptionAchat(
-                  cle: const Key('option-magasin'),
-                  icone: LucideIcons.store,
-                  titre: 'En magasin',
-                  detail: '${enseigne.nom} le plus proche',
-                  selectionnee: !livraison,
-                  onTap: () => setState(() => _mode = ModeAchat.magasin),
-                  extra: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 10),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: const SizedBox(height: 92, width: double.infinity, child: CustomPaint(painter: _CarteMini())),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          const Icon(LucideIcons.navigation, size: 16, color: Couleurs.primaire),
-                          const SizedBox(width: 6),
-                          Text('Ouvrir l’itinéraire', style: Textes.inter(14, FontWeight.w600, couleur: Couleurs.primaire)),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _OptionAchat(
-                  cle: const Key('option-livraison'),
-                  icone: LucideIcons.truck,
-                  titre: 'En livraison',
-                  detail: enseigne.livraisonDisponible
-                      ? 'Sur $domaine, selon les conditions de l’enseigne'
-                      : 'Pas de livraison chez ${enseigne.nom} pour le moment',
-                  selectionnee: livraison,
-                  onTap: enseigne.livraisonDisponible ? () => setState(() => _mode = ModeAchat.livraison) : null,
-                ),
-                const SizedBox(height: 14),
-                if (livraison)
-                  Encadre(
-                    ton: _copiee ? TonEncadre.olive : TonEncadre.info,
-                    icone: _copiee ? LucideIcons.clipboardCheck : LucideIcons.info,
-                    child: Text(_copiee
-                        ? 'Votre liste est copiée. Vous la retrouvez sur $domaine pour remplir votre panier et payer.'
-                        : 'La livraison est assurée par ${enseigne.nom} : le panier, le paiement et la livraison '
-                            'se font sur $domaine, pas dans Dbarti. Votre liste sera copiée pour la coller sur le site.'),
-                  )
-                else
-                  const Encadre(
-                    ton: TonEncadre.info,
-                    icone: LucideIcons.info,
-                    child: Text('L’itinéraire s’ouvre dans votre application de cartes. Votre liste reste dans l’onglet Courses.'),
-                  ),
-              ],
+          const Center(
+            child: Roule(
+              child: Assiette(
+                teinte: Teinte.miel,
+                taille: 220,
+                child: Icon(LucideIcons.check, size: 110, color: Couleurs.vertFonce),
+              ),
             ),
           ),
-          PiedFixe(children: [
-            BoutonPrincipal(
-              key: const Key('bouton-continuer-achat'),
-              libelle: livraison ? 'Continuer sur $domaine' : 'Ouvrir l’itinéraire',
-              iconeFin: livraison ? LucideIcons.externalLink : LucideIcons.navigation,
-              chargement: _envoi,
-              onPressed: _continuer,
+          Center(
+            child: Text(
+              '${liste.nbArticlesComptes} articles, ${formaterDT(liste.totalDT)}',
+              textAlign: TextAlign.center,
+              style: Textes.texte(17, fort: true),
             ),
-          ]),
+          ),
+          if (livraison)
+            Center(
+              child: Text('Vous quittez Dbarti. Votre liste reste dans Courses.',
+                  textAlign: TextAlign.center, style: Textes.doux),
+            ),
         ],
       ),
     );
   }
-}
-
-class _OptionAchat extends StatelessWidget {
-  const _OptionAchat({
-    required this.cle,
-    required this.icone,
-    required this.titre,
-    required this.detail,
-    required this.selectionnee,
-    required this.onTap,
-    this.extra,
-  });
-
-  final Key cle;
-  final IconData icone;
-  final String titre;
-  final String detail;
-  final bool selectionnee;
-  final VoidCallback? onTap;
-  final Widget? extra;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-        selected: selectionnee,
-        child: Carte(
-          key: cle,
-          bordure: selectionnee ? Couleurs.primaire : null,
-          onTap: onTap,
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(color: Couleurs.fond, borderRadius: BorderRadius.circular(12)),
-                    child: Icon(icone, size: 21),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(titre, style: Textes.titreCarte),
-                        Text(detail, style: Textes.aide),
-                      ],
-                    ),
-                  ),
-                  BoutonRadio(selectionne: selectionnee),
-                ],
-              ),
-              ?extra,
-            ],
-          ),
-        ),
-      );
-}
-
-/// Mini-plan décoratif (comme le prototype) : rues, trajet en pointillés, départ et magasin.
-class _CarteMini extends CustomPainter {
-  const _CarteMini();
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    canvas.drawRect(Offset.zero & s, Paint()..color = const Color(0xFFEFE6D8));
-    final rue = Paint()
-      ..color = Colors.white
-      ..strokeWidth = 7;
-    canvas
-      ..drawLine(Offset(0, s.height * 0.65), Offset(s.width, s.height * 0.33), rue)
-      ..drawLine(Offset(s.width * 0.2, 0), Offset(s.width * 0.3, s.height), rue)
-      ..drawLine(Offset(s.width * 0.6, 0), Offset(s.width * 0.7, s.height), rue)
-      ..drawLine(Offset(0, s.height * 0.22), Offset(s.width, s.height * 0.87), rue);
-    final trajet = Paint()
-      ..color = Couleurs.primaire
-      ..strokeWidth = 3.5
-      ..style = PaintingStyle.stroke;
-    final chemin = Path()
-      ..moveTo(s.width * 0.13, s.height * 0.76)
-      ..cubicTo(s.width * 0.3, s.height * 0.65, s.width * 0.43, s.height * 0.43, s.width * 0.65, s.height * 0.37);
-    for (final m in chemin.computeMetrics()) {
-      for (var d = 0.0; d < m.length; d += 11) {
-        canvas.drawPath(m.extractPath(d, d + 6), trajet);
-      }
-    }
-    canvas
-      ..drawCircle(Offset(s.width * 0.13, s.height * 0.76), 7, Paint()..color = Couleurs.encre)
-      ..drawCircle(Offset(s.width * 0.65, s.height * 0.37), 8, Paint()..color = Couleurs.primaire);
-  }
-
-  @override
-  bool shouldRepaint(_CarteMini oldDelegate) => false;
 }

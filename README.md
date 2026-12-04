@@ -43,19 +43,19 @@ L'application fonctionne **sans clé ni serveur** : tout est stocké sur le tél
 
 ## Captures
 
-Écrans dessinés par Flutter en 360 × 800 dp, avec le persona de démonstration (étudiante de 21 ans, 60 DT par semaine chez Carrefour, allergique aux arachides, sans four ni mixeur).
+Écrans dessinés par Flutter en 360 × 800 dp, avec une famille de démonstration (4 personnes, 200 DT par semaine chez Carrefour, allergie aux arachides, sans four ni mixeur).
 
 | Bienvenue (01) | Profil nutritionnel (11) | Planning (12) | Remplacer un repas (13) |
 |---|---|---|---|
-| ![01](docs/captures/01_bienvenue.png) | ![11](docs/captures/11_profil_nutritionnel.png) | ![12](docs/captures/12_planning.png) | ![13](docs/captures/13_remplacer_repas.png) |
+| ![01](docs/captures/01_bienvenue.png) | ![11](docs/captures/11_besoin.png) | ![12](docs/captures/12_aujourdhui.png) | ![13](docs/captures/13_remplacer.png) |
 
 | Recette (14) | Mode cuisine (15) | Liste de courses (16) | Faire ses courses (17) |
 |---|---|---|---|
-| ![14](docs/captures/14_recette.png) | ![15](docs/captures/15_mode_cuisine.png) | ![16](docs/captures/16_liste_courses.png) | ![17](docs/captures/17_faire_ses_courses.png) |
+| ![14](docs/captures/14_recette.png) | ![15](docs/captures/15_cuisine.png) | ![16](docs/captures/16_courses.png) | ![17](docs/captures/17_achat.png) |
 
 | Inscription, erreur (02E) | Questionnaire 1/6 (04) | Questionnaire 6/6 (09) | Profil (18) |
 |---|---|---|---|
-| ![02E](docs/captures/02E_inscription_erreur.png) | ![04](docs/captures/04_questionnaire_corps.png) | ![09](docs/captures/09_questionnaire_equipement.png) | ![18](docs/captures/18_profil.png) |
+| ![02E](docs/captures/02E_inscription_erreur.png) | ![04](docs/captures/04_corps.png) | ![09](docs/captures/09_cuisine.png) | ![18](docs/captures/18_profil.png) |
 
 ## Installer l'APK
 

@@ -2,19 +2,21 @@
 // verifierFormat() sur le téléphone avant tout envoi ; si les identifiants sont corrects :
 // planning (profil complet) ou questionnaire (écran 04) ; sinon « E-mail ou mot de passe incorrect ».
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../composants/assiette.dart';
 import '../composants/boutons.dart';
+import '../composants/ecran_glacure.dart';
 import '../composants/elements.dart';
 import '../composants/formulaire.dart';
+import '../composants/mouvement.dart';
+import '../donnees/depot_donnees.dart';
 import '../outils/validation.dart';
 import '../services/service_authentification.dart';
 import '../services/service_courses.dart';
 import '../services/service_planning.dart';
 import '../services/service_profil.dart';
 import '../theme/couleurs.dart';
-import '../theme/theme.dart';
 import 'coquille_onglets.dart';
 import 'ecran_02_inscription.dart';
 import 'ecran_questionnaire.dart';
@@ -70,7 +72,7 @@ class _EcranConnexionState extends State<EcranConnexion> {
     if (u.profil?.estComplet() ?? false) {
       final p = u.planningCourant;
       if (p != null) await courses.restaurer(p);
-      planning.actualiser();
+      await planning.reverifier();
       navigateur.pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const CoquilleOnglets()), (_) => false); // 11
     } else {
       profil.demarrer();
@@ -80,62 +82,50 @@ class _EcranConnexionState extends State<EcranConnexion> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Se connecter')),
-        body: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(Espaces.marge, 4, Espaces.marge, 16),
-                children: [
-                  const EnteteEcran(titre: 'Bon retour !', sousTitre: 'Votre planning vous attend.'),
-                  const SizedBox(height: 18),
-                  ChampSaisie(
-                    cleChamp: const Key('connexion-email'),
-                    libelle: 'Adresse e-mail',
-                    controleur: _email,
-                    icone: LucideIcons.mail,
-                    erreur: _erreurEmail,
-                    clavier: TextInputType.emailAddress,
-                  ),
-                  const SizedBox(height: 14),
-                  ChampSaisie(
-                    cleChamp: const Key('connexion-mot-de-passe'),
-                    libelle: 'Mot de passe',
-                    controleur: _motDePasse,
-                    icone: LucideIcons.lock,
-                    motDePasse: _masque,
-                    erreur: _erreurMotDePasse,
-                    fin: IconButton(
-                      tooltip: _masque ? 'Afficher le mot de passe' : 'Masquer le mot de passe',
-                      onPressed: () => setState(() => _masque = !_masque),
-                      icon: Icon(_masque ? LucideIcons.eye : LucideIcons.eyeOff, size: 18, color: Couleurs.doux),
-                    ),
-                  ),
-                  if (_erreurIdentifiants != null) ...[
-                    const SizedBox(height: 14),
-                    Encadre(
-                      ton: TonEncadre.erreur,
-                      icone: LucideIcons.circleAlert,
-                      child: Text(_erreurIdentifiants!),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            PiedFixe(children: [
-              BoutonPrincipal(
+        body: AutofillGroup(
+          child: EcranGlacure(
+            teinte: Teinte.cobalt,
+            titre: 'Ravis de vous revoir',
+            retour: true,
+            pied: [
+              Bouton(
                 key: const Key('bouton-se-connecter'),
                 libelle: 'Se connecter',
                 chargement: _envoi,
                 onPressed: _seConnecter,
               ),
-              BoutonTexte(
-                libelle: 'Nouveau ? Créer un compte',
+              Lien(
+                libelle: 'Créer un compte',
                 onPressed: () => Navigator.of(context)
-                    .pushReplacement(MaterialPageRoute(builder: (_) => const EcranInscription())),
+                    .pushReplacement(MaterialPageRoute<void>(builder: (_) => const EcranInscription())),
               ),
-            ]),
-          ],
+            ],
+            children: [
+              Center(
+                child: Roule(
+                  child: Plat(recette: context.read<DepotDonnees>().recette('r-lentilles'), teinte: Teinte.miel, taille: 160),
+                ),
+              ),
+              ChampSaisie(
+                cleChamp: const Key('connexion-email'),
+                libelle: 'Adresse e-mail',
+                controleur: _email,
+                erreur: _erreurEmail,
+                clavier: TextInputType.emailAddress,
+                remplissage: const [AutofillHints.email],
+              ),
+              ChampSaisie(
+                cleChamp: const Key('connexion-mot-de-passe'),
+                libelle: 'Mot de passe',
+                controleur: _motDePasse,
+                motDePasse: _masque,
+                erreur: _erreurMotDePasse,
+                remplissage: const [AutofillHints.password],
+                fin: OeilMotDePasse(masque: _masque, onPressed: () => setState(() => _masque = !_masque)),
+              ),
+              if (_erreurIdentifiants != null) Info(ton: TonInfo.erreur, child: Text(_erreurIdentifiants!)),
+            ],
+          ),
         ),
       );
 }

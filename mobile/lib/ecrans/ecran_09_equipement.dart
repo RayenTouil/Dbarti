@@ -2,11 +2,11 @@
 // Appareils représentés par des icônes et des noms courants ; état sélectionné marqué par
 // une coche et une couleur ; règle d'adaptation expliquée ; le bouton annonce la création du profil.
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
-import '../composants/elements.dart';
+import '../composants/compteur_recettes.dart';
 import '../composants/formulaire.dart';
+import '../composants/icones.dart';
 import '../donnees/depot_donnees.dart';
 import '../modeles/enumerations.dart';
 import '../modeles/profil_nutritionnel.dart';
@@ -35,88 +35,55 @@ class _EtapeEquipementState extends EtatEtape<EtapeEquipement> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const EnteteEcran(titre: 'Votre cuisine', sousTitre: 'Cochez ce que vous avez. Nous adaptons les recettes.'),
-          const SizedBox(height: 16),
-          GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 9,
-            crossAxisSpacing: 9,
-            childAspectRatio: 1.05,
-            children: [for (final t in TypeEquipement.values) _tuile(t)],
+  Widget build(BuildContext context) {
+    final depot = context.read<DepotDonnees>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 14,
+      children: [
+        LayoutBuilder(
+          builder: (_, c) => Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [for (final t in TypeEquipement.values) _tuile(t, (c.maxWidth - 20) / 3)],
           ),
-          if (widget.erreurs['equipement'] != null) ...[
-            const SizedBox(height: 8),
-            MessageErreur(widget.erreurs['equipement']!),
-          ],
-          const SizedBox(height: 14),
-          const Encadre(
-            ton: TonEncadre.info,
-            icone: LucideIcons.lightbulb,
-            child: Text('Pas de mixeur ? Nous proposons une autre méthode, par exemple écraser à la fourchette. '
-                'S’il n’en existe pas, la recette n’est pas proposée.'),
+        ),
+        if (widget.erreurs['equipement'] != null) MessageErreur(widget.erreurs['equipement']!),
+        if (_choisis.isNotEmpty)
+          CompteurRecettes(
+            profil: widget.profil.copie(depot)..equipements = [for (final t in _choisis) depot.equipement(t)],
           ),
-        ],
-      );
+        Text('Pas de mixeur ? Nous proposons une autre façon de faire. S’il n’y en a pas, la recette n’est pas proposée.',
+            style: Textes.aide),
+      ],
+    );
+  }
 
-  Widget _tuile(TypeEquipement t) {
+  Widget _tuile(TypeEquipement t, double largeur) {
     final on = _choisis.contains(t);
+    final texte = on ? Colors.white : Couleurs.brun;
     return Semantics(
       selected: on,
       button: true,
-      label: t.libelle,
       child: Material(
-        color: on ? Couleurs.oliveClair : Couleurs.carte,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: on ? Couleurs.olive : Couleurs.trait, width: on ? 2 : 1),
-        ),
+        color: on ? Couleurs.vert : Couleurs.blanc,
+        borderRadius: BorderRadius.circular(30),
         child: InkWell(
           key: Key('equipement-${t.name}'),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(30),
           onTap: () => setState(() => on ? _choisis.remove(t) : _choisis.add(t)),
-          child: Stack(
-            children: [
-              Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: on ? Couleurs.carte : Couleurs.fond,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      alignment: Alignment.center,
-                      child: iconeEquipement(t, couleur: on ? Couleurs.olive : Couleurs.encre),
-                    ),
-                    const SizedBox(height: 6),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: ExcludeSemantics(
-                        child: Text(t.libelle, textAlign: TextAlign.center, style: Textes.inter(12, FontWeight.w600, hauteur: 1.2)),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (on)
-                Positioned(
-                  top: 6,
-                  right: 6,
-                  child: Container(
-                    width: 18,
-                    height: 18,
-                    decoration: const BoxDecoration(color: Couleurs.olive, shape: BoxShape.circle),
-                    child: const Icon(LucideIcons.check, size: 12, color: Colors.white),
-                  ),
-                ),
-            ],
+          child: Container(
+            width: largeur,
+            constraints: const BoxConstraints(minHeight: 104),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 8,
+              children: [
+                iconeEquipement(t, taille: 30, couleur: texte),
+                Text(t.libelle, textAlign: TextAlign.center, style: Textes.texte(13.5, fort: true, couleur: texte, hauteur: 1.2)),
+              ],
+            ),
           ),
         ),
       ),
