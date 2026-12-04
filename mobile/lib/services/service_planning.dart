@@ -187,6 +187,7 @@ class ServicePlanning extends ChangeNotifier {
 
   /// Pourquoi cette recette est refusée pour ce profil ; null si elle est sûre.
   Future<String?> raisonDuRefus(Recette r, ProfilNutritionnel p) async {
+    if (r.aVerifier && p.allergies.isNotEmpty) return 'Allergènes pas encore vérifiés';
     for (final l in r.lignes) {
       final a = l.ingredient.allergenes.where(p.allergies.contains).firstOrNull;
       if (a != null) return 'Allergie : ${a.libelle.toLowerCase()}';

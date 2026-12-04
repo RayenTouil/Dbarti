@@ -1,4 +1,5 @@
 import 'package:dbarti/modeles/enumerations.dart';
+import 'package:dbarti/modeles/recette.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'aide.dart';
@@ -27,5 +28,14 @@ void main() {
     expect(d.planning.remplacements.values.toSet(), contains('Allergie : gluten'));
     expect(d.planning.remplacements.keys.every((r) => p.repas.contains(r)), isTrue);
     expect(d.planning.remplacements.keys.any((r) => r.recette.contientAllergene([Allergene.gluten])), isFalse);
+  });
+
+  test('allergènes pas encore vérifiés : refusée pour une famille allergique, permise sinon', () async {
+    final d = await preparer();
+    final p = (await inscrireYasmine(d)).profil!;
+    final r = Recette.depuisJson({...d.depot.recette('r-lentilles').versJson(), 'id': 'w-x', 'statut': 'a_verifier'}, d.depot);
+    expect(await d.planning.raisonDuRefus(r, p), 'Allergènes pas encore vérifiés');
+    p.allergies = [];
+    expect(await d.planning.raisonDuRefus(r, p), isNull);
   });
 }

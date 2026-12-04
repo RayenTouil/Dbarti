@@ -190,6 +190,11 @@ class _LigneArticle extends StatelessWidget {
             spacing: 12,
             children: [
               Pastille(cochee: a.dejaALaMaison),
+              if (a.produit?.photoUrl case final photo?)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.network(photo, width: 44, height: 44, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox(width: 44)),
+                ),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

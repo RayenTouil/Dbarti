@@ -88,6 +88,12 @@ class _EcranGenerationState extends State<EcranGeneration> {
         ),
         if (!fini) Center(child: Text('Chaque plat est vérifié.', style: Textes.doux)),
         if (fini) Info(child: Text(_resume(refus))),
+        if (fini && context.read<ServicePlanning>().sansIA)
+          const Info(
+            key: Key('sans-ia'),
+            ton: TonInfo.attention,
+            child: Text('Composée sans IA : le service ne répond pas. Les plats sont quand même vérifiés.'),
+          ),
       ],
     );
   }

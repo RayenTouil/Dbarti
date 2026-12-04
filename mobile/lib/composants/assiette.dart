@@ -8,6 +8,9 @@ import '../theme/couleurs.dart';
 /// Photos rondes prises d'au-dessus ; les autres plats sont détourés.
 const _photosRondes = {'curry', 'chili', 'ojja', 'pizza', 'sautee', 'poisson'};
 
+/// Image d'un fichier de l'application, ou d'un lien (photo Wikimedia, produit Carrefour).
+ImageProvider imageDe(String chemin) => chemin.startsWith('http') ? NetworkImage(chemin) : AssetImage(chemin);
+
 /// Assiette en céramique glacée, vide ou garnie.
 class Assiette extends StatelessWidget {
   const Assiette({super.key, required this.teinte, required this.taille, this.child});
@@ -31,24 +34,26 @@ class Plat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base = recette.photoUrl.replaceFirst('_t.webp', '');
-    final ronde = _photosRondes.contains(base.split('/').last);
+    final url = recette.photoUrl;
+    final base = url.replaceFirst('_t.webp', '');
+    final enLigne = url.startsWith('http');
+    final ronde = enLigne || _photosRondes.contains(base.split('/').last);
     return Semantics(
       image: true,
       label: recette.titre,
       excludeSemantics: true,
-      child: Assiette(teinte: teinte, taille: taille, child: ronde ? _ronde(base) : _detouree(base)),
+      child: Assiette(teinte: teinte, taille: taille, child: url.isEmpty ? null : (ronde ? _ronde(enLigne ? url : '${base}_r.webp') : _detouree(base))),
     );
   }
 
-  Widget _ronde(String base) => Container(
+  Widget _ronde(String image) => Container(
         width: taille * .68,
         height: taille * .68,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(color: Colors.white54, width: taille * .012),
           boxShadow: [BoxShadow(color: const Color(0x66140A05), blurRadius: taille * .05, offset: Offset(0, taille * .03))],
-          image: DecorationImage(image: AssetImage('${base}_r.webp'), fit: BoxFit.cover),
+          image: DecorationImage(image: imageDe(image), fit: BoxFit.cover, onError: (_, _) {}),
         ),
       );
 
@@ -147,7 +152,13 @@ class Carreau extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Image.asset(recette.photoUrl, fit: BoxFit.cover, semanticLabel: recette.titre),
+              if (recette.photoUrl.isNotEmpty)
+                Image(
+                  image: imageDe(recette.photoUrl),
+                  fit: BoxFit.cover,
+                  semanticLabel: recette.titre,
+                  errorBuilder: (_, _, _) => const SizedBox(),
+                ),
               Align(
                 alignment: Alignment.topCenter,
                 child: FractionallySizedBox(

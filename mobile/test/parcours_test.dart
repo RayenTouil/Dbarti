@@ -3,6 +3,7 @@ import 'package:dbarti/app.dart';
 import 'package:dbarti/demarrage.dart';
 import 'package:dbarti/externes/agent_ia.dart';
 import 'package:dbarti/externes/agent_ia_local.dart';
+import 'package:dbarti/externes/identite.dart';
 import 'package:dbarti/modeles/adaptation.dart';
 import 'package:dbarti/modeles/enumerations.dart';
 import 'package:dbarti/modeles/equipement.dart';
@@ -132,6 +133,24 @@ void main() {
     expect(d.auth.utilisateurCourant!.plannings, hasLength(1));
     await _appuyer(t, find.byKey(const Key('voir-7-jours')));
     expect(find.text('Lundi 23'), findsOneWidget);
+  });
+
+  testWidgets('mot de passe oublié : le lien est envoyé depuis l’écran de connexion', (t) async {
+    _telephone(t);
+    final identite = IdentiteMemoire();
+    final d = (await t.runAsync(() async {
+      final d = await preparer(identite: identite);
+      await inscrireYasmine(d);
+      d.auth.seDeconnecter();
+      return d;
+    }))!;
+    await _ouvrir(t, d);
+    await _appuyer(t, find.text('J’ai un compte'));
+    await t.enterText(find.byKey(const Key('connexion-email')), 'yasmine@exemple.tn');
+    await _appuyer(t, find.byKey(const Key('mot-de-passe-oublie')));
+    await _appuyer(t, find.byKey(const Key('envoyer-lien')));
+    expect(find.byKey(const Key('lien-envoye')), findsOneWidget);
+    expect(identite.liensEnvoyes, ['yasmine@exemple.tn']);
   });
 
   testWidgets('courses : total, reste et « déjà à la maison »', (t) async {

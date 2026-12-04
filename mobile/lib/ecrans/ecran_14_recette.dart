@@ -136,7 +136,20 @@ class _EcranRecetteState extends State<EcranRecette> {
           onChanged: (e) => setState(() => _etapes = e),
         ),
         if (_etapes) ..._listeEtapes() else _ingredients(),
+        if (_credits() case final c?) Text(c, key: const Key('credits-recette'), style: Textes.aide),
       ];
+
+  /// « Recette : Wikibooks (CC BY-SA 4.0). Photo : Jean Dupont, CC BY 2.0. »
+  String? _credits() {
+    final o = widget.recette.origine;
+    final s = o['source'] as Map<String, dynamic>?;
+    final p = o['photo'] as Map<String, dynamic>?;
+    final parties = [
+      if (s != null) 'Recette : ${s['nom']}${s['licence'] == null ? '' : ' (${s['licence']})'}.',
+      if (p != null) 'Photo : ${p['auteur'] ?? 'auteur inconnu'}, ${p['licence'] ?? ''}.',
+    ];
+    return parties.isEmpty ? null : parties.join(' ');
+  }
 
   Widget _ingredients() => Bloc(
         child: Column(

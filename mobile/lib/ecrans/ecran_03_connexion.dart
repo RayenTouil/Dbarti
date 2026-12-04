@@ -17,6 +17,7 @@ import '../services/service_courses.dart';
 import '../services/service_planning.dart';
 import '../services/service_profil.dart';
 import '../theme/couleurs.dart';
+import 'feuille_mot_de_passe.dart';
 import 'coquille_onglets.dart';
 import 'ecran_02_inscription.dart';
 import 'ecran_questionnaire.dart';
@@ -124,6 +125,14 @@ class _EcranConnexionState extends State<EcranConnexion> {
                 fin: OeilMotDePasse(masque: _masque, onPressed: () => setState(() => _masque = !_masque)),
               ),
               if (_erreurIdentifiants != null) Info(ton: TonInfo.erreur, child: Text(_erreurIdentifiants!)),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Lien(
+                  key: const Key('mot-de-passe-oublie'),
+                  libelle: 'Mot de passe oublié ?',
+                  onPressed: () => demanderNouveauMotDePasse(context, _email.text),
+                ),
+              ),
             ],
           ),
         ),
