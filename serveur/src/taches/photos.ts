@@ -10,13 +10,21 @@ exiger('GOOGLE_APPLICATION_CREDENTIALS');
 const s = stockage();
 const t = telechargerJson(contact());
 let budget = option('max', 100);
-const pause = () => new Promise((ok) => setTimeout(ok, 400));
+// Wikimedia limite les robots : une recherche toutes les 1,5 s environ.
+const pause = () => new Promise((ok) => setTimeout(ok, 1500));
+let erreurs = 0;
 
-async function chercher(nom: string): Promise<Photo | null> {
+/** La photo ; null si aucune ; undefined si Commons n'a pas répondu (on réessaiera la nuit suivante). */
+async function chercher(nom: string): Promise<Photo | null | undefined> {
   for (const q of recherches(nom)) {
     if (budget-- <= 0) return null;
-    const p = await photoCommons(t, q).catch(() => null);
+    const p = await photoCommons(t, q).catch((e) => {
+      erreurs++;
+      console.warn(`erreur    ${q} : ${e}`);
+      return undefined;
+    });
     await pause();
+    if (p === undefined) return undefined;
     if (p) return p;
   }
   return null;
@@ -31,6 +39,7 @@ let ing = 0;
 for (const i of ingredients.values()) {
   if (i.photoUrl || i.photoCherchee || budget <= 0) continue;
   const p = await chercher(i.nomPhoto ?? i.nom);
+  if (p === undefined) continue;
   const maj = p ? { ...enPhoto(p), photoCherchee: true } : { photoCherchee: true };
   await s.ecrire('ingredients', [[i.id, maj]]);
   Object.assign(i, maj);
@@ -45,7 +54,7 @@ let propres = 0, secours = 0, sans = 0;
 for (const r of recettes) {
   // Déjà une photo : on garde, sauf une photo de secours dont le plat n'a pas encore été cherché.
   if (r.photoUrl && (!r.photoDe || r.photoCherchee)) continue;
-  let p: Photo | null = null;
+  let p: Photo | null | undefined = null;
   if (!r.photoCherchee && budget > 0) p = await chercher(r.nomPhoto ?? r.titre);
   if (p) {
     await s.ecrire('recettes', [[r.id, { ...enPhoto(p), photoDe: null, photoCherchee: true }]]);
@@ -54,7 +63,8 @@ for (const r of recettes) {
     continue;
   }
   const d = photoDeSecours(r.lignes ?? [], ingredients);
-  const essaye = r.photoCherchee || budget > 0;
+  // Cherchée pour de bon seulement si Commons a répondu (sinon on réessaie la nuit suivante).
+  const essaye = r.photoCherchee || (p === null && budget > 0);
   if (d) {
     await s.ecrire('recettes', [[r.id, { ...enPhoto(d), photoDe: d.ingredient, photoCherchee: essaye }]]);
     secours++;
@@ -63,5 +73,9 @@ for (const r of recettes) {
     if (essaye) await s.ecrire('recettes', [[r.id, { photoCherchee: true }]]);
     sans++;
   }
+}
+if (erreurs > 20) {
+  console.error(`${erreurs} recherches sans réponse de Commons : relancez plus tard.`);
+  process.exitCode = 1;
 }
 console.log(`Ingrédients : ${ing} photo(s). Recettes : ${propres} photo(s) du plat, ${secours} de l'ingrédient principal, ${sans} sans photo.`);

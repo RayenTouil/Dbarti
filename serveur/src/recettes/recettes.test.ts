@@ -6,7 +6,7 @@ import type { Ingredient } from '../commun/types.js';
 import { Bibliotheque } from './bibliotheque.js';
 import { ajouterDepuisWikibooks, melanger } from './lot.js';
 import { construireRecette, type Extrait } from './extraction.js';
-import { nettoyerWikitexte, pagesWikibooks, photoCommons } from './sources.js';
+import { nettoyerWikitexte, pagesWikibooks, photoCommons, ressemblance, telechargerJson } from './sources.js';
 
 const connus = new Map<string, Ingredient>([
   ['oeuf', { id: 'oeuf', nom: 'Œufs', rayon: 'Crèmerie', kcalPour100g: 145, allergenes: ['oeufs'], categorie: 'oeuf', grammesParPiece: 55 }],
@@ -63,7 +63,7 @@ describe('bibliothèque', () => {
     await s.ecrire('ingredients', [...connus].map(([id, i]) => [id, { ...i }] as const));
     const b = await Bibliotheque.ouvrir(s);
     const photo = async () => ({
-      query: { pages: { 1: { imageinfo: [{ thumburl: 'https://upload.wikimedia.org/x.jpg', descriptionurl: 'https://commons/x', extmetadata: { LicenseShortName: { value: 'CC BY-SA 4.0' }, Artist: { value: '<a>Ali</a>' } } }] } } },
+      query: { pages: { 1: { title: 'File:Shakshuka in a pan.jpg', imageinfo: [{ thumburl: 'https://upload.wikimedia.org/x.jpg', descriptionurl: 'https://commons/x', extmetadata: { LicenseShortName: { value: 'CC BY-SA 4.0' }, Artist: { value: '<a>Ali</a>' } } }] } } },
     });
     assert.equal(await b.ajouter('texte', source, 'w', async () => shakshuka(), photo), 'ajoutee');
     const r = s.collections.get('recettes')!.get('w-chakchouka-aux-oeufs')!;
@@ -95,6 +95,31 @@ describe('sources', () => {
   it('photo : seulement une licence libre', async () => {
     const t = async () => ({ query: { pages: { 1: { imageinfo: [{ thumburl: 'u', descriptionurl: 'd', extmetadata: { LicenseShortName: { value: 'All rights reserved' } } }] } } } });
     assert.equal(await photoCommons(t, 'shakshuka'), null);
+  });
+
+  it('photo : le nom du fichier doit parler de l’aliment cherché', async () => {
+    const libre = (url: string) => [{ thumburl: url, descriptionurl: url, extmetadata: { LicenseShortName: { value: 'CC BY-SA 4.0' } } }];
+    const t = async () => ({ query: { pages: {
+      1: { index: 1, title: 'File:India - Varanasi green peas.jpg', imageinfo: libre('petits-pois') },
+      2: { index: 2, title: 'File:Ordinary chickpeas in a bowl.jpg', imageinfo: libre('pois-chiches') },
+    } } });
+    assert.equal((await photoCommons(t, 'chickpeas'))?.url, 'pois-chiches');
+    assert.equal(await photoCommons(t, 'merguez sausages'), null);
+    assert.equal(ressemblance('merguez sausages', 'File:Traditional Algerian sausages Merguez.jpg'), 1);
+    assert.equal(ressemblance('Crème brûlée', 'File:Creme brulee.jpg'), 1);
+  });
+
+  it('téléchargement : attend et réessaie quand le site demande de ralentir (429)', async () => {
+    const attentes: number[] = [];
+    let n = 0;
+    const envoyer = (async () => (++n < 3
+      ? new Response('', { status: 429, headers: n === 1 ? { 'retry-after': '7' } : {} })
+      : Response.json({ ok: true }))) as typeof fetch;
+    const t = telechargerJson('test', envoyer, async (ms) => { attentes.push(ms); });
+    assert.deepEqual(await t('https://commons.wikimedia.org/x'), { ok: true });
+    assert.deepEqual(attentes, [7000, 60000]);
+    const jamais = telechargerJson('test', (async () => new Response('', { status: 404 })) as typeof fetch, async () => {});
+    await assert.rejects(jamais('https://commons.wikimedia.org/x'), /404/);
   });
 
   it('recettes du jour : un mélange différent chaque jour, toujours le même pour un jour donné', () => {

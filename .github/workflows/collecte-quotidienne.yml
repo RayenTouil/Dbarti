@@ -25,7 +25,7 @@ concurrency: collecte
 jobs:
   collecte:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: serveur
@@ -66,7 +66,7 @@ jobs:
 
       - name: Photos libres des ingrédients et des recettes (Wikimedia Commons)
         if: success() || failure()
-        run: npm run photos -- --max=${{ github.event_name == 'workflow_dispatch' && inputs.semer && '2000' || '80' }}
+        run: npm run photos -- --max=${{ github.event_name == 'workflow_dispatch' && inputs.semer && '1500' || '300' }}
 
       # L'IA ne sert qu'à lire les 5 recettes du jour. Si elle ne s'installe pas, le reste est déjà fait.
       - name: Modèle libre avec Ollama (si pas de clé Groq)

@@ -3,11 +3,26 @@
 
 export type Telecharger = (url: string) => Promise<unknown>;
 
-export function telechargerJson(contact: string): Telecharger {
+/**
+ * Lit un JSON. Si le site demande de ralentir (429, 503), attend ce qu'il dit (ou 30 s, 60 s, 120 s…)
+ * et réessaie, jusqu'à 5 fois.
+ */
+export function telechargerJson(
+  contact: string,
+  envoyer: typeof fetch = fetch,
+  attendre = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms)),
+): Telecharger {
   return async (url) => {
-    const r = await fetch(url, { headers: { 'User-Agent': `DbartiBot/1.0 (${contact})` } });
-    if (!r.ok) throw new Error(`${new URL(url).host} a répondu ${r.status}`);
-    return r.json();
+    for (let essai = 0; ; essai++) {
+      const r = await envoyer(url, { headers: { 'User-Agent': `DbartiBot/1.0 (${contact})` } });
+      if (r.ok) return r.json();
+      if ((r.status === 429 || r.status === 503) && essai < 5) {
+        const s = Number(r.headers.get('retry-after'));
+        await attendre(Number.isFinite(s) && s > 0 ? s * 1000 : 30_000 * 2 ** essai);
+        continue;
+      }
+      throw new Error(`${new URL(url).host} a répondu ${r.status}`);
+    }
   };
 }
 
@@ -61,6 +76,8 @@ const LICENCES_LIBRES = /^(CC0|CC BY(-SA)? \d\.\d|CC BY(-SA)? \d|Public domain|P
 interface ImagesCommons {
   query?: {
     pages?: Record<string, {
+      title?: string;
+      index?: number;
       imageinfo?: Array<{
         thumburl?: string;
         descriptionurl: string;
@@ -70,14 +87,36 @@ interface ImagesCommons {
   };
 }
 
-/** Une photo libre du plat sur Wikimedia Commons, avec son auteur et sa licence ; ou null. */
+/** Mots du nom, sans accents ni pluriel : « Chickpeas » → « chickpea ». */
+const racines = (t: string) =>
+  t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z]+/)
+    .filter((m) => m.length > 2 && !['food', 'jpg', 'jpeg', 'png', 'the', 'and', 'with', 'file'].includes(m))
+    .map((m) => m.replace(/(es|s)$/, ''));
+
+/** Part des mots recherchés présents dans le nom du fichier (0 à 1). */
+export function ressemblance(recherche: string, fichier: string): number {
+  const voulus = racines(recherche);
+  const titre = racines(fichier).join(' ');
+  if (!voulus.length) return 0;
+  return voulus.filter((m) => titre.includes(m)).length / voulus.length;
+}
+
+/**
+ * Une photo libre sur Wikimedia Commons, avec son auteur et sa licence ; ou null.
+ * Le nom du fichier doit contenir les mots cherchés (au moins la moitié) : le premier résultat
+ * de Commons est souvent une autre chose (« chickpeas » → des petits pois).
+ */
 export async function photoCommons(
   telecharger: Telecharger,
   plat: string,
 ): Promise<{ url: string; auteur: string; licence: string; page: string } | null> {
-  const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(`${plat} food filetype:bitmap`)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640`;
+  const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=${encodeURIComponent(`${plat} food filetype:bitmap`)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640`;
   const r = (await telecharger(url)) as ImagesCommons;
-  for (const p of Object.values(r.query?.pages ?? {})) {
+  const candidates = Object.values(r.query?.pages ?? {})
+    .map((p) => ({ p, score: ressemblance(plat, p.title ?? '') }))
+    .filter((c) => c.score >= 0.5)
+    .sort((a, b) => b.score - a.score || (a.p.index ?? 99) - (b.p.index ?? 99));
+  for (const { p } of candidates) {
     const info = p.imageinfo?.[0];
     const licence = info?.extmetadata?.LicenseShortName?.value ?? '';
     if (!info?.thumburl || !LICENCES_LIBRES.test(licence)) continue;
