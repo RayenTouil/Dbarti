@@ -44,34 +44,48 @@ jobs:
       - run: npm ci
 
       - name: Compte de service (fichier temporaire)
+        env:
+          COMPTE: ${{ secrets.FIREBASE_COMPTE_SERVICE }}
         run: |
-          printf '%s' '${{ secrets.FIREBASE_COMPTE_SERVICE }}' > "$RUNNER_TEMP/compte.json"
+          if [ -z "$COMPTE" ]; then
+            echo "::error::Secret FIREBASE_COMPTE_SERVICE manquant (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          printf '%s' "$COMPTE" > "$RUNNER_TEMP/compte.json"
+          node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$RUNNER_TEMP/compte.json"             || { echo "::error::FIREBASE_COMPTE_SERVICE n'est pas le fichier JSON complet."; exit 1; }
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/compte.json" >> "$GITHUB_ENV"
 
-      - name: Modèle libre avec Ollama (si pas de clé Groq)
-        if: env.GROQ_API_KEY == ''
-        run: |
-          curl -fsSL https://ollama.com/install.sh | sh
-          ollama pull qwen3:8b
-          echo "DBARTI_IA=ollama" >> "$GITHUB_ENV"
-
+      # Les ingrédients, les recettes et les photos n'ont pas besoin d'IA : ils passent en premier.
       - name: Recettes de départ (première mise en route)
         if: github.event_name == 'workflow_dispatch' && inputs.semer
         run: npm run semer
 
       - name: Prix Carrefour
+        if: success() || failure()
         run: npm run prix
 
-      - name: Photos libres des recettes (Wikimedia Commons)
-        if: always()
+      - name: Photos libres des ingrédients et des recettes (Wikimedia Commons)
+        if: success() || failure()
         run: npm run photos -- --max=${{ github.event_name == 'workflow_dispatch' && inputs.semer && '2000' || '80' }}
 
+      # L'IA ne sert qu'à lire les 5 recettes du jour. Si elle ne s'installe pas, le reste est déjà fait.
+      - name: Modèle libre avec Ollama (si pas de clé Groq)
+        id: ollama
+        if: (success() || failure()) && env.GROQ_API_KEY == ''
+        continue-on-error: true
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
+          ollama pull qwen3:8b
+          echo "DBARTI_IA=ollama" >> "$GITHUB_ENV"
+
       - name: Recettes du jour
-        if: always()
+        if: (success() || failure()) && (env.GROQ_API_KEY != '' || steps.ollama.outcome == 'success')
         run: npm run recettes:du-jour -- --nombre=5
 
       - name: Recettes Wikibooks (à la demande)
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.recettes_initiales != '0'
+        if: (success() || failure()) && (env.GROQ_API_KEY != '' || steps.ollama.outcome == 'success') && github.event_name == 'workflow_dispatch' && inputs.recettes_initiales != '0'
         run: npm run recettes:initiales -- --max=${{ inputs.recettes_initiales }}
 
       - name: Effacer le compte de service
