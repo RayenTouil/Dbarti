@@ -1,8 +1,8 @@
 {
   "name": "dbarti-serveur",
   "version": "1.0.0",
-  "description": "Serveur Dbarti : agent IA de la semaine, collecte des prix Carrefour, collecte des recettes.",
-  "main": "lib/fonctions/index.js",
+  "description": "Serveur Dbarti (gratuit) : collecte des prix Carrefour et des recettes, avec un modèle libre (Groq ou Ollama).",
+  "main": "lib/taches/semer.js",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
@@ -14,9 +14,7 @@
   },
   "type": "module",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0",
     "firebase-admin": "^14.5.1",
-    "firebase-functions": "^7.4.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

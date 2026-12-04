@@ -4,7 +4,7 @@ import 'donnees/base_de_donnees.dart';
 import 'donnees/depot_donnees.dart';
 import 'donnees/source_donnees.dart';
 import 'externes/agent_ia.dart';
-import 'externes/agent_ia_serveur.dart';
+import 'externes/agent_ia_gemini.dart';
 import 'externes/agent_ia_local.dart';
 import 'externes/identite.dart';
 import 'externes/outil_collecte.dart';
@@ -42,7 +42,7 @@ class Dependances {
     Identite? identite,
     AssetBundle? bundle,
     SourceDonnees? source,
-    AppelServeur? serveur,
+    DemandeIA? ia,
     bool collecter = true,
   }) async {
     final depot = await DepotDonnees.charger(bundle: bundle, source: source);
@@ -66,8 +66,8 @@ class Dependances {
       () => auth.utilisateurCourant?.profil?.enseigne?.siteWeb ?? depot.enseignes.first.siteWeb,
     );
     final courses = ServiceCourses(base, auth, livraison, depot);
-    // Agent IA : celui du serveur (Claude, clé gardée sur le serveur) ; sinon l'agent local.
-    final agentIA = agent ?? (serveur != null ? AgentIAServeur(depot, serveur) : AgentIALocal(depot));
+    // Agent IA : Gemini gratuit (Firebase AI Logic) ; sans lui, l'agent local.
+    final agentIA = agent ?? (ia != null ? AgentIAGemini(depot, ia) : AgentIALocal(depot));
     final planning = ServicePlanning(agentIA, auth, courses, depot);
     final profil = ServiceProfil(auth, depot)..apresEnregistrement = planning.reverifier;
 

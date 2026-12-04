@@ -1,26 +1,16 @@
-// Chaque jour : 5 nouvelles recettes du monde, trouvées sur le web par Claude.
+// Chaque jour : 5 nouvelles recettes du monde, prises au hasard dans le livre de cuisine Wikibooks.
 //   npm run recettes:du-jour -- --nombre=5
-import { client, extracteurClaude } from '../recettes/claude.js';
+import { extracteurIA } from '../ia/taches.js';
 import { Bibliotheque } from '../recettes/bibliotheque.js';
-import { chercheurClaude } from '../recettes/du-jour.js';
+import { ajouterDepuisWikibooks } from '../recettes/lot.js';
 import { telechargerJson } from '../recettes/sources.js';
 import { contact, exiger, option, stockage } from './commun.js';
+import { iaExigee } from './ia.js';
 
 exiger('GOOGLE_APPLICATION_CREDENTIALS');
-exiger('ANTHROPIC_API_KEY');
-const nombre = option('nombre', 5);
-const c = client();
+const extraire = extracteurIA(iaExigee());
 const bib = await Bibliotheque.ouvrir(stockage());
-const trouvees = await chercheurClaude(c)(bib.titresConnus, nombre + 3); // quelques-unes en plus : certaines seront refusées
-const extraire = extracteurClaude(c);
-let ajoutees = 0;
-for (const r of trouvees) {
-  if (ajoutees >= nombre) break;
-  const issue = await bib
-    .ajouter(r.texte, { nom: r.nom, url: r.url }, 'j', extraire, telechargerJson(contact()))
-    .catch((e: Error) => `erreur : ${e.message}`);
-  if (issue === 'ajoutee') ajoutees++;
-  console.log(`${issue.padEnd(16)} ${r.url}`);
-}
-console.log(`${ajoutees} recette(s) ajoutée(s). ${bib.nombre} recettes dans la base.`);
-if (ajoutees === 0) process.exitCode = 1;
+const jour = new Date().toISOString().slice(0, 10);
+const compte = await ajouterDepuisWikibooks(bib, extraire, telechargerJson(contact()), { max: option('nombre', 5), graine: jour, journal: console.log });
+console.log(`${compte.ajoutee} recette(s) ajoutée(s). ${bib.nombre} recettes dans la base.`);
+if (compte.ajoutee === 0) process.exitCode = 1;

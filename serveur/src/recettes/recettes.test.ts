@@ -4,7 +4,7 @@ import { describe, it } from 'node:test';
 import { StockageMemoire } from '../commun/stockage.js';
 import type { Ingredient } from '../commun/types.js';
 import { Bibliotheque } from './bibliotheque.js';
-import { lireTrouvees } from './du-jour.js';
+import { ajouterDepuisWikibooks, melanger } from './lot.js';
 import { construireRecette, type Extrait } from './extraction.js';
 import { nettoyerWikitexte, pagesWikibooks, photoCommons } from './sources.js';
 
@@ -97,9 +97,24 @@ describe('sources', () => {
     assert.equal(await photoCommons(t, 'shakshuka'), null);
   });
 
-  it('recettes du jour : lit le bloc JSON final, ignore les entrées invalides', () => {
-    const texte = 'J’ai trouvé…\n```json\n[{"url":"https://exemple.com/a","nom":"Exemple","texte":"' + 'x'.repeat(100) + '"},{"url":"pas une url","texte":"y"}]\n```';
-    assert.deepEqual(lireTrouvees(texte).map((x) => x.url), ['https://exemple.com/a']);
-    assert.deepEqual(lireTrouvees('rien'), []);
+  it('recettes du jour : un mélange différent chaque jour, toujours le même pour un jour donné', () => {
+    const pages = Array.from({ length: 50 }, (_, i) => `Cookbook:${i}`);
+    assert.deepEqual(melanger(pages, '2026-12-05'), melanger(pages, '2026-12-05'));
+    assert.notDeepEqual(melanger(pages, '2026-12-05'), melanger(pages, '2026-12-06'));
+    assert.equal(new Set(melanger(pages, '2026-12-05')).size, 50);
+  });
+
+  it('lot Wikibooks : s’arrête après le nombre voulu, saute les pages déjà lues', async () => {
+    const s = new StockageMemoire();
+    await s.ecrire('ingredients', [...connus].map(([id, i]) => [id, { ...i }] as const));
+    const b = await Bibliotheque.ouvrir(s);
+    let n = 0;
+    const t = async (url: string) =>
+      url.includes('categorymembers')
+        ? { query: { categorymembers: ['A', 'B', 'C'].map((x) => ({ title: `Cookbook:${x}` })) } }
+        : { query: { pages: { 1: { title: 'x', revisions: [{ slots: { main: { '*': 'texte '.repeat(60) } } }] } } } };
+    const extraire = async () => shakshuka({ titre: `Plat ${++n}` });
+    assert.deepEqual(await ajouterDepuisWikibooks(b, extraire, t, { max: 2, pauseMs: 0 }), { ajoutee: 2, 'deja-connue': 0, 'pas-une-recette': 0, erreur: 0 });
+    assert.equal((await ajouterDepuisWikibooks(b, extraire, t, { max: 5, pauseMs: 0 })).ajoutee, 1);
   });
 });

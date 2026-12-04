@@ -1,59 +1,63 @@
-# Serveur Dbarti
+# Serveur Dbarti (gratuit)
 
-Le serveur fait trois choses :
+Pas de serveur à payer : Firebase reste en formule **Spark**, les tâches tournent chaque nuit sur **GitHub Actions**
+(gratuit pour un dépôt public), et l'IA est un **modèle libre**.
 
-| Quoi | Où ça tourne | Quand |
+| Quoi | Commande | Quand |
 |---|---|---|
-| Composer la semaine avec Claude (`composerSemaine`) | Cloud Functions (Firebase, formule Blaze) | à chaque « Préparer ma semaine » |
-| Lire les prix de carrefour.tn (`npm run prix`) | GitHub Actions | chaque nuit à 3 h |
-| Ajouter 5 recettes du monde (`npm run recettes:du-jour`) | GitHub Actions | chaque nuit, après les prix |
-| Remplir la base avec Wikibooks (`npm run recettes:initiales`) | à la main, ou GitHub Actions à la demande | une fois au début |
+| Envoyer les 22 recettes de départ | `npm run semer` | une fois |
+| Lire les prix de carrefour.tn | `npm run prix` | chaque nuit à 3 h |
+| Ajouter 5 recettes du monde (Wikibooks) | `npm run recettes:du-jour` | chaque nuit, après les prix |
+| Remplir la base au début (Wikibooks) | `npm run recettes:initiales -- --max=300` | à la main, autant de fois qu'on veut |
 
-**Règle de sûreté :** l'IA lit, traduit et choisit ; le code décide. Les allergènes d'un nouvel
-ingrédient sont ceux proposés par l'IA **plus** ceux trouvés par des mots du nom (« beurre » → lactose).
-Une recette avec un nouvel ingrédient est marquée « à vérifier » : elle n'est jamais proposée à une
-famille qui a une allergie, tant qu'une personne n'a pas vérifié l'ingrédient (champ `aVerifier`).
+La semaine de chaque famille n'est **pas** faite ici : elle est faite dans l'application, avec Gemini gratuit
+(Firebase AI Logic), ou par le code si Gemini ne répond pas.
+
+## L'IA libre et gratuite (au choix)
+
+| | Groq | Ollama |
+|---|---|---|
+| Ce que c'est | Un service qui fait tourner des modèles libres, très vite | Un modèle libre sur l'ordinateur ou sur GitHub Actions |
+| Compte | Gratuit, sans carte bancaire ([console.groq.com](https://console.groq.com)) | Aucun |
+| Modèle par défaut | `openai/gpt-oss-120b` | `qwen3:8b` |
+| Vitesse | Quelques secondes par recette | 1 à 3 minutes par recette (sans carte graphique) |
+| Limite | Quota gratuit par jour (il peut changer : voir la console Groq) | Aucune |
+| Réglage | `GROQ_API_KEY=...` | `DBARTI_IA=ollama` (et `ollama pull qwen3:8b`) |
+
+Le modèle se change avec `DBARTI_IA_MODELE`. Le code ne dépend que d'une API « compatible OpenAI » :
+un autre service gratuit du même type marche aussi.
+
+**Règle de sûreté :** l'IA lit, traduit et propose ; le code décide. Les allergènes d'un nouvel ingrédient
+sont ceux de l'IA **plus** ceux trouvés par des mots du nom (« beurre » → lactose). Une recette avec un
+nouvel ingrédient est marquée « à vérifier » : elle n'est jamais proposée à une famille qui a une allergie,
+tant qu'une personne n'a pas vérifié l'ingrédient (champ `aVerifier` à mettre à `false` dans Firestore).
+Les calories et les régimes sont calculés par le code.
 
 ## Ce qu'il faut une seule fois
 
-1. **Compte de service Firebase** (pour que les tâches écrivent dans Firestore) :
-   Console Firebase → Paramètres du projet → Comptes de service → « Générer une nouvelle clé privée ».
-   Gardez le fichier **hors du dépôt** (par exemple `C:\cles\dbarti-compte-service.json`).
-2. **Clé de l'API Claude** : [console.anthropic.com](https://console.anthropic.com) → API Keys.
-3. **Un contact** pour les sites lus (en-tête User-Agent, demandé par Wikimedia) : l'adresse e-mail
-   de l'équipe ou la page GitHub du projet.
+1. **Compte de service Firebase** : Console Firebase → Paramètres du projet → Comptes de service →
+   « Générer une nouvelle clé privée ». Gardez le fichier **hors du dépôt**.
+2. **Un contact** pour les sites lus (en-tête User-Agent, demandé par Wikimedia) : l'adresse de l'équipe.
+3. **Gemini gratuit pour l'application** : dans le dossier du projet, `npx -y firebase-tools@latest init ailogic`
+   (active l'API Gemini Developer, offre gratuite, sans formule Blaze).
 
-Dans PowerShell, pour la session :
+Dans PowerShell :
 
 ```powershell
 $env:GOOGLE_APPLICATION_CREDENTIALS = "C:\cles\dbarti-compte-service.json"
-$env:ANTHROPIC_API_KEY = "sk-ant-..."
 $env:DBARTI_CONTACT = "adresse de contact de l'équipe"
+$env:GROQ_API_KEY = "gsk_..."        # ou : $env:DBARTI_IA = "ollama"
 cd serveur
 npm ci
+npx -y firebase-tools@latest deploy --only firestore:rules
+npm run semer
+npm run prix
+npm run recettes:initiales -- --max=300
 ```
 
-## Mettre en ligne, dans l'ordre
-
-```powershell
-npx -y firebase-tools@latest deploy --only firestore:rules   # règles de sécurité
-npm run semer                                                 # les 22 recettes de départ
-npm run prix                                                  # les prix de Carrefour (environ 10 minutes)
-npm run recettes:initiales -- --max=300                       # 300 recettes de Wikibooks ; relancer pour la suite
-```
-
-Puis la fonction de l'agent IA (formule **Blaze** obligatoire pour Cloud Functions) :
-
-```powershell
-npx -y firebase-tools@latest functions:secrets:set ANTHROPIC_API_KEY
-npx -y firebase-tools@latest deploy --only functions
-```
-
-Sans cette fonction, l'application compose la semaine **sans IA** (elle le dit), et tout le reste marche.
-
-Pour la nuit, dans GitHub → Settings → Secrets and variables → Actions, créez `FIREBASE_COMPTE_SERVICE`
-(le contenu du fichier JSON), `ANTHROPIC_API_KEY` et `DBARTI_CONTACT`. Le fichier
-`.github/workflows/collecte-quotidienne.yml` fait le reste.
+Pour la nuit : GitHub → Settings → Secrets and variables → Actions, créez `FIREBASE_COMPTE_SERVICE`
+(le contenu du fichier JSON), `DBARTI_CONTACT`, et si vous voulez `GROQ_API_KEY`. Sans clé Groq, le
+fichier `.github/workflows/collecte-quotidienne.yml` installe Ollama et un modèle libre.
 
 ## Tests
 
@@ -61,25 +65,20 @@ Pour la nuit, dans GitHub → Settings → Secrets and variables → Actions, cr
 npm run verifier    # types TypeScript + tests (aucun appel réseau, aucune clé)
 ```
 
-## Coûts estimés (à vérifier sur la console Anthropic)
+## Ce qui reste gratuit, et jusqu'où
 
-| Tâche | Modèle | Estimation |
-|---|---|---|
-| Une semaine | Claude Haiku 5.5 | moins d'un centime de dollar |
-| 300 recettes Wikibooks | Claude Haiku 5.5 | environ 1 $ |
-| 5 recettes du jour | Claude Sonnet 5.5 + recherche web | environ 0,10 à 0,30 $ par nuit (pages lues et recherches payantes) |
-
-Les modèles se changent sans toucher au code : `DBARTI_MODELE_COURT`, `DBARTI_MODELE_RECHERCHE`.
-Firestore reste dans l'offre gratuite tant que l'application ne relit que les nouveautés (c'est le cas)
-et que la collecte n'écrit que les prix qui changent (c'est le cas).
+- **Firestore (Spark)** : 50 000 lectures et 20 000 écritures par jour. L'application ne relit que les nouveautés,
+  la collecte n'écrit que les prix qui changent.
+- **Gemini (offre gratuite)** : un nombre de demandes par jour pour tout le projet. Au-delà, la semaine est faite
+  par le code. Google peut utiliser les demandes de l'offre gratuite pour améliorer ses produits : c'est pourquoi
+  l'application n'envoie ni nom, ni e-mail, ni allergie.
+- **GitHub Actions** : gratuit pour un dépôt public.
 
 ## Données et droits
 
-- **Carrefour** : l'équipe a vérifié que la collecte est permise. Le collecteur lit seulement les rayons
-  d'aliments, une page à la fois avec une pause, et s'identifie (User-Agent). Les photos de produits ne
-  sont pas copiées : la base garde seulement leur adresse sur carrefour.tn.
-- **Wikibooks** : licence CC BY-SA 4.0. La source est enregistrée et affichée sur chaque recette ;
-  une recette adaptée garde la même licence.
-- **Recettes du web** : les ingrédients et les quantités sont des faits ; les étapes sont réécrites par
-  l'IA, la page d'origine est citée, aucune photo n'est copiée (les photos viennent de Wikimedia Commons,
-  avec auteur et licence).
+- **Carrefour** : l'équipe a vérifié que la collecte est permise. Le collecteur lit seulement les rayons d'aliments,
+  une page à la fois avec une pause, et s'identifie. Les photos de produits ne sont pas copiées : la base garde
+  leur adresse sur carrefour.tn.
+- **Wikibooks** : licence CC BY-SA 4.0. La source est enregistrée et affichée sur chaque recette ; une recette
+  adaptée garde la même licence.
+- **Photos des plats** : Wikimedia Commons, seulement sous licence libre, avec l'auteur.

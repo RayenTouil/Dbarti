@@ -24,7 +24,7 @@ Dbarti est une application mobile Android, en français, qui prépare les repas 
 - la **liste de courses** additionne les 21 repas, associe chaque ingrédient à un produit de l'enseigne et affiche le **total en dinars** (3 décimales) et le reste du budget ;
 - les courses se font **en magasin** (itinéraire) ou **en livraison** sur le site de l'enseigne : la liste est copiée, le paiement se fait hors de l'application.
 
-Les comptes et les données passent par **Firebase** (Authentication et Firestore, projet `dbari-8eb19`) : le même compte marche sur plusieurs téléphones, et une copie reste sur le téléphone pour le mode hors ligne. Les recettes et les prix de Carrefour sont mis à jour chaque nuit par le [serveur](serveur/README.md).
+Les comptes et les données passent par **Firebase** (Authentication et Firestore, projet `dbari-8eb19`) : le même compte marche sur plusieurs téléphones, et une copie reste sur le téléphone pour le mode hors ligne. Les recettes et les prix de Carrefour sont mis à jour chaque nuit, gratuitement (voir [serveur/README.md](serveur/README.md)).
 
 > **Données de démonstration.** Les plats, les produits et les prix sont inventés pour la démonstration. Ils ne correspondent pas aux catalogues réels des enseignes. Cette mention figure aussi dans l'application (onglet Profil, rubrique « À propos »).
 
@@ -89,12 +89,16 @@ Régénérer l'icône de l'application (depuis `assets/icone/`) :
 dart run flutter_launcher_icons
 ```
 
-### Agent IA
+### Agent IA (gratuit)
 
-L'agent IA tourne **sur le serveur** (fonction Firebase `composerSemaine`, Claude). Aucune clé n'est dans l'application.
-Le serveur lit le profil enregistré, enlève les recettes interdites, puis Claude choisit 21 repas parmi les recettes sûres ;
-le téléphone vérifie encore chaque recette. Si le serveur ne répond pas, la semaine est composée sans IA, et l'application le dit.
-Mise en ligne, collecte des prix et des recettes : voir [serveur/README.md](serveur/README.md).
+Tout est gratuit : Firebase formule **Spark**, aucune Cloud Function, aucune clé payante.
+
+- **La semaine** : Gemini par **Firebase AI Logic**, offre gratuite (aucune clé dans l'application).
+  Le code garde d'abord les recettes permises ; Gemini choisit parmi elles, sans recevoir le nom, l'e-mail
+  ni les allergies ; le téléphone revérifie chaque plat. Si Gemini ne répond pas (limite gratuite, pas d'Internet),
+  le code compose la semaine et l'application le dit.
+- **Les recettes et les prix** : chaque nuit, GitHub Actions lit carrefour.tn et ajoute 5 recettes de Wikibooks,
+  avec un modèle libre (Groq gratuit, ou Ollama sans compte). Voir [serveur/README.md](serveur/README.md).
 
 ## Architecture
 
