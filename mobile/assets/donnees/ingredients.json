@@ -11,7 +11,7 @@
   {"id": "pois-chiche", "nom": "Pois chiches cuits", "rayon": "Épicerie", "kcalPour100g": 139},
   {"id": "riz", "nom": "Riz long", "rayon": "Épicerie", "kcalPour100g": 350},
   {"id": "penne", "nom": "Penne complètes", "rayon": "Épicerie", "kcalPour100g": 350, "allergenes": ["gluten"]},
-  {"id": "thon", "nom": "Thon à l’huile d’olive", "rayon": "Épicerie", "kcalPour100g": 190},
+  {"id": "thon", "nom": "Thon à l’huile d’olive", "rayon": "Épicerie", "kcalPour100g": 190, "allergenes": ["poisson"]},
   {"id": "avoine", "nom": "Flocons d’avoine", "rayon": "Épicerie", "kcalPour100g": 380, "allergenes": ["gluten"]},
   {"id": "cumin", "nom": "Cumin moulu", "rayon": "Épicerie", "kcalPour100g": 375},
   {"id": "tortilla", "nom": "Tortillas de blé", "rayon": "Épicerie", "kcalPour100g": 300, "allergenes": ["gluten"], "estLocal": false},
@@ -28,6 +28,6 @@
   {"id": "poulet", "nom": "Blanc de poulet", "rayon": "Crèmerie, viande", "kcalPour100g": 110},
   {"id": "feta", "nom": "Feta", "rayon": "Crèmerie, viande", "kcalPour100g": 260, "allergenes": ["lactose"]},
   {"id": "fromage-rape", "nom": "Fromage râpé", "rayon": "Crèmerie, viande", "kcalPour100g": 380, "allergenes": ["lactose"]},
-  {"id": "dorade", "nom": "Dorade", "rayon": "Crèmerie, viande", "kcalPour100g": 120},
+  {"id": "dorade", "nom": "Dorade", "rayon": "Crèmerie, viande", "kcalPour100g": 120, "allergenes": ["poisson"]},
   {"id": "pain-complet", "nom": "Pain complet", "rayon": "Boulangerie", "kcalPour100g": 250, "allergenes": ["gluten"]}
 ]

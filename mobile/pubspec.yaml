@@ -31,7 +31,7 @@ flutter:
   assets:
     - assets/donnees/
     - assets/donnees/collecte/
-    - assets/images/
+    - assets/images/plats/
 
   fonts:
     - family: Poppins

@@ -129,12 +129,16 @@ class ProfilNutritionnel {
   /// Formule de Mifflin-St Jeor × facteur d'activité, arrondie à 10 kcal.
   /// Objectif « perte de poids » : −400 kcal par jour (écran 05).
   /// Yasmine (F, 21 ans, 165 cm, 58 kg, modérément active) → 2 090 kcal.
-  int calculerBesoin() {
+  int calculerBesoin() => _besoinKcal = _besoin();
+
+  /// Calories affichées en direct à l'étape 1 ; null tant qu'une réponse manque ou est hors limites.
+  int? get besoinEstime => _erreursEtape(1).isEmpty ? _besoin() : null;
+
+  int _besoin() {
     final base = 10 * _poidsKg! + 6.25 * _tailleCm! - 5 * _age! + (_sexe == Sexe.homme ? 5 : -161);
     var besoin = base * _activite!.facteur;
     if (_objectif == Objectif.perteDePoids) besoin -= 400;
-    _besoinKcal = (besoin / 10).round() * 10;
-    return _besoinKcal;
+    return (besoin / 10).round() * 10;
   }
 
   /// Protéines et glucides : 4 kcal par gramme ; lipides : 9 kcal par gramme.

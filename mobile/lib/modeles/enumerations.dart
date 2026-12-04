@@ -52,6 +52,7 @@ enum Allergene {
   gluten('Gluten'),
   lactose('Lactose'),
   fruitsDeMer('Fruits de mer'),
+  poisson('Poisson'),
   oeufs('Œufs'),
   fruitsACoque('Fruits à coque'),
   soja('Soja'),

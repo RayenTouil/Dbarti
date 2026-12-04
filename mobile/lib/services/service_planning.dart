@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../externes/agent_ia.dart';
+import '../modeles/adaptation.dart';
 import '../modeles/catalogue.dart';
 import '../modeles/enumerations.dart';
 import '../modeles/planning_semaine.dart';
@@ -29,6 +30,7 @@ class ServicePlanning extends ChangeNotifier {
   Depassement? _depassement;
   Future<PlanningSemaine>? _generation;
   int _platsRemplaces = 0;
+  Map<Repas, String> _remplacements = {};
 
   bool get enCours => _enCours;
 
@@ -40,6 +42,9 @@ class ServicePlanning extends ChangeNotifier {
 
   /// Nombre de plats changés par la dernière revérification (message de l'écran Profil).
   int get platsRemplaces => _platsRemplaces;
+
+  /// Repas dont la recette proposée par l'agent a été refusée, avec la raison.
+  Map<Repas, String> get remplacements => Map.unmodifiable(_remplacements);
 
   PlanningSemaine? get planning => _auth.utilisateurCourant?.planningCourant;
 
@@ -60,6 +65,7 @@ class ServicePlanning extends ChangeNotifier {
       if (menus.length != PlanningSemaine.nombreDeRepas) {
         throw ErreurAgentIA('L’agent IA n’a pas proposé 21 repas.');
       }
+      _remplacements = {};
       for (final repas in menus) {
         await _rendreSur(repas, p, menus); // 10 à 17 : filtre strict et équipement
       }
@@ -134,19 +140,12 @@ class ServicePlanning extends ChangeNotifier {
     while (true) {
       final r = repas.recette;
       essayees.add(r);
-      final interdit = r.contientAllergene(p.allergies) || // 10
-          r.contientIngredient(p.exclus) || // 11
-          !r.convientAuRegime(p.regime);
-      if (!interdit) {
-        final manquants = r.equipementsManquants(p.equipements); // 14-15
-        final adaptations = await _agent.adapterRecette(r, manquants); // 16-17
-        final adaptees = adaptations.where((a) => a.type == TypeAdaptation.equipement).length;
-        if (adaptees >= manquants.length) {
-          repas.ajouterAdaptations(adaptations);
-          return;
-        }
-        // Un appareil manque et aucune méthode ne le remplace : la recette est retirée.
+      final raison = await raisonDuRefus(r, p); // 10 à 17 : allergènes, exclusions, régime, appareils
+      if (raison == null) {
+        repas.ajouterAdaptations(await adaptationsPour(r, p));
+        return;
       }
+      _remplacements.putIfAbsent(repas, () => raison);
       final memeJour = {
         for (final x in menus)
           if (!identical(x, repas) && memeJourQue(x, repas)) x.recette,
@@ -172,17 +171,35 @@ class ServicePlanning extends ChangeNotifier {
     return null;
   }
 
+  /// Recettes que ce profil peut manger et cuisiner (filtre « Sûres pour nous », compteur du questionnaire).
+  Future<List<Recette>> recettesSures(ProfilNutritionnel p) async => [
+        for (final r in _referentiel.recettes)
+          if (await _verifierRecette(r, p)) r,
+      ];
+
   /// Opération privée : seul ServicePlanning décide qu'une recette est sûre pour l'utilisateur
   /// (allergènes, aliments exclus, régime, appareils remplaçables).
-  Future<bool> _verifierRecette(Recette r, ProfilNutritionnel p) async {
-    if (r.contientAllergene(p.allergies) || r.contientIngredient(p.exclus) || !r.convientAuRegime(p.regime)) {
-      return false;
+  Future<bool> _verifierRecette(Recette r, ProfilNutritionnel p) async => await raisonDuRefus(r, p) == null;
+
+  /// Pourquoi cette recette est refusée pour ce profil ; null si elle est sûre.
+  Future<String?> raisonDuRefus(Recette r, ProfilNutritionnel p) async {
+    for (final l in r.lignes) {
+      final a = l.ingredient.allergenes.where(p.allergies.contains).firstOrNull;
+      if (a != null) return 'Allergie : ${a.libelle.toLowerCase()}';
     }
+    final exclu = r.lignes.where((l) => p.exclus.contains(l.ingredient)).firstOrNull;
+    if (exclu != null) return 'Aliment exclu : ${exclu.ingredient.nom.toLowerCase()}';
+    if (!r.convientAuRegime(p.regime)) return 'Régime ${p.regime.libelle.toLowerCase()}';
     final manquants = r.equipementsManquants(p.equipements);
-    if (manquants.isEmpty) return true;
-    final adaptations = await _agent.adapterRecette(r, manquants);
-    return adaptations.where((a) => a.type == TypeAdaptation.equipement).length >= manquants.length;
+    if (manquants.isEmpty) return null;
+    final methodes = (await _agent.adapterRecette(r, manquants)).where((a) => a.type == TypeAdaptation.equipement);
+    // Un appareil manque et aucune méthode ne le remplace : la recette est retirée.
+    return methodes.length >= manquants.length ? null : 'Il faut : ${manquants.map((e) => e.type.nomCourt).join(', ')}';
   }
+
+  /// Ce qui change dans la recette pour cette cuisine (« Sans mixeur », ingrédient local).
+  Future<List<Adaptation>> adaptationsPour(Recette r, ProfilNutritionnel p) =>
+      _agent.adapterRecette(r, r.equipementsManquants(p.equipements));
 
   /// Séquence 4, messages 2 à 6 : l'agent propose 5 recettes, le service en garde 3 compatibles
   /// (et différentes des autres repas du même jour).
