@@ -17,7 +17,7 @@ export function configIA(env: NodeJS.ProcessEnv = process.env): ConfigIA | null 
     return { nom: 'Groq', url: 'https://api.groq.com/openai/v1', cle: env.GROQ_API_KEY, modele: env.DBARTI_IA_MODELE ?? 'openai/gpt-oss-120b' };
   }
   if (choix === 'ollama') {
-    return { nom: 'Ollama', url: env.DBARTI_OLLAMA_URL ?? 'http://localhost:11434/v1', modele: env.DBARTI_IA_MODELE ?? 'qwen3:8b' };
+    return { nom: 'Ollama', url: env.DBARTI_OLLAMA_URL ?? 'http://localhost:11434/v1', modele: env.DBARTI_IA_MODELE ?? 'qwen3:4b' };
   }
   return null;
 }
@@ -47,9 +47,15 @@ export function demandeur(c: ConfigIA, envoyer: Envoyer = fetch, pauseMs = 20_00
           model: c.modele,
           temperature: 0.2,
           response_format: { type: 'json_object' },
+          // Qwen 3 « réfléchit » longuement avant de répondre : sur un processeur sans carte
+          // graphique, ce sont des minutes par recette. Avec Ollama, on lui demande de répondre directement.
+          ...(c.nom === 'Ollama' ? { reasoning_effort: 'none' } : {}),
           messages: [
             { role: 'system', content: consigne },
-            { role: 'user', content: erreur ? `${texte}\n\nTa réponse précédente était refusée : ${erreur}` : texte },
+            {
+              role: 'user',
+              content: `${erreur ? `${texte}\n\nTa réponse précédente était refusée : ${erreur}` : texte}${c.nom === 'Ollama' ? '\n/no_think' : ''}`,
+            },
           ],
         }),
       });

@@ -77,14 +77,16 @@ jobs:
           curl -fsSL https://ollama.com/install.sh | sh
           (ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &)
           for i in $(seq 1 30); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
-          ollama pull qwen3:8b
+          ollama pull qwen3:4b
           echo "DBARTI_IA=ollama" >> "$GITHUB_ENV"
 
       - name: Recettes du jour
+        timeout-minutes: 45
         if: (success() || failure()) && (env.GROQ_API_KEY != '' || steps.ollama.outcome == 'success')
         run: npm run recettes:du-jour -- --nombre=5
 
       - name: Recettes Wikibooks (à la demande)
+        timeout-minutes: 90
         if: (success() || failure()) && (env.GROQ_API_KEY != '' || steps.ollama.outcome == 'success') && github.event_name == 'workflow_dispatch' && inputs.recettes_initiales != '0'
         run: npm run recettes:initiales -- --max=${{ inputs.recettes_initiales }}
 

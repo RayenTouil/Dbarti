@@ -32,10 +32,10 @@ La semaine de chaque famille n'est **pas** faite ici : elle est faite dans l'app
 |---|---|---|
 | Ce que c'est | Un service qui fait tourner des modèles libres, très vite | Un modèle libre sur l'ordinateur ou sur GitHub Actions |
 | Compte | Gratuit, sans carte bancaire ([console.groq.com](https://console.groq.com)) | Aucun |
-| Modèle par défaut | `openai/gpt-oss-120b` | `qwen3:8b` |
+| Modèle par défaut | `openai/gpt-oss-120b` | `qwen3:4b` |
 | Vitesse | Quelques secondes par recette | 1 à 3 minutes par recette (sans carte graphique) |
 | Limite | Quota gratuit par jour (il peut changer : voir la console Groq) | Aucune |
-| Réglage | `GROQ_API_KEY=...` | `DBARTI_IA=ollama` (et `ollama pull qwen3:8b`) |
+| Réglage | `GROQ_API_KEY=...` | `DBARTI_IA=ollama` (et `ollama pull qwen3:4b`) |
 
 Le modèle se change avec `DBARTI_IA_MODELE`. Le code ne dépend que d'une API « compatible OpenAI » :
 un autre service gratuit du même type marche aussi.
