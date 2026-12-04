@@ -24,7 +24,7 @@ Dbarti est une application mobile Android, en français, qui prépare les repas 
 - la **liste de courses** additionne les 21 repas, associe chaque ingrédient à un produit de l'enseigne et affiche le **total en dinars** (3 décimales) et le reste du budget ;
 - les courses se font **en magasin** (itinéraire) ou **en livraison** sur le site de l'enseigne : la liste est copiée, le paiement se fait hors de l'application.
 
-L'application fonctionne **sans clé ni serveur** : tout est stocké sur le téléphone.
+Les comptes et les données passent par **Firebase** (Authentication et Firestore, projet `dbari-8eb19`) : le même compte marche sur plusieurs téléphones, et une copie reste sur le téléphone pour le mode hors ligne. Les recettes et les prix de Carrefour sont mis à jour chaque nuit par le [serveur](serveur/README.md).
 
 > **Données de démonstration.** Les plats, les produits et les prix sont inventés pour la démonstration. Ils ne correspondent pas aux catalogues réels des enseignes. Cette mention figure aussi dans l'application (onglet Profil, rubrique « À propos »).
 
@@ -89,15 +89,12 @@ Régénérer l'icône de l'application (depuis `assets/icone/`) :
 dart run flutter_launcher_icons
 ```
 
-### Agent IA facultatif
+### Agent IA
 
-Par défaut, l'agent IA est **local** (`AgentIALocal`) : des règles et une base de connaissances (`assets/donnees/agent_ia.json`), sans réseau. Une implémentation avec l'API Claude (`AgentIAClaude`) peut être activée pour un essai en local :
-
-```bash
-flutter run --dart-define=DBARTI_CLE_IA=votre_cle
-```
-
-Une clé compilée dans un APK peut en être extraite : ne distribuez jamais un APK construit avec une clé. L'APK publié et la CI sont construits sans clé. Dans tous les cas, l'IA choisit seulement parmi les recettes de la base, et le code vérifie chaque recette (allergènes, exclusions, régime, équipement).
+L'agent IA tourne **sur le serveur** (fonction Firebase `composerSemaine`, Claude). Aucune clé n'est dans l'application.
+Le serveur lit le profil enregistré, enlève les recettes interdites, puis Claude choisit 21 repas parmi les recettes sûres ;
+le téléphone vérifie encore chaque recette. Si le serveur ne répond pas, la semaine est composée sans IA, et l'application le dit.
+Mise en ligne, collecte des prix et des recettes : voir [serveur/README.md](serveur/README.md).
 
 ## Architecture
 
@@ -108,7 +105,7 @@ lib/
 ├─ modeles/      16 classes métier et 9 énumérations
 ├─ services/     4 contrôleurs : ServiceAuthentification, ServiceProfil, ServicePlanning, ServiceCourses
 ├─ externes/     3 systèmes externes (classes abstraites) : AgentIA, ServiceLivraisonEnseigne, OutilCollecte
-├─ donnees/      BaseDeDonnees (Hive, local) et chargement des données de démonstration
+├─ donnees/      BaseDeDonnees (Firestore + copie Hive), synchronisation des recettes et des prix
 ├─ ecrans/       un fichier par écran (01 à 18, 02E, 17D), numéro en commentaire
 ├─ composants/   éléments réutilisés (boutons, champs, cartes)
 ├─ theme/        charte graphique : couleurs, Poppins et Inter
@@ -147,7 +144,8 @@ assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJo
 ### Principes
 
 - **L'IA propose, le code vérifie.** L'agent compose les menus ; `ServicePlanning` retire toute recette qui contient un allergène, un aliment exclu ou qui ne respecte pas le régime, et la remplace. S'il manque un appareil sans méthode de remplacement, la recette est retirée.
-- **Mot de passe** : jamais stocké en clair ; empreinte PBKDF2-HMAC-SHA256 avec un sel aléatoire.
+- **Mot de passe** : confié à Firebase Authentication, jamais enregistré avec le compte. Mot de passe oublié : lien par e-mail.
+- **Données** : les règles Firestore (`firestore.rules`) ne laissent lire un compte qu'à lui-même ; recettes et prix sont en lecture seule.
 - **Catalogue** : l'outil de collecte est simulé par un import JSON local (`assets/donnees/collecte/`), lancé au plus une fois par jour. Aucun scraping. Un catalogue de plus de 7 jours affiche des prix « indicatifs » (cas de Monoprix dans les données de démonstration).
 - **Ergonomie** : les 8 critères de Bastien et Scapin (guidage, charge de travail, contrôle explicite, adaptabilité, gestion des erreurs, homogénéité, signifiance des codes, compatibilité), trois onglets fixes, un seul bouton principal par écran, cibles tactiles d'au moins 48 dp.
 

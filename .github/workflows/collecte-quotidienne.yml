@@ -1,0 +1,58 @@
+name: Collecte de chaque nuit (prix Carrefour et recettes du jour)
+
+# Chaque nuit à 3 h (heure de Tunis) : les prix de carrefour.tn, puis 5 nouvelles recettes.
+# Secrets à créer dans GitHub (Settings > Secrets and variables > Actions) :
+#   FIREBASE_COMPTE_SERVICE : le fichier JSON du compte de service Firebase (en entier)
+#   ANTHROPIC_API_KEY       : la clé de l'API Claude
+#   DBARTI_CONTACT          : une adresse de contact pour les sites lus (User-Agent)
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      recettes_initiales:
+        description: 'Nombre de recettes Wikibooks à ajouter (0 : aucune)'
+        default: '0'
+
+concurrency: collecte
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: serveur
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      DBARTI_CONTACT: ${{ secrets.DBARTI_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: serveur/package-lock.json
+
+      - run: npm ci
+
+      - name: Compte de service (fichier temporaire)
+        run: |
+          printf '%s' '${{ secrets.FIREBASE_COMPTE_SERVICE }}' > "$RUNNER_TEMP/compte.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/compte.json" >> "$GITHUB_ENV"
+
+      - name: Prix Carrefour
+        run: npm run prix
+
+      - name: Recettes du jour
+        if: always()
+        run: npm run recettes:du-jour -- --nombre=5
+
+      - name: Recettes Wikibooks (à la demande)
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.recettes_initiales != '0'
+        run: npm run recettes:initiales -- --max=${{ inputs.recettes_initiales }}
+
+      - name: Effacer le compte de service
+        if: always()
+        run: rm -f "$RUNNER_TEMP/compte.json"

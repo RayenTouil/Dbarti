@@ -1,0 +1,31 @@
+{
+  "name": "dbarti-serveur",
+  "version": "1.0.0",
+  "description": "Serveur Dbarti : agent IA de la semaine, collecte des prix Carrefour, collecte des recettes.",
+  "main": "lib/fonctions/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "verifier": "tsc -p tsconfig.json --noEmit && npm test",
+    "semer": "tsx src/taches/semer.ts",
+    "prix": "tsx src/taches/collecte-prix.ts",
+    "recettes:initiales": "tsx src/taches/recettes-initiales.ts",
+    "recettes:du-jour": "tsx src/taches/recettes-du-jour.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": "22"
+  }
+}

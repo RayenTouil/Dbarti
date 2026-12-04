@@ -38,7 +38,7 @@ jobs:
       - name: Tests
         run: flutter test
 
-      # Sans clé d'API : l'APK utilise l'agent IA local.
+      # Aucune clé dans l'APK : l'agent IA tourne sur le serveur (fonction composerSemaine).
       - name: APK (release, signature de debug)
         run: flutter build apk --release
 
@@ -51,3 +51,20 @@ jobs:
           name: Dbarti-apk
           path: mobile/Dbarti.apk
           if-no-files-found: error
+
+  serveur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: serveur
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: serveur/package-lock.json
+      - run: npm ci
+      - name: Types et tests du serveur
+        run: npm run verifier
