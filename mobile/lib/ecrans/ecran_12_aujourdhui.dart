@@ -146,10 +146,21 @@ class _EcranAujourdhuiState extends State<EcranAujourdhui> {
           onTap: () => _ouvrir(EcranRecette.duRepas(r)),
           child: Roule(
             key: ValueKey(r.recette.id),
-            child: Plat(
-              recette: r.recette,
-              teinte: r.type == TypeRepas.petitDejeuner ? Teinte.cobalt : Teinte.miel,
-              taille: taille,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Plat(
+                  recette: r.recette,
+                  teinte: r.type == TypeRepas.petitDejeuner ? Teinte.cobalt : Teinte.miel,
+                  taille: taille,
+                ),
+                if (r.accompagnement case final a?)
+                  Positioned(
+                    right: -taille * .12,
+                    bottom: -taille * .02,
+                    child: Plat(recette: a, teinte: Teinte.blanc, taille: taille * .4),
+                  ),
+              ],
             ),
           ),
         ),
@@ -160,6 +171,12 @@ class _EcranAujourdhuiState extends State<EcranAujourdhui> {
     return Column(
       children: [
         Text(r.recette.titre, textAlign: TextAlign.center, style: Textes.titre(27)),
+        if (r.accompagnement case final a?)
+          Lien(
+            key: const Key('accompagnement'),
+            libelle: '+ ${a.titre}',
+            onPressed: () => _ouvrir(EcranRecette(recette: a, portions: r.portions)),
+          ),
         const SizedBox(height: 4),
         Text(
           '${r.recette.tempsPreparationMin} min · ${r.portions} pers. · ${r.kcal} kcal',
@@ -215,7 +232,7 @@ class _EcranAujourdhuiState extends State<EcranAujourdhui> {
               child: Row(
                 spacing: 5,
                 children: [
-                  Plat(recette: r.recette, teinte: Teinte.tour(r.type.index), taille: 46),
+                  Plat(recette: r.recette, teinte: Teinte.blanc, taille: 46),
                   Expanded(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,

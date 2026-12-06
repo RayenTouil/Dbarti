@@ -29,6 +29,14 @@ class AgentIALocal implements AgentIA {
           enumDepuisNom(TypeRepas.values, t as String),
       ];
 
+  /// Peut être servie à ce repas : au déjeuner et au dîner, seulement un vrai plat
+  /// (une salade, une méchouia ou un riz seul accompagnent, ils ne font pas le repas).
+  bool servieAuRepas(Recette r, TypeRepas t) =>
+      typesDe(r).contains(t) && (t == TypeRepas.petitDejeuner || r.estPlatPrincipal);
+
+  /// Les repas où la recette peut être le plat.
+  List<TypeRepas> typesServis(Recette r) => [for (final t in typesDe(r)) if (servieAuRepas(r, t)) t];
+
   @override
   bool secours = false;
 
@@ -38,13 +46,17 @@ class AgentIALocal implements AgentIA {
     final semaines = _savoir['semainesTypes'] as Map<String, dynamic>;
     final semaine = (semaines[p.regime.name] ?? semaines['aucun']) as Map<String, dynamic>;
     final repas = <Repas>[];
+    final fois = <Recette, int>{}; // pas plus de deux fois le même plat dans la semaine
     for (var jour = 0; jour < 7; jour++) {
       for (final type in TypeRepas.values) {
         // Première semaine : la semaine type. Ensuite : toutes les recettes de la base, décalées.
-        final rotation = variante == 0
-            ? [for (final id in semaine[type.name] as List) _depot.recette(id as String)]
-            : _toutes(type, variante);
-        final recette = _choisir(rotation, variante == 0 ? jour : jour * 3 + type.index, p);
+        final prevue = [
+          for (final id in semaine[type.name] as List)
+            if (servieAuRepas(_depot.recette(id as String), type)) _depot.recette(id),
+        ];
+        final rotation = variante == 0 && prevue.isNotEmpty ? prevue : _toutes(type, variante);
+        final recette = _choisir(rotation, variante == 0 ? jour : jour * 3 + type.index, p, fois);
+        fois[recette] = (fois[recette] ?? 0) + 1;
         repas.add(Repas(
           jour: lundi.add(Duration(days: jour)),
           type: type,
@@ -58,7 +70,7 @@ class AgentIALocal implements AgentIA {
 
   /// Toutes les recettes servies à ce repas, dans un ordre qui dépend de la variante.
   List<Recette> _toutes(TypeRepas type, int variante) {
-    final l = [for (final r in _depot.recettes) if (typesDe(r).contains(type)) r]..sort((a, b) => a.id.compareTo(b.id));
+    final l = [for (final r in _depot.recettes) if (servieAuRepas(r, type)) r]..sort((a, b) => a.id.compareTo(b.id));
     if (l.isEmpty) return l;
     final decalage = (variante * 7) % l.length;
     return [...l.sublist(decalage), ...l.sublist(0, decalage)];
@@ -66,13 +78,16 @@ class AgentIALocal implements AgentIA {
 
   /// Le plat prévu ce jour-là s'il respecte le régime et le temps maximal ;
   /// sinon le suivant de la semaine type qui les respecte.
-  Recette _choisir(List<Recette> rotation, int jour, ProfilNutritionnel p) {
-    bool convient(Recette r, {required bool avecTemps}) =>
-        r.convientAuRegime(p.regime) && (!avecTemps || r.tempsPreparationMin <= p.tempsMaxMinutes);
-    for (final avecTemps in [true, false]) {
+  /// Un plat déjà servi deux fois cette semaine ([fois]) passe après les autres.
+  Recette _choisir(List<Recette> rotation, int jour, ProfilNutritionnel p, Map<Recette, int> fois) {
+    bool convient(Recette r, {required bool avecTemps, required bool varie}) =>
+        r.convientAuRegime(p.regime) &&
+        (!avecTemps || r.tempsPreparationMin <= p.tempsMaxMinutes) &&
+        (!varie || (fois[r] ?? 0) < 2);
+    for (final (avecTemps, varie) in [(true, true), (true, false), (false, true), (false, false)]) {
       for (var k = 0; k < rotation.length; k++) {
         final r = rotation[(jour + k) % rotation.length];
-        if (convient(r, avecTemps: avecTemps)) return r;
+        if (convient(r, avecTemps: avecTemps, varie: varie)) return r;
       }
     }
     return rotation[jour % rotation.length];
@@ -105,7 +120,7 @@ class AgentIALocal implements AgentIA {
   Future<List<Recette>> proposerRecettes(Repas repas, int n) async {
     final candidats = [
       for (final r in _depot.recettes)
-        if (r != repas.recette && typesDe(r).contains(repas.type)) r,
+        if (r != repas.recette && servieAuRepas(r, repas.type)) r,
     ];
     final ordre = {for (var i = 0; i < candidats.length; i++) candidats[i]: i};
     candidats.sort((a, b) {

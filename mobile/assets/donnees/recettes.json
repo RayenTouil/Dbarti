@@ -1,6 +1,6 @@
 [
   {
-    "id": "r-porridge", "titre": "Porridge aux dattes", "photoUrl": "assets/images/plats/porridge_t.webp",
+    "id": "r-porridge", "titre": "Porridge aux dattes", "role": "petitDejeuner", "photoUrl": "assets/images/plats/porridge_t.webp",
     "tempsPreparationMin": 10, "portions": 1, "kcalParPortion": 460,
     "regimesCompatibles": ["vegetarien"], "cuisine": "Orientale", "equipements": ["plaque", "casserole"],
     "lignes": [
@@ -15,7 +15,7 @@
     ]
   },
   {
-    "id": "r-yaourt-avoine", "titre": "Yaourt, flocons d’avoine et dattes", "photoUrl": "assets/images/plats/yaourt_t.webp",
+    "id": "r-yaourt-avoine", "titre": "Yaourt, flocons d’avoine et dattes", "role": "petitDejeuner", "photoUrl": "assets/images/plats/yaourt_t.webp",
     "tempsPreparationMin": 5, "portions": 1, "kcalParPortion": 430,
     "regimesCompatibles": ["vegetarien"], "cuisine": "Méditerranéenne", "equipements": [],
     "lignes": [
@@ -29,7 +29,7 @@
     ]
   },
   {
-    "id": "r-omelette", "titre": "Omelette aux poivrons", "photoUrl": "assets/images/plats/omelette_t.webp",
+    "id": "r-omelette", "titre": "Omelette aux poivrons", "role": "petitDejeuner", "photoUrl": "assets/images/plats/omelette_t.webp",
     "tempsPreparationMin": 15, "portions": 1, "kcalParPortion": 420,
     "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Française", "equipements": ["plaque", "poele"],
     "lignes": [
@@ -45,7 +45,7 @@
     ]
   },
   {
-    "id": "r-tartine-cacahuete", "titre": "Tartine au beurre de cacahuète et banane", "photoUrl": "assets/images/plats/tartine_t.webp",
+    "id": "r-tartine-cacahuete", "titre": "Tartine au beurre de cacahuète et banane", "role": "petitDejeuner", "photoUrl": "assets/images/plats/tartine_t.webp",
     "tempsPreparationMin": 5, "portions": 1, "kcalParPortion": 450,
     "regimesCompatibles": ["vegetarien", "vegane"], "cuisine": "Américaine", "equipements": [],
     "lignes": [
@@ -59,7 +59,7 @@
     ]
   },
   {
-    "id": "r-fruits-avoine", "titre": "Bol de fruits et flocons d’avoine", "photoUrl": "assets/images/plats/fruits_t.webp",
+    "id": "r-fruits-avoine", "titre": "Bol de fruits et flocons d’avoine", "role": "petitDejeuner", "photoUrl": "assets/images/plats/fruits_t.webp",
     "tempsPreparationMin": 5, "portions": 1, "kcalParPortion": 400,
     "regimesCompatibles": ["vegetarien", "vegane"], "cuisine": "Méditerranéenne", "equipements": [],
     "lignes": [
@@ -74,7 +74,7 @@
     ]
   },
   {
-    "id": "r-curry", "titre": "Curry de pois chiches et riz", "photoUrl": "assets/images/plats/curry_t.webp",
+    "id": "r-curry", "titre": "Curry de pois chiches et riz", "role": "plat", "photoUrl": "assets/images/plats/curry_t.webp",
     "tempsPreparationMin": 30, "portions": 1, "kcalParPortion": 780,
     "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Indienne",
     "equipements": ["plaque", "casserole", "poele", "mixeur"],
@@ -97,7 +97,7 @@
     ]
   },
   {
-    "id": "r-penne-thon", "titre": "Penne au thon et tomates", "photoUrl": "assets/images/plats/penne_t.webp",
+    "id": "r-penne-thon", "titre": "Penne au thon et tomates", "role": "plat", "photoUrl": "assets/images/plats/penne_t.webp",
     "tempsPreparationMin": 20, "portions": 1, "kcalParPortion": 720,
     "regimesCompatibles": [], "cuisine": "Italienne", "equipements": ["plaque", "casserole", "poele"],
     "lignes": [
@@ -115,7 +115,7 @@
     ]
   },
   {
-    "id": "r-wrap-poulet", "titre": "Wrap au poulet et crudités", "photoUrl": "assets/images/plats/wrap_t.webp",
+    "id": "r-wrap-poulet", "titre": "Wrap au poulet et crudités", "role": "plat", "photoUrl": "assets/images/plats/wrap_t.webp",
     "tempsPreparationMin": 20, "portions": 1, "kcalParPortion": 690,
     "regimesCompatibles": [], "cuisine": "Mexicaine", "equipements": ["plaque", "poele"],
     "lignes": [
@@ -134,7 +134,7 @@
     ]
   },
   {
-    "id": "r-salade-pois-chiches", "titre": "Salade de pois chiches au cumin", "photoUrl": "assets/images/plats/salade_t.webp",
+    "id": "r-salade-pois-chiches", "titre": "Salade de pois chiches au cumin", "role": "entree", "photoUrl": "assets/images/plats/salade_t.webp",
     "tempsPreparationMin": 15, "portions": 1, "kcalParPortion": 630,
     "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Orientale", "equipements": [],
     "lignes": [
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "id": "r-poulet-saute", "titre": "Poulet sauté aux poivrons et riz", "photoUrl": "assets/images/plats/sautee_t.webp",
+    "id": "r-poulet-saute", "titre": "Poulet sauté aux poivrons et riz", "role": "plat", "photoUrl": "assets/images/plats/sautee_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 720,
     "regimesCompatibles": ["sansGluten"], "cuisine": "Asiatique", "equipements": ["plaque", "casserole", "poele"],
     "lignes": [
@@ -171,7 +171,7 @@
     ]
   },
   {
-    "id": "r-ojja", "titre": "Ojja aux poivrons", "photoUrl": "assets/images/plats/ojja_t.webp",
+    "id": "r-ojja", "titre": "Ojja aux poivrons", "role": "plat", "photoUrl": "assets/images/plats/ojja_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 640,
     "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Orientale", "equipements": ["plaque", "poele"],
     "lignes": [
@@ -189,7 +189,7 @@
     ]
   },
   {
-    "id": "r-penne-tomate", "titre": "Penne à la tomate et au cumin", "photoUrl": "assets/images/plats/pennetomate_t.webp",
+    "id": "r-penne-tomate", "titre": "Penne à la tomate et au cumin", "role": "plat", "photoUrl": "assets/images/plats/pennetomate_t.webp",
     "tempsPreparationMin": 20, "portions": 1, "kcalParPortion": 650,
     "regimesCompatibles": ["vegetarien", "vegane"], "cuisine": "Italienne", "equipements": ["plaque", "casserole", "poele"],
     "lignes": [
@@ -206,7 +206,7 @@
     ]
   },
   {
-    "id": "r-riz-oignons", "titre": "Riz pilaf aux oignons et au cumin", "photoUrl": "assets/images/plats/rizpilaf_t.webp",
+    "id": "r-riz-oignons", "titre": "Riz pilaf aux oignons et au cumin", "role": "accompagnement", "photoUrl": "assets/images/plats/rizpilaf_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 660,
     "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Orientale", "equipements": ["plaque", "casserole"],
     "lignes": [
@@ -222,7 +222,7 @@
     ]
   },
   {
-    "id": "r-riz-au-lait", "titre": "Riz au lait et aux dattes", "photoUrl": "assets/images/plats/rizaulait_t.webp",
+    "id": "r-riz-au-lait", "titre": "Riz au lait et aux dattes", "role": "dessert", "photoUrl": "assets/images/plats/rizaulait_t.webp",
     "tempsPreparationMin": 30, "portions": 1, "kcalParPortion": 600,
     "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Orientale", "equipements": ["plaque", "casserole"],
     "lignes": [
@@ -237,7 +237,7 @@
     ]
   },
   {
-    "id": "r-riz-pois-chiches", "titre": "Riz aux pois chiches et au cumin", "photoUrl": "assets/images/plats/rizpois_t.webp",
+    "id": "r-riz-pois-chiches", "titre": "Riz aux pois chiches et au cumin", "role": "plat", "photoUrl": "assets/images/plats/rizpois_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 680,
     "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Orientale", "equipements": ["plaque", "casserole"],
     "lignes": [
@@ -254,7 +254,7 @@
     ]
   },
   {
-    "id": "r-pizza-thon", "titre": "Pizza express au thon", "photoUrl": "assets/images/plats/pizza_t.webp",
+    "id": "r-pizza-thon", "titre": "Pizza express au thon", "role": "plat", "photoUrl": "assets/images/plats/pizza_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 650,
     "regimesCompatibles": [], "cuisine": "Italienne", "equipements": ["four"],
     "lignes": [
@@ -270,7 +270,7 @@
     ]
   },
   {
-    "id": "r-nouilles-cacahuete", "titre": "Nouilles sautées sauce cacahuète", "photoUrl": "assets/images/plats/nouilles_t.webp",
+    "id": "r-nouilles-cacahuete", "titre": "Nouilles sautées sauce cacahuète", "role": "plat", "photoUrl": "assets/images/plats/nouilles_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 660,
     "regimesCompatibles": ["vegetarien", "vegane"], "cuisine": "Asiatique", "equipements": ["plaque", "casserole", "poele"],
     "lignes": [
@@ -287,7 +287,7 @@
     ]
   },
   {
-    "id": "r-mechouia", "titre": "Salade méchouia à l’aubergine", "photoUrl": "assets/images/plats/mechouia_t.webp",
+    "id": "r-mechouia", "titre": "Salade méchouia à l’aubergine", "role": "entree", "photoUrl": "assets/images/plats/mechouia_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 680,
     "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Orientale", "equipements": ["plaque", "poele"],
     "lignes": [
@@ -303,7 +303,7 @@
     ]
   },
   {
-    "id": "r-lentilles", "titre": "Soupe de lentilles corail", "photoUrl": "assets/images/plats/lentilles_t.webp",
+    "id": "r-lentilles", "titre": "Soupe de lentilles corail", "role": "soupe", "photoUrl": "assets/images/plats/lentilles_t.webp",
     "tempsPreparationMin": 35, "portions": 1, "kcalParPortion": 540,
     "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Orientale", "equipements": ["plaque", "casserole"],
     "lignes": [
@@ -321,7 +321,7 @@
     ]
   },
   {
-    "id": "r-grecque", "titre": "Salade grecque et pain complet", "photoUrl": "assets/images/plats/grecque_t.webp",
+    "id": "r-grecque", "titre": "Salade grecque et pain complet", "role": "entree", "photoUrl": "assets/images/plats/grecque_t.webp",
     "tempsPreparationMin": 15, "portions": 1, "kcalParPortion": 610,
     "regimesCompatibles": ["vegetarien"], "cuisine": "Méditerranéenne", "equipements": [],
     "lignes": [
@@ -340,7 +340,7 @@
     ]
   },
   {
-    "id": "r-chili", "titre": "Chili sin carne", "photoUrl": "assets/images/plats/chili_t.webp",
+    "id": "r-chili", "titre": "Chili sin carne", "role": "plat", "photoUrl": "assets/images/plats/chili_t.webp",
     "tempsPreparationMin": 40, "portions": 1, "kcalParPortion": 640,
     "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Mexicaine", "equipements": ["plaque", "casserole"],
     "lignes": [
@@ -358,7 +358,7 @@
     ]
   },
   {
-    "id": "r-dorade", "titre": "Dorade grillée et légumes", "photoUrl": "assets/images/plats/poisson_t.webp",
+    "id": "r-dorade", "titre": "Dorade grillée et légumes", "role": "plat", "photoUrl": "assets/images/plats/poisson_t.webp",
     "tempsPreparationMin": 30, "portions": 1, "kcalParPortion": 580,
     "regimesCompatibles": ["sansGluten"], "cuisine": "Méditerranéenne", "equipements": ["plaque", "poele"],
     "lignes": [

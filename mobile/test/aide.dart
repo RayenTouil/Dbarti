@@ -41,7 +41,7 @@ Future<Utilisateur> inscrireYasmine(Dependances d) async {
   }), isTrue);
   expect(s.enregistrerEtape(5, {
     'nbPersonnes': 1,
-    'budgetHebdoDT': 60.0,
+    'budgetHebdoDT': 90.0,
     'enseigne': depot.enseigne('carrefour'),
   }), isTrue);
   expect(s.enregistrerEtape(6, {

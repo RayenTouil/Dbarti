@@ -22,6 +22,7 @@ class Recette {
     required List<EtapeRecette> etapes,
     List<Equipement> equipements = const [],
     Map<String, dynamic> origine = const {},
+    RoleRecette role = RoleRecette.plat,
   })  : assert(lignes.isNotEmpty && etapes.isNotEmpty),
         _id = id,
         _titre = titre,
@@ -34,7 +35,8 @@ class Recette {
         _lignes = List.of(lignes),
         _etapes = List.of(etapes)..sort((a, b) => a.ordre.compareTo(b.ordre)),
         _equipements = List.unmodifiable(equipements),
-        _origine = Map.unmodifiable(origine);
+        _origine = Map.unmodifiable(origine),
+        _role = role;
 
   final String _id;
   final String _titre;
@@ -48,6 +50,7 @@ class Recette {
   final List<EtapeRecette> _etapes;
   final List<Equipement> _equipements;
   final Map<String, dynamic> _origine;
+  final RoleRecette _role;
 
   String get id => _id;
   String get titre => _titre;
@@ -60,6 +63,14 @@ class Recette {
   List<LigneIngredient> get lignes => List.unmodifiable(_lignes);
   List<EtapeRecette> get etapes => List.unmodifiable(_etapes);
   List<Equipement> get equipements => _equipements;
+  RoleRecette get role => _role;
+
+  /// Soupe assez nourrissante pour être le repas (chorba, harira, lablabi…).
+  static const kcalSoupeRepas = 450;
+
+  /// Peut être le plat d'un déjeuner ou d'un dîner (une salade ou un riz seul, non).
+  bool get estPlatPrincipal =>
+      _role == RoleRecette.plat || (_role == RoleRecette.soupe && _kcalParPortion >= kcalSoupeRepas);
 
   /// D'où vient la recette et sa photo : `source` {nom, url, licence}, `photo` {auteur, licence, page},
   /// `statut` (« verifiee » ou « a_verifier » quand un ingrédient attend la vérification de ses allergènes).
@@ -120,6 +131,8 @@ class Recette {
           for (final k in const ['source', 'photo', 'statut'])
             if (j[k] != null) k: j[k],
         },
+        // Sans rôle (recette d'avant les rôles) : un plat, comme avant.
+        role: RoleRecette.values.asNameMap()[j['role']] ?? RoleRecette.plat,
       );
 
   Map<String, dynamic> versJson() => {
@@ -134,6 +147,7 @@ class Recette {
         'lignes': [for (final l in _lignes) l.versJson()],
         'etapes': [for (final e in _etapes) e.versJson()],
         'equipements': [for (final e in _equipements) e.type.name],
+        'role': _role.name,
         ..._origine,
       };
 

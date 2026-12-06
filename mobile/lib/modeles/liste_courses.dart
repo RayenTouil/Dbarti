@@ -46,12 +46,14 @@ class ListeCourses {
     final unites = <Ingredient, String>{};
     final recettes = <Ingredient, int>{};
     for (final repas in planning.repas) {
-      final facteur = repas.portions / repas.recette.portions;
-      for (final ligne in repas.recette.lignes) {
-        final ing = ligne.ingredient;
-        quantites[ing] = (quantites[ing] ?? 0) + ligne.quantite * facteur;
-        unites[ing] = ligne.unite;
-        recettes[ing] = (recettes[ing] ?? 0) + 1;
+      for (final recette in repas.recettes) { // le plat et son accompagnement
+        final facteur = repas.portions / recette.portions;
+        for (final ligne in recette.lignes) {
+          final ing = ligne.ingredient;
+          quantites[ing] = (quantites[ing] ?? 0) + ligne.quantite * facteur;
+          unites[ing] = ligne.unite;
+          recettes[ing] = (recettes[ing] ?? 0) + 1;
+        }
       }
     }
 

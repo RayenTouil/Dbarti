@@ -49,14 +49,14 @@ class AgentIAGemini extends AgentIALocal {
               !r.contientIngredient(p.exclus) &&
               r.convientAuRegime(p.regime) &&
               !(r.aVerifier && p.allergies.isNotEmpty) &&
-              typesDe(r).isNotEmpty)
+              typesServis(r).isNotEmpty)
             r,
       ];
 
   String consigne(ProfilNutritionnel p, List<Recette> recettes, int variante) {
     final lignes = [
       for (final r in recettes)
-        '${r.id} | ${r.titre} | ${typesDe(r).map((t) => t.name).join(',')} | ${r.kcalParPortion} kcal | ${r.tempsPreparationMin} min | ${r.cuisine}',
+        '${r.id} | ${r.titre} | ${typesServis(r).map((t) => t.name).join(',')} | ${r.kcalParPortion} kcal | ${r.tempsPreparationMin} min | ${r.cuisine}',
     ];
     return '''
 Compose les repas d'une semaine (7 jours, du lundi au dimanche) pour une famille.
@@ -95,7 +95,7 @@ ${lignes.join('\n')}''';
     if (j >= jours.length) return null;
     final duJour = jours[j] as Map<String, dynamic>;
     final r = permises[duJour[prevu.type.name]];
-    if (r == null || !typesDe(r).contains(prevu.type)) return null;
+    if (r == null || !servieAuRepas(r, prevu.type)) return null;
     final autres = [for (final t in TypeRepas.values) if (t != prevu.type) duJour[t.name]];
     if (autres.contains(r.id)) return null;
     return Repas(jour: prevu.jour, type: prevu.type, portions: prevu.portions, recette: r);

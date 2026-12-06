@@ -106,8 +106,8 @@ void main() {
     expect(find.text('Passer'), findsOneWidget);
     await _appuyer(t, find.byKey(const Key('cuisine-Italienne')));
     await _appuyer(t, find.byKey(const Key('bouton-questionnaire')));
-    await _regler(t, 'curseur-budget', -8); // 100 → 60
-    expect(find.textContaining('8,571'), findsOneWidget);
+    await _regler(t, 'curseur-budget', -2); // 100 → 90
+    expect(find.textContaining('12,857'), findsOneWidget);
     await _appuyer(t, find.byKey(const Key('enseigne-carrefour')));
     await _appuyer(t, find.byKey(const Key('bouton-questionnaire')));
 
@@ -128,7 +128,7 @@ void main() {
 
     // Accueil : le plat du moment (mardi 9 h), sans calendrier
     expect(find.text('Bonjour Yasmine'), findsOneWidget);
-    expect(find.text(_n('55,830 DT')), findsOneWidget);
+    expect(find.text(_n('83,660 DT')), findsOneWidget);
     expect(d.planning.planning!.repas, hasLength(21));
     expect(d.auth.utilisateurCourant!.plannings, hasLength(1));
     await _appuyer(t, find.byKey(const Key('voir-7-jours')));
@@ -158,11 +158,11 @@ void main() {
     final d = await _yasmine(t);
     await _ouvrir(t, d);
     await _appuyer(t, find.text('Courses').last);
-    expect(find.text(_n('55,830 DT')), findsOneWidget);
-    expect(find.text('Il reste ${_n('4,170 DT')} sur 60'), findsOneWidget);
+    expect(find.text(_n('83,660 DT')), findsOneWidget);
+    expect(find.text('Il reste ${_n('6,340 DT')} sur 90'), findsOneWidget);
     await _appuyer(t, find.byKey(const Key('article-datte')));
     expect(find.text('Déjà à la maison'), findsOneWidget);
-    expect(d.courses.liste!.totalDT, closeTo(49.330, 1e-9));
+    expect(d.courses.liste!.totalDT, closeTo(77.160, 1e-9));
     await t.scrollUntilVisible(find.byKey(const Key('article-huile-olive')), 200, scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('À acheter ailleurs'), findsOneWidget);
   });
@@ -200,12 +200,12 @@ void main() {
     await _ouvrir(t, d);
     await _appuyer(t, find.text('Profil'));
     await _appuyer(t, find.byKey(const Key('modifier-5')));
-    await _regler(t, 'curseur-budget', -2); // 60 → 50
+    await _regler(t, 'curseur-budget', -2); // 90 → 80
     await _appuyer(t, find.text('Enregistrer'));
-    expect(d.planning.depassement!.ecart, closeTo(5.830, 1e-9));
+    expect(d.planning.depassement!.ecart, closeTo(3.660, 1e-9));
     await _appuyer(t, find.text('Semaine'));
     await t.scrollUntilVisible(find.byKey(const Key('depassement')), 200, scrollable: find.byType(Scrollable).first);
-    expect(find.textContaining('dépasse votre budget de 5,830'), findsOneWidget);
+    expect(find.textContaining('dépasse votre budget de 3,660'), findsOneWidget);
   });
 
   testWidgets('visiteur : lit et cherche les recettes ; le reste demande un compte', (t) async {

@@ -10,6 +10,8 @@ Chapati et dal | plat
 Gâteau de riz aux œufs à la vapeur | plat
 
 # Servis à côté d'un plat.
+Houmous | entree
+Salade de quinoa à l’avocat | entree
 Coleslaw et haricots au four | accompagnement
 Salade de pommes de terre allemande | accompagnement
 
@@ -17,3 +19,9 @@ Salade de pommes de terre allemande | accompagnement
 Assida au miel | petitDejeuner
 Bambalouni | petitDejeuner
 Porridge de riz au lait de coco et banane | petitDejeuner
+
+# Recettes de départ de l'application : salades servies avec un plat, riz à côté.
+Salade méchouia à l’aubergine | entree
+Salade grecque et pain complet | entree
+Salade de pois chiches au cumin | entree
+Riz pilaf aux oignons et au cumin | accompagnement

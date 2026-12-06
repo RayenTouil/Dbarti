@@ -73,19 +73,14 @@ class EcranSemaine extends StatelessWidget {
 
   Widget _repas(BuildContext context, Repas r) => Semantics(
         button: true,
-        label: '${r.type.libelle} : ${r.recette.titre}',
+        label: '${r.type.libelle} : ${r.titre}',
         excludeSemantics: true,
         child: InkWell(
           key: Key('repas-${r.jour.weekday}-${r.type.name}'),
           borderRadius: BorderRadius.circular(22),
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EcranRecette.duRepas(r))),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 5,
-            children: [
-              Carreau(recette: r.recette, teinte: Teinte.tour(r.type.index), hauteur: 92),
-              Text(r.recette.titre.split(RegExp(', | et ')).first, style: Textes.texte(13, fort: true, hauteur: 1.2)),
-            ],
+          child: LayoutBuilder(
+            builder: (_, c) => VignettePlat(recette: r.recette, accompagnement: r.accompagnement, largeur: c.maxWidth),
           ),
         ),
       );

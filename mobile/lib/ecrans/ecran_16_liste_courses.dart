@@ -11,7 +11,6 @@ import '../composants/formulaire.dart';
 import '../modeles/article_course.dart';
 import '../modeles/liste_courses.dart';
 import '../outils/format.dart';
-import '../outils/horloge.dart';
 import '../services/service_authentification.dart';
 import '../services/service_courses.dart';
 import '../services/service_planning.dart';
@@ -67,8 +66,7 @@ class _EcranListeCoursesState extends State<EcranListeCourses> {
                 spacing: 12,
                 children: [
                   _reste(liste.resteBudget(courses.budget), courses.budget),
-                  Text('Touchez ce que vous avez déjà. Prix de démonstration.', style: Textes.aide),
-                  if (courses.prixIndicatifs) _prixIndicatifs(liste),
+                  Text('Touchez ce que vous avez déjà.', style: Textes.aide),
                   for (final MapEntry(key: rayon, value: articles) in liste.articlesParRayon().entries)
                     _rayon(rayon, articles, courses),
                 ],
@@ -130,15 +128,6 @@ class _EcranListeCoursesState extends State<EcranListeCourses> {
         key: const Key('reste-budget'),
         style: Textes.texte(16.5, fort: true, couleur: reste >= 0 ? Couleurs.vertFonce : Couleurs.erreur),
       );
-
-  Widget _prixIndicatifs(ListeCourses liste) {
-    final jours = maintenant().difference(liste.catalogue.dateMiseAJour).inDays;
-    return Info(
-      key: const Key('prix-indicatifs'),
-      ton: TonInfo.attention,
-      child: Text('Prix indicatifs : pas de mise à jour depuis $jours jours.'),
-    );
-  }
 
   Widget _rayon(String nom, List<ArticleCourse> articles, ServiceCourses courses) => Bloc(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),

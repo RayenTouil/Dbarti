@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../composants/elements.dart';
 import '../theme/theme.dart';
 import '../theme/typographie.dart';
 
@@ -18,13 +17,6 @@ void afficherAPropos(BuildContext context) => showModalBottomSheet<void>(
           children: [
             Text('À propos de Dbarti', style: Textes.titre(25)),
             const SizedBox(height: 12),
-            const Info(
-              key: Key('mention-demonstration'),
-              ton: TonInfo.attention,
-              child: Text('Données de démonstration : les plats, les produits et les prix sont inventés. '
-                  'Ils ne correspondent pas aux vrais catalogues des magasins.'),
-            ),
-            const SizedBox(height: 14),
             Text(
               'Votre compte, votre profil et vos listes restent sur ce téléphone. '
               'Les calories sont calculées avec la formule de Mifflin-St Jeor. Dbarti ne remplace pas un avis médical.',

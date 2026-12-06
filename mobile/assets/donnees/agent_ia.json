@@ -28,22 +28,22 @@
     "aucun": {
       "petitDejeuner": ["r-porridge", "r-yaourt-avoine", "r-omelette", "r-tartine-cacahuete", "r-yaourt-avoine", "r-porridge", "r-omelette"],
       "dejeuner": ["r-curry", "r-wrap-poulet", "r-poulet-saute", "r-curry", "r-ojja", "r-nouilles-cacahuete", "r-penne-tomate"],
-      "diner": ["r-penne-thon", "r-salade-pois-chiches", "r-pizza-thon", "r-penne-thon", "r-riz-oignons", "r-mechouia", "r-riz-au-lait"]
+      "diner": ["r-penne-thon", "r-riz-pois-chiches", "r-pizza-thon", "r-ojja", "r-poulet-saute", "r-penne-thon", "r-dorade"]
     },
     "vegetarien": {
       "petitDejeuner": ["r-porridge", "r-yaourt-avoine", "r-omelette", "r-fruits-avoine", "r-porridge", "r-yaourt-avoine", "r-omelette"],
-      "dejeuner": ["r-curry", "r-ojja", "r-salade-pois-chiches", "r-penne-tomate", "r-riz-pois-chiches", "r-lentilles", "r-curry"],
-      "diner": ["r-penne-tomate", "r-riz-oignons", "r-grecque", "r-salade-pois-chiches", "r-riz-au-lait", "r-ojja", "r-riz-pois-chiches"]
+      "dejeuner": ["r-curry", "r-ojja", "r-nouilles-cacahuete", "r-penne-tomate", "r-riz-pois-chiches", "r-lentilles", "r-chili"],
+      "diner": ["r-penne-tomate", "r-riz-pois-chiches", "r-curry", "r-lentilles", "r-ojja", "r-nouilles-cacahuete", "r-curry"]
     },
     "vegane": {
       "petitDejeuner": ["r-fruits-avoine", "r-tartine-cacahuete", "r-fruits-avoine", "r-tartine-cacahuete", "r-fruits-avoine", "r-tartine-cacahuete", "r-fruits-avoine"],
-      "dejeuner": ["r-salade-pois-chiches", "r-riz-pois-chiches", "r-penne-tomate", "r-lentilles", "r-chili", "r-riz-oignons", "r-salade-pois-chiches"],
-      "diner": ["r-riz-oignons", "r-lentilles", "r-penne-tomate", "r-riz-pois-chiches", "r-mechouia", "r-salade-pois-chiches", "r-lentilles"]
+      "dejeuner": ["r-nouilles-cacahuete", "r-riz-pois-chiches", "r-penne-tomate", "r-lentilles", "r-chili", "r-nouilles-cacahuete", "r-riz-pois-chiches"],
+      "diner": ["r-lentilles", "r-penne-tomate", "r-nouilles-cacahuete", "r-riz-pois-chiches", "r-penne-tomate", "r-lentilles", "r-penne-tomate"]
     },
     "sansGluten": {
       "petitDejeuner": ["r-omelette", "r-riz-au-lait", "r-omelette", "r-riz-au-lait", "r-omelette", "r-riz-au-lait", "r-omelette"],
-      "dejeuner": ["r-curry", "r-poulet-saute", "r-ojja", "r-salade-pois-chiches", "r-riz-pois-chiches", "r-lentilles", "r-dorade"],
-      "diner": ["r-riz-oignons", "r-salade-pois-chiches", "r-ojja", "r-riz-pois-chiches", "r-lentilles", "r-mechouia", "r-riz-au-lait"]
+      "dejeuner": ["r-curry", "r-poulet-saute", "r-ojja", "r-chili", "r-riz-pois-chiches", "r-lentilles", "r-dorade"],
+      "diner": ["r-dorade", "r-ojja", "r-riz-pois-chiches", "r-poulet-saute", "r-curry", "r-ojja", "r-lentilles"]
     }
   },
   "methodes": {

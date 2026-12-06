@@ -55,7 +55,7 @@ class _EtapeFoyerBudgetState extends EtatEtape<EtapeFoyerBudget> {
           teinte: Teinte.miel,
           onChanged: (v) => setState(() => _budget = v),
         ),
-        Text('Soit environ ${formaterDT(_budget / 7)} par jour.', style: Textes.aide),
+        Text('Soit ${formaterDT(_budget / 7)} par jour.', style: Textes.aide),
         if (e['budget'] != null) MessageErreur(e['budget']!),
         Text('Magasin', style: Textes.corpsFort),
         for (final m in context.read<DepotDonnees>().enseignes)

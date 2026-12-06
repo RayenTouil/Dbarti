@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import 'accompagnement.dart';
 import '../externes/agent_ia.dart';
 import '../modeles/adaptation.dart';
 import '../modeles/catalogue.dart';
@@ -73,6 +74,7 @@ class ServicePlanning extends ChangeNotifier {
       for (final repas in menus) {
         await _rendreSur(repas, p, menus); // 10 à 17 : filtre strict et équipement
       }
+      await _completer(menus, p); // un plat léger reçoit son accompagnement
       final planning = PlanningSemaine( // 18 : créer(dateDebut, cibleKcal, 21 repas)
         dateDebut: lundiDe(maintenant()),
         cibleKcalJour: p.besoinKcal,
@@ -112,6 +114,7 @@ class ServicePlanning extends ChangeNotifier {
       for (final r in repas) {
         await _rendreSur(r, p, repas);
       }
+      await _completer(repas, p);
       for (var i = 0; i < repas.length; i++) {
         if (repas[i].recette != ancien.repas[i].recette) _platsRemplaces++;
       }
@@ -154,12 +157,40 @@ class ServicePlanning extends ChangeNotifier {
         for (final x in menus)
           if (!identical(x, repas) && memeJourQue(x, repas)) x.recette,
       };
-      final remplacante = await _premiereCompatible(repas, p, {...essayees, ...memeJour}); // 12-13
+      // D'abord un plat pas encore servi deux fois cette semaine, sinon n'importe lequel de sûr.
+      final fois = <Recette, int>{};
+      for (final x in menus) {
+        if (!identical(x, repas)) fois[x.recette] = (fois[x.recette] ?? 0) + 1;
+      }
+      final tropVus = {for (final e in fois.entries) if (e.value >= 2) e.key};
+      final remplacante = await _premiereCompatible(repas, p, {...essayees, ...memeJour, ...tropVus}) ??
+          await _premiereCompatible(repas, p, {...essayees, ...memeJour}); // 12-13
       if (remplacante == null) {
         throw ErreurPlanning('Aucune recette compatible pour le ${repas.type.libelle.toLowerCase()}. '
             'Assouplissez vos contraintes dans le profil.');
       }
       repas.changerRecette(remplacante);
+    }
+  }
+
+  /// Accompagnements et entrées que ce profil peut manger et cuisiner sans adaptation.
+  Future<List<Recette>> _accompagnementsSurs(ProfilNutritionnel p) async => _accompagnements = [
+        for (final r in _referentiel.recettes)
+          if ((r.role == RoleRecette.accompagnement || r.role == RoleRecette.entree) &&
+              r.equipementsManquants(p.equipements).isEmpty &&
+              await _verifierRecette(r, p))
+            r,
+      ];
+  List<Recette> _accompagnements = const [];
+
+  /// Ajoute un accompagnement aux plats qui ne suffisent pas pour le repas, en variant dans la semaine.
+  Future<void> _completer(List<Repas> menus, ProfilNutritionnel p) async {
+    final surs = await _accompagnementsSurs(p);
+    final pris = <Recette>{};
+    for (final r in menus) {
+      final a = choisirAccompagnement(r.recette, r.type, p.besoinKcal, surs, dejaPris: pris);
+      r.changerAccompagnement(a);
+      if (a != null) pris.add(a);
     }
   }
 
@@ -229,7 +260,10 @@ class ServicePlanning extends ChangeNotifier {
   double ecartDePrix(Repas repas, Recette recette) {
     final planning = this.planning!;
     final copie = PlanningSemaine.depuisJson(planning.versJson(), _referentiel, catalogue: planning.catalogue);
-    copie.remplacerRepas(copie.repasDe(repas.jour, repas.type), recette);
+    final r = copie.repasDe(repas.jour, repas.type);
+    copie.remplacerRepas(r, recette);
+    final p = _auth.utilisateurCourant?.profil;
+    if (p != null) r.changerAccompagnement(choisirAccompagnement(recette, r.type, p.besoinKcal, _accompagnements));
     return ((copie.coutEstime() - planning.coutEstime()) * 1000).round() / 1000;
   }
 
@@ -240,6 +274,9 @@ class ServicePlanning extends ChangeNotifier {
     final p = u.profil!;
     final planning = this.planning!;
     planning.remplacerRepas(repas, choix); // 10-11 : remplacerRepas → changerRecette
+    final pris = {for (final r in planning.repas) ?r.accompagnement};
+    repas.changerAccompagnement(
+        choisirAccompagnement(choix, repas.type, p.besoinKcal, await _accompagnementsSurs(p), dejaPris: pris));
     repas.ajouterAdaptations(await _agent.adapterRecette(choix, choix.equipementsManquants(p.equipements)));
     _calculerDepassement(planning, p); // 12-13 : coutEstime()
     await _auth.enregistrer(u);
@@ -277,11 +314,13 @@ class ServicePlanning extends ChangeNotifier {
   static double coutRepas(Repas repas, Catalogue? catalogue) {
     if (catalogue == null) return 0;
     var total = 0.0;
-    final facteur = repas.portions / repas.recette.portions;
-    for (final l in repas.recette.lignes) {
-      final produit = catalogue.rechercherProduit(l.ingredient);
-      if (produit == null) continue;
-      total += l.quantite * facteur * produit.prixDT / produit.contenu.quantite;
+    for (final recette in repas.recettes) {
+      final facteur = repas.portions / recette.portions;
+      for (final l in recette.lignes) {
+        final produit = catalogue.rechercherProduit(l.ingredient);
+        if (produit == null) continue;
+        total += l.quantite * facteur * produit.prixDT / produit.contenu.quantite;
+      }
     }
     return total;
   }

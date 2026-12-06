@@ -86,7 +86,7 @@ class _FeuilleRemplacementState extends State<FeuilleRemplacement> {
             titre: recette.titre,
             detail: '${recette.tempsPreparationMin} min · ${recette.kcalParPortion} kcal',
             selectionnee: false,
-            debut: Plat(recette: recette, teinte: Teinte.tour(i), taille: 78),
+            debut: Plat(recette: recette, teinte: Teinte.blanc, taille: 78),
             fin: Text(
               ecart == 0 ? '0,000' : formaterDT(ecart, unite: false, signe: true),
               style: Textes.texte(15, fort: true, couleur: ecart <= 0 ? Couleurs.vertFonce : Couleurs.erreur),

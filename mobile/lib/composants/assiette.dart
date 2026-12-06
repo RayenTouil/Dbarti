@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../modeles/ingredient.dart';
 import '../modeles/recette.dart';
 import '../theme/couleurs.dart';
+import '../theme/typographie.dart';
 
 /// Photos rondes prises d'au-dessus ; les autres plats sont détourés.
 const _photosRondes = {'curry', 'chili', 'ojja', 'pizza', 'sautee', 'poisson'};
@@ -126,59 +127,71 @@ class _PeintreAssiette extends CustomPainter {
   bool shouldRepaint(_PeintreAssiette old) => old.teinte != teinte;
 }
 
-/// Carreau vernis avec la photo du plat.
-class Carreau extends StatelessWidget {
-  const Carreau({super.key, required this.recette, required this.teinte, required this.hauteur});
+/// Vignette d'un plat, la même dans toutes les listes : le plat dans une assiette émaillée
+/// blanche, son nom dessous, et l'accompagnement dans une petite assiette posée contre elle.
+class VignettePlat extends StatelessWidget {
+  const VignettePlat({
+    super.key,
+    required this.recette,
+    required this.largeur,
+    this.accompagnement,
+    this.details,
+    this.marque,
+  });
+
   final Recette recette;
-  final Teinte teinte;
-  final double hauteur;
+  final Recette? accompagnement;
+  final double largeur;
+
+  /// Ligne discrète sous le nom (« 25 min · Tunisienne »).
+  final String? details;
+
+  /// Petite étiquette posée sur l'assiette (« remplacé »).
+  final Widget? marque;
 
   @override
-  Widget build(BuildContext context) => Container(
-        height: hauteur,
-        width: double.infinity,
-        padding: const EdgeInsets.all(5),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color.lerp(teinte.couleur, Colors.white, .3)!, teinte.couleur, teinte.ombre],
-            stops: const [0, .4, 1],
-          ),
-          boxShadow: const [BoxShadow(color: Color(0x662B1B13), blurRadius: 10, offset: Offset(0, 7), spreadRadius: -5)],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(17),
+  Widget build(BuildContext context) {
+    final a = accompagnement;
+    final assiette = largeur * .9;
+    return Column(
+      spacing: 6,
+      children: [
+        SizedBox(
+          width: largeur,
+          height: assiette,
           child: Stack(
-            fit: StackFit.expand,
+            clipBehavior: Clip.none,
             children: [
-              if (recette.photoUrl.isNotEmpty)
-                Image(
-                  image: imageDe(recette.photoUrl),
-                  fit: BoxFit.cover,
-                  semanticLabel: recette.titre,
-                  errorBuilder: (_, _, _) => const SizedBox(),
+              Align(alignment: Alignment.topCenter, child: Plat(recette: recette, teinte: Teinte.blanc, taille: assiette)),
+              if (a != null)
+                Positioned(
+                  right: 0,
+                  bottom: -largeur * .04,
+                  child: Plat(recette: a, teinte: Teinte.blanc, taille: largeur * .42),
                 ),
-              Align(
-                alignment: Alignment.topCenter,
-                child: FractionallySizedBox(
-                  heightFactor: .34,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Colors.white.withValues(alpha: .45), Colors.white.withValues(alpha: 0)],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              if (marque case final m?) Positioned(left: 0, bottom: 0, child: m),
             ],
           ),
         ),
-      );
+        Text(
+          recette.titre,
+          textAlign: TextAlign.center,
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
+          style: Textes.texte(largeur < 120 ? 13 : 15, fort: true, hauteur: 1.2),
+        ),
+        if (a != null)
+          Text(
+            '+ ${a.titre}',
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Textes.texte(largeur < 120 ? 12 : 13.5, couleur: Couleurs.doux, hauteur: 1.2),
+          ),
+        if (details case final d?) Text(d, textAlign: TextAlign.center, style: Textes.aide),
+      ],
+    );
+  }
 }
 
 /// La photo d'un ingrédient, en petit carré arrondi ; rien s'il n'en a pas.

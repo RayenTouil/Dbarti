@@ -10,6 +10,7 @@ import '../composants/ecran_glacure.dart';
 import '../composants/elements.dart';
 import '../composants/mouvement.dart';
 import '../modeles/planning_semaine.dart';
+import '../modeles/repas.dart';
 import '../services/service_authentification.dart';
 import '../services/service_planning.dart';
 import '../theme/couleurs.dart';
@@ -73,27 +74,24 @@ class _EcranGenerationState extends State<EcranGeneration> {
       titre: fini ? '21 repas vérifiés' : 'On remplit la semaine',
       pied: [if (fini) Bouton(key: const Key('voir-semaine'), libelle: 'Voir ma semaine', onPressed: _voir)],
       children: [
-        GridView.count(
-          crossAxisCount: 3,
-          shrinkWrap: true,
-          padding: EdgeInsets.zero,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: 1.7,
-          children: [
-            for (var i = 0; i < (p?.repas.length ?? 0); i++)
-              i < _poses ? Pose(child: _carreau(p!, i, refus.containsKey(p.repas[i]))) : const SizedBox(),
-          ],
+        LayoutBuilder(
+          builder: (_, c) {
+            final largeur = (c.maxWidth - 2 * 10) / 3;
+            return Wrap(
+              spacing: 10,
+              runSpacing: 14,
+              children: [
+                for (var i = 0; i < _poses && i < (p?.repas.length ?? 0); i++)
+                  SizedBox(
+                    width: largeur,
+                    child: Pose(child: _vignette(p!.repas[i], largeur, refus.containsKey(p.repas[i]))),
+                  ),
+              ],
+            );
+          },
         ),
         if (!fini) Center(child: Text('Chaque plat est vérifié.', style: Textes.doux)),
         if (fini) Info(child: Text(_resume(refus))),
-        if (fini && context.read<ServicePlanning>().sansIA)
-          const Info(
-            key: Key('sans-ia'),
-            ton: TonInfo.attention,
-            child: Text('Composée sans IA : le service ne répond pas. Les plats sont quand même vérifiés.'),
-          ),
       ],
     );
   }
@@ -104,15 +102,12 @@ class _EcranGenerationState extends State<EcranGeneration> {
     return '${refus.length} plat$pluriel remplacé$pluriel. ${refus.values.toSet().join('. ')}.';
   }
 
-  Widget _carreau(PlanningSemaine p, int i, bool remplace) => Stack(
-        fit: StackFit.expand,
-        children: [
-          Carreau(recette: p.repas[i].recette, teinte: Teinte.tour(i), hauteur: 66),
-          if (remplace)
-            Positioned(
-              left: 6,
-              bottom: 6,
-              child: Container(
+  Widget _vignette(Repas r, double largeur, bool remplace) => VignettePlat(
+        recette: r.recette,
+        accompagnement: r.accompagnement,
+        largeur: largeur,
+        marque: remplace
+            ? Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
                 decoration: BoxDecoration(
                   color: Couleurs.vert,
@@ -120,9 +115,8 @@ class _EcranGenerationState extends State<EcranGeneration> {
                   border: Border.all(color: Colors.white, width: 1.5),
                 ),
                 child: Text('remplacé', style: Textes.texte(11, fort: true, couleur: Colors.white)),
-              ),
-            ),
-        ],
+              )
+            : null,
       );
 
   Widget _panne() {

@@ -169,7 +169,7 @@ class _EcranQuestionnaireState extends State<EcranQuestionnaire> {
         1 => ValueListenableBuilder(
             valueListenable: _estimation,
             builder: (_, kcal, _) => Text(
-              kcal == null ? 'Vos calories se calculent ici.' : 'Besoin estimé : ${formaterEntier(kcal)} kcal par jour',
+              kcal == null ? 'Vos calories se calculent ici.' : 'Votre besoin : ${formaterEntier(kcal)} kcal par jour',
               key: const Key('calories-en-direct'),
             ),
           ),

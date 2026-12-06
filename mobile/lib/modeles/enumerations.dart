@@ -26,7 +26,7 @@ enum NiveauActivite {
 /// «énumération» Objectif
 enum Objectif {
   equilibre('Manger équilibré', 'Couvrir mes besoins, sans régime'),
-  perteDePoids('Perdre du poids', 'Déficit modéré, environ −400 kcal par jour'),
+  perteDePoids('Perdre du poids', 'Déficit modéré de 400 kcal par jour'),
   priseDeMuscle('Prendre du muscle', 'Plus de protéines à chaque repas'),
   glycemie('Équilibrer ma glycémie', 'Repas pauvres en sucres rapides');
 
@@ -96,5 +96,9 @@ enum TypeRepas {
 enum ModeAchat { magasin, livraison }
 
 /// Lit une valeur d'énumération depuis son nom JSON.
+/// Place d'une recette dans un repas. Un déjeuner ou un dîner a toujours un plat (ou une soupe
+/// copieuse) ; une entrée ou un accompagnement le complète quand il ne suffit pas.
+enum RoleRecette { plat, accompagnement, entree, soupe, dessert, petitDejeuner }
+
 T enumDepuisNom<T extends Enum>(List<T> valeurs, String nom) =>
     valeurs.firstWhere((v) => v.name == nom);

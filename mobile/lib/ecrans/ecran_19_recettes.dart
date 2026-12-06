@@ -146,7 +146,7 @@ class _EcranRecettesState extends State<EcranRecettes> {
             runSpacing: 18,
             children: [
               for (var i = 0; i < montrees.length; i++)
-                SizedBox(width: (c.maxWidth - 14) / 2, child: _tuile(montrees[i], Teinte.tour(i))),
+                SizedBox(width: (c.maxWidth - 14) / 2, child: _tuile(montrees[i], (c.maxWidth - 14) / 2)),
             ],
           ),
         ),
@@ -161,19 +161,11 @@ class _EcranRecettesState extends State<EcranRecettes> {
     );
   }
 
-  Widget _tuile(Recette r, Teinte teinte) => InkWell(
+  Widget _tuile(Recette r, double largeur) => InkWell(
         key: Key('recette-${r.id}'),
         borderRadius: BorderRadius.circular(22),
         onTap: () => Navigator.of(context)
             .push(MaterialPageRoute<void>(builder: (_) => EcranRecette(recette: r, visiteur: widget.visiteur))),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 6,
-          children: [
-            Carreau(recette: r, teinte: teinte, hauteur: 136),
-            Text(r.titre, style: Textes.texte(15.5, fort: true, hauteur: 1.2)),
-            Text('${r.tempsPreparationMin} min · ${r.cuisine}', style: Textes.aide),
-          ],
-        ),
+        child: VignettePlat(recette: r, largeur: largeur, details: '${r.tempsPreparationMin} min · ${r.cuisine}'),
       );
 }
