@@ -85,8 +85,12 @@ export async function enregistrerCatalogue(
     nbRelies: produits.filter((p) => p.ingredient !== null).length,
     sansConditionnement: produits.filter((p) => !p.conditionnement).length,
     avecPoidsFiche: produits.filter((p) => p.site?.poids).length,
+    // Valeurs de « vendu au poids » sur le site (une clé de champ Firestore ne peut pas être vide).
     venduAuPoids: Object.fromEntries(
-      [...produits.reduce((m, p) => m.set(p.site?.venduAuPoids ?? '?', (m.get(p.site?.venduAuPoids ?? '?') ?? 0) + 1), new Map<string, number>())].slice(0, 20),
+      [...produits.reduce((m, p) => {
+        const cle = (p.site?.venduAuPoids || 'vide').replace(/[.`/\[\]*~]/g, '_').slice(0, 40);
+        return m.set(cle, (m.get(cle) ?? 0) + 1);
+      }, new Map<string, number>())].slice(0, 20),
     ),
     // Pour améliorer les règles : des noms de produits alimentaires que rien ne relie encore.
     exemplesNonRelies: produits

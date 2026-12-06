@@ -41,6 +41,23 @@ export class StockageFirestore implements Stockage {
   }
 }
 
+/**
+ * Refuse ce que Firestore refuserait, pour que les tests l'attrapent avant la collecte de la nuit :
+ * un nom de champ vide, ou une valeur `undefined`.
+ */
+export function verifierPourFirestore(valeur: unknown, chemin: string): void {
+  if (valeur === undefined) throw new Error(`Valeur undefined refusée par Firestore : ${chemin}`);
+  if (valeur === null || typeof valeur !== 'object' || valeur instanceof Date) return;
+  if (Array.isArray(valeur)) {
+    valeur.forEach((v, i) => verifierPourFirestore(v, `${chemin}[${i}]`));
+    return;
+  }
+  for (const [k, v] of Object.entries(valeur)) {
+    if (k === '') throw new Error(`Nom de champ vide refusé par Firestore : ${chemin}`);
+    verifierPourFirestore(v, `${chemin}.${k}`);
+  }
+}
+
 export class StockageMemoire implements Stockage {
   readonly collections = new Map<string, Map<string, Doc>>();
   ecritures = 0;
@@ -63,6 +80,7 @@ export class StockageMemoire implements Stockage {
   async ecrire(collection: string, docs: ReadonlyArray<readonly [string, Doc]>): Promise<void> {
     const c = this.c(collection);
     for (const [id, doc] of docs) {
+      verifierPourFirestore(doc, `${collection}/${id}`);
       c.set(id, { ...c.get(id), ...doc, majLe: new Date() });
       this.ecritures++;
     }
