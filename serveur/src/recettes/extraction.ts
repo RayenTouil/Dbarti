@@ -1,5 +1,6 @@
 // Transforme le texte d'une recette trouvée (Wikibooks, page web) en recette Dbarti.
 // Claude lit et traduit ; le code décide : allergènes, régimes, calories et statut.
+import { roleDe } from '../commun/role.js';
 import * as z from 'zod/v4';
 
 import { allergenesDuNom, identifiant, kcalParPortion, regimesCompatibles } from '../commun/regles.js';
@@ -125,6 +126,7 @@ export function construireRecette(
       equipements: e.equipements.length > 0 ? e.equipements : ['plaque'],
       source,
       statut: aVerifier ? 'a_verifier' : 'verifiee',
+      role: roleDe(e.titre, e.typesRepas, kcal),
     },
   };
 }

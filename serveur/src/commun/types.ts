@@ -82,6 +82,8 @@ export interface Recette {
   source?: { nom: string; url: string; licence?: string };
   photo?: { auteur?: string; licence: string; page: string };
   statut: 'verifiee' | 'a_verifier';
+  /** Place dans un repas : un déjeuner ou un dîner a toujours un `plat`. */
+  role?: import('./role.js').RoleRecette;
 }
 
 /** Produit d'une enseigne, tel que collecté. */

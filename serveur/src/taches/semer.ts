@@ -4,6 +4,7 @@
 //   npm run semer
 import { readdirSync, readFileSync } from 'node:fs';
 
+import { lireExceptionsDeRole, roleDe } from '../commun/role.js';
 import { lireIngredients, lireRecettes } from '../recettes/monde.js';
 import { exiger, stockage } from './commun.js';
 
@@ -14,8 +15,9 @@ const json = (nom: string) => JSON.parse(readFileSync(new URL(nom, app), 'utf8')
 
 const ingredients = lireIngredients(readFileSync(new URL('ingredients.txt', monde), 'utf8'));
 const parId = new Map(ingredients.map((i) => [i.id, i]));
+const roles = lireExceptionsDeRole(readFileSync(new URL('roles.txt', monde), 'utf8'));
 const recettes = readdirSync(monde).filter((f) => f.startsWith('recettes-')).flatMap((f) => {
-  const { recettes, erreurs } = lireRecettes(readFileSync(new URL(f, monde), 'utf8'), parId);
+  const { recettes, erreurs } = lireRecettes(readFileSync(new URL(f, monde), 'utf8'), parId, roles);
   if (erreurs.length) throw new Error(`${f} :\n${erreurs.join('\n')}`);
   return recettes;
 });
@@ -29,6 +31,7 @@ const depart = json('recettes.json') as Array<Record<string, unknown> & { id: st
 await s.ecrire('recettes', depart.map((r) => [r.id, {
   ...r,
   typesRepas: savoir.typesDeRepas[r.id] ?? ['dejeuner', 'diner'],
+  role: roleDe(String(r.titre), savoir.typesDeRepas[r.id] ?? ['dejeuner', 'diner'], Number(r.kcalParPortion), roles),
   ...(savoir.methodes[r.id] ? { methodes: savoir.methodes[r.id] } : {}),
   ...(savoir.ingredientsLocaux[r.id] ? { ingredientLocal: savoir.ingredientsLocaux[r.id] } : {}),
   source: { nom: 'Équipe Dbarti', url: `dbarti:${r.id}` },

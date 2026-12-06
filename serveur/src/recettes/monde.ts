@@ -10,6 +10,7 @@
 //   ingrédient quantité unité, ingrédient quantité unité, …      (unités : g, ml, p = pièce, pot)
 //   Étape. {minutes du minuteur} | Étape. | …
 //   cuisine : IT FR ME OR IN AS MX AM ; repas : pd dj di ; appareils : pl ca po fo mo mx rc fa cm
+import { roleDe, type RoleRecette } from '../commun/role.js';
 import { allergenesDuNom, identifiant, kcalParPortion, regimesCompatibles } from '../commun/regles.js';
 import { ALLERGENES, type Allergene, type Categorie, type Equipement, type Ingredient, type Recette, type TypeRepas, type Unite } from '../commun/types.js';
 
@@ -56,13 +57,17 @@ export interface RecetteMonde extends Recette {
   nomPhoto: string;
 }
 
-export function lireRecettes(texte: string, ingredients: ReadonlyMap<string, Ingredient>): { recettes: RecetteMonde[]; erreurs: string[] } {
+export function lireRecettes(
+  texte: string,
+  ingredients: ReadonlyMap<string, Ingredient>,
+  roles: ReadonlyMap<string, RoleRecette> = new Map(),
+): { recettes: RecetteMonde[]; erreurs: string[] } {
   const recettes: RecetteMonde[] = [];
   const erreurs: string[] = [];
   const sansCommentaires = texte.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');
   for (const bloc of sansCommentaires.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean)) {
     try {
-      recettes.push(lireRecette(bloc, ingredients));
+      recettes.push(lireRecette(bloc, ingredients, roles));
     } catch (e) {
       erreurs.push(`${bloc.split('\n')[0]} : ${(e as Error).message}`);
     }
@@ -70,7 +75,7 @@ export function lireRecettes(texte: string, ingredients: ReadonlyMap<string, Ing
   return { recettes, erreurs };
 }
 
-function lireRecette(bloc: string, ingredients: ReadonlyMap<string, Ingredient>): RecetteMonde {
+function lireRecette(bloc: string, ingredients: ReadonlyMap<string, Ingredient>, roles: ReadonlyMap<string, RoleRecette>): RecetteMonde {
   const [entete, lignesTexte, etapesTexte] = bloc.split('\n').map((l) => l.trim());
   if (!entete || !lignesTexte || !etapesTexte) throw new Error('il faut 3 lignes');
   const [titre, cuisine, repas, minutes, portions, appareils, pays, nomPhoto] = champs(entete);
@@ -99,5 +104,6 @@ function lireRecette(bloc: string, ingredients: ReadonlyMap<string, Ingredient>)
     source: { nom: 'Équipe Dbarti, recettes du monde', url: `dbarti:monde:${id}` },
     statut: lignes.some((l) => ingredients.get(l.ingredient)!.aVerifier) ? 'a_verifier' : 'verifiee',
     pays: pays ?? '', nomPhoto: nomPhoto ?? titre,
+    role: roleDe(titre, types as TypeRepas[], kcal, roles),
   };
 }

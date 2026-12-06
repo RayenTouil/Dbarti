@@ -1,0 +1,19 @@
+# Rôle d’une recette quand les règles se trompent : « Titre exact | rôle ».
+# Rôles : plat, accompagnement, entree, soupe, dessert, petitDejeuner.
+# Un déjeuner ou un dîner a toujours un plat ; entrées et accompagnements le complètent.
+
+# Plats complets malgré un mot de salade, de pain ou de soupe dans le titre.
+Kimchi jjigae simplifié | plat
+Salade César au poulet | plat
+Salade niçoise | plat
+Chapati et dal | plat
+Gâteau de riz aux œufs à la vapeur | plat
+
+# Servis à côté d'un plat.
+Coleslaw et haricots au four | accompagnement
+Salade de pommes de terre allemande | accompagnement
+
+# Petits-déjeuners tunisiens et du matin, pas des desserts.
+Assida au miel | petitDejeuner
+Bambalouni | petitDejeuner
+Porridge de riz au lait de coco et banane | petitDejeuner
