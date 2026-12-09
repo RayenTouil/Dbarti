@@ -9,9 +9,10 @@
       {"ingredient": "datte", "quantite": 40, "unite": "g"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Versez le lait et les flocons d’avoine dans une casserole."},
-      {"ordre": 2, "instruction": "Faites cuire à feu doux en remuant, jusqu’à ce que le porridge épaississe.", "dureeMinuteur": 5},
-      {"ordre": 3, "instruction": "Coupez les dattes en morceaux et ajoutez-les avant de servir."}
+      {"ordre": 1, "instruction": "Préparation : dénoyautez les dattes (40 g, environ 5) en les fendant sur la longueur, puis coupez-les en petits morceaux. Mesurez 60 g de flocons d’avoine et 250 ml de lait."},
+      {"ordre": 2, "instruction": "Versez le lait et les flocons d’avoine dans une petite casserole, à froid : l’avoine gonfle mieux en chauffant avec le lait. Ajoutez une pincée de sel si vous aimez."},
+      {"ordre": 3, "instruction": "Faites cuire à feu doux en remuant souvent avec une cuillère en bois, en raclant le fond pour que rien n’attache. Le porridge est prêt quand il nappe la cuillère et que les flocons sont tendres.", "dureeMinuteur": 5},
+      {"ordre": 4, "instruction": "Hors du feu, ajoutez la moitié des dattes et mélangez : elles fondent un peu et sucrent le porridge. Versez dans un bol et posez le reste des dattes dessus. Trop épais ? Ajoutez un trait de lait."}
     ]
   },
   {
@@ -24,8 +25,10 @@
       {"ingredient": "datte", "quantite": 30, "unite": "g"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Versez le yaourt dans un bol."},
-      {"ordre": 2, "instruction": "Ajoutez les flocons d’avoine et les dattes coupées en morceaux."}
+      {"ordre": 1, "instruction": "Préparation : dénoyautez les dattes (30 g, soit 3 à 4 dattes) et coupez-les en petits dés. Pesez 40 g de flocons d’avoine. Sortez le yaourt du réfrigérateur."},
+      {"ordre": 2, "instruction": "Versez le yaourt nature dans un bol et lissez-le à la cuillère quelques secondes : il devient plus crémeux et se mélange mieux aux flocons."},
+      {"ordre": 3, "instruction": "Ajoutez les flocons d’avoine et mélangez. Pour des flocons plus tendres, laissez reposer 5 minutes : ils absorbent un peu de yaourt et perdent leur côté sec."},
+      {"ordre": 4, "instruction": "Parsemez les dés de dattes sur le dessus juste avant de manger, pour qu’ils restent moelleux. Astuce : préparé la veille et gardé au frais, le bol est prêt au réveil."}
     ]
   },
   {
@@ -39,9 +42,11 @@
       {"ingredient": "huile-olive", "quantite": 5, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Coupez le poivron et l’oignon en petits dés."},
-      {"ordre": 2, "instruction": "Faites-les revenir dans la poêle avec l’huile d’olive.", "dureeMinuteur": 5},
-      {"ordre": 3, "instruction": "Battez les œufs, versez-les sur les légumes et laissez prendre à feu doux.", "dureeMinuteur": 3}
+      {"ordre": 1, "instruction": "Préparation : lavez le poivron, retirez la queue, les graines et les côtes blanches, puis coupez-en 60 g en petits dés de 5 mm. Pelez l’oignon et ciselez-en 30 g finement."},
+      {"ordre": 2, "instruction": "Faites chauffer l’huile d’olive dans la poêle à feu moyen, puis faites revenir le poivron et l’oignon en remuant : ils sont prêts quand l’oignon devient translucide et le poivron tendre.", "dureeMinuteur": 5},
+      {"ordre": 3, "instruction": "Pendant ce temps, cassez les 2 œufs dans un bol, ajoutez une pincée de sel et de poivre, puis battez à la fourchette jusqu’à ce que blancs et jaunes soient bien mélangés."},
+      {"ordre": 4, "instruction": "Baissez à feu doux, versez les œufs sur les légumes et laissez cuire sans remuer. Ramenez les bords vers le centre avec une spatule : l’omelette est prête quand le dessus est encore un peu brillant.", "dureeMinuteur": 3},
+      {"ordre": 5, "instruction": "Pliez l’omelette en deux avec la spatule et faites-la glisser dans l’assiette. Servez aussitôt : c’est dans les premières minutes qu’elle est la plus moelleuse."}
     ]
   },
   {
@@ -54,8 +59,10 @@
       {"ingredient": "banane", "quantite": 1, "unite": "pièce"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Tartinez le pain avec le beurre de cacahuète."},
-      {"ordre": 2, "instruction": "Ajoutez la banane coupée en rondelles."}
+      {"ordre": 1, "instruction": "Préparation : coupez 80 g de pain complet en deux tranches épaisses d’environ 1,5 cm. Pelez la banane. Si le beurre de cacahuète est dur, remuez-le d’abord dans son pot."},
+      {"ordre": 2, "instruction": "Étalez 30 g de beurre de cacahuète (2 cuillères à soupe) sur les tranches de pain, jusqu’aux bords, avec le dos d’une cuillère ou un couteau à bout rond."},
+      {"ordre": 3, "instruction": "Coupez la banane en rondelles de 5 mm et posez-les en rangs serrés sur le beurre de cacahuète : il les tient en place quand on croque."},
+      {"ordre": 4, "instruction": "Mangez tout de suite : la banane noircit à l’air au bout d’un quart d’heure. Coupez chaque tartine en deux pour la manger plus facilement."}
     ]
   },
   {
@@ -69,8 +76,10 @@
       {"ingredient": "datte", "quantite": 30, "unite": "g"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Coupez la banane, l’orange et les dattes en morceaux."},
-      {"ordre": 2, "instruction": "Mélangez les fruits avec les flocons d’avoine dans un bol."}
+      {"ordre": 1, "instruction": "Préparation : pelez l’orange à vif avec un couteau (retirez la peau et toute la partie blanche), puis coupez-la en quartiers au-dessus du bol pour garder le jus."},
+      {"ordre": 2, "instruction": "Pelez la banane et coupez-la en rondelles de 1 cm. Dénoyautez les dattes (30 g) et coupez-les en quatre dans la longueur."},
+      {"ordre": 3, "instruction": "Versez 50 g de flocons d’avoine dans le bol, sur le jus d’orange : ils l’absorbent et s’attendrissent. Laissez reposer 2 à 3 minutes."},
+      {"ordre": 4, "instruction": "Ajoutez la banane, l’orange et les dattes, mélangez délicatement pour ne pas écraser les fruits, puis mangez aussitôt : la banane brunit vite."}
     ]
   },
   {
@@ -88,12 +97,14 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites cuire le riz dans une casserole d’eau salée.", "dureeMinuteur": 12},
-      {"ordre": 2, "instruction": "Émincez l’oignon et faites-le dorer dans la poêle avec l’huile d’olive.", "dureeMinuteur": 5},
-      {"ordre": 3, "instruction": "Ajoutez le cumin et les pois chiches égouttés, puis remuez 2 minutes."},
-      {"ordre": 4, "instruction": "Mixez les tomates, puis versez-les dans la poêle avec les oignons.", "dureeMinuteur": 10},
-      {"ordre": 5, "instruction": "Hors du feu, ajoutez le yaourt nature et mélangez doucement."},
-      {"ordre": 6, "instruction": "Servez le curry avec le riz."}
+      {"ordre": 1, "instruction": "Préparation : pelez l’oignon (80 g) et émincez-le finement. Rincez les pois chiches sous l’eau froide et égouttez-les. Lavez les tomates (120 g) et coupez-les en quartiers. Rincez le riz jusqu’à ce que l’eau soit claire."},
+      {"ordre": 2, "instruction": "Portez une casserole d’eau salée à ébullition, versez le riz et faites-le cuire à feu moyen, sans couvrir. Goûtez un grain : il doit être tendre mais encore entier. Égouttez.", "dureeMinuteur": 12},
+      {"ordre": 3, "instruction": "Pendant la cuisson du riz, faites chauffer l’huile d’olive dans la poêle à feu moyen et faites dorer l’oignon en remuant de temps en temps, jusqu’à ce qu’il soit blond et fondant.", "dureeMinuteur": 5},
+      {"ordre": 4, "instruction": "Ajoutez le cumin et faites-le revenir 30 secondes à feu moyen pour libérer son parfum, puis ajoutez les pois chiches et remuez 2 minutes pour qu’ils s’enrobent d’épices.", "dureeMinuteur": 2},
+      {"ordre": 5, "instruction": "Mixez les tomates en une purée lisse (30 secondes), puis versez-la dans la poêle avec les oignons et les pois chiches, et mélangez."},
+      {"ordre": 6, "instruction": "Laissez mijoter à feu doux, à découvert, en remuant de temps en temps : la sauce est prête quand elle a épaissi et que l’huile commence à perler sur les bords.", "dureeMinuteur": 10},
+      {"ordre": 7, "instruction": "Hors du feu, attendez 1 minute puis ajoutez le yaourt en remuant doucement : versé sur le feu, il tranche et fait de petits grains. Goûtez et salez."},
+      {"ordre": 8, "instruction": "Servez le curry bien chaud avec le riz à côté. Les restes se gardent 2 jours au réfrigérateur, dans une boîte fermée."}
     ]
   },
   {
@@ -108,10 +119,12 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites cuire les penne dans une grande casserole d’eau salée.", "dureeMinuteur": 11},
-      {"ordre": 2, "instruction": "Faites revenir l’oignon émincé dans la poêle avec l’huile d’olive.", "dureeMinuteur": 4},
-      {"ordre": 3, "instruction": "Ajoutez les tomates coupées en dés et laissez compoter.", "dureeMinuteur": 6},
-      {"ordre": 4, "instruction": "Égouttez le thon, ajoutez-le à la sauce, puis mélangez avec les penne."}
+      {"ordre": 1, "instruction": "Préparation : pelez et émincez l’oignon (50 g). Coupez les tomates (120 g) en petits dés en gardant leur jus. Ouvrez la boîte de thon et égouttez-le dans une passoire."},
+      {"ordre": 2, "instruction": "Portez une grande casserole d’eau à ébullition, salez (1 cuillère à café par litre), versez les penne et faites-les cuire à feu vif en remuant la première minute pour qu’elles ne collent pas.", "dureeMinuteur": 11},
+      {"ordre": 3, "instruction": "Pendant ce temps, faites chauffer l’huile d’olive dans la poêle à feu moyen et faites revenir l’oignon jusqu’à ce qu’il soit translucide, sans le laisser brunir.", "dureeMinuteur": 4},
+      {"ordre": 4, "instruction": "Ajoutez les tomates et une pincée de sel, puis laissez mijoter à feu doux : la sauce est prête quand les tomates se défont et que le jus a réduit de moitié.", "dureeMinuteur": 6},
+      {"ordre": 5, "instruction": "Émiettez le thon à la fourchette dans la sauce et réchauffez 1 minute. Égouttez les penne en gardant une louche d’eau de cuisson."},
+      {"ordre": 6, "instruction": "Versez les penne dans la poêle et mélangez ; si c’est sec, ajoutez un peu d’eau de cuisson : son amidon lie la sauce. Servez tout de suite."}
     ]
   },
   {
@@ -127,10 +140,11 @@
       {"ingredient": "huile-olive", "quantite": 5, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Coupez le poulet en lanières et saupoudrez-le de cumin."},
-      {"ordre": 2, "instruction": "Faites dorer le poulet dans la poêle avec l’huile d’olive.", "dureeMinuteur": 8},
-      {"ordre": 3, "instruction": "Coupez le concombre et la tomate en bâtonnets."},
-      {"ordre": 4, "instruction": "Garnissez les tortillas de poulet et de crudités, puis roulez-les."}
+      {"ordre": 1, "instruction": "Préparation : coupez le blanc de poulet (150 g) en lanières de 1 cm, sur une planche réservée à la viande crue. Saupoudrez-les de cumin et d’une pincée de sel, puis mélangez."},
+      {"ordre": 2, "instruction": "Lavez le concombre et la tomate. Coupez le concombre en bâtonnets fins de la longueur d’un doigt et la tomate (50 g) en lamelles. Lavez la planche et le couteau qui ont touché le poulet cru."},
+      {"ordre": 3, "instruction": "Faites chauffer l’huile d’olive dans la poêle à feu vif, puis faites dorer les lanières de poulet en les retournant à mi-cuisson. Coupez la plus grosse : l’intérieur doit être blanc, sans rose.", "dureeMinuteur": 8},
+      {"ordre": 4, "instruction": "Retirez le poulet, baissez à feu doux et faites chauffer les tortillas 30 secondes de chaque côté dans la poêle : elles deviennent souples et ne cassent pas quand on les roule.", "dureeMinuteur": 1},
+      {"ordre": 5, "instruction": "Garnissez chaque tortilla d’une bande de poulet et de crudités sur le tiers du bas, rabattez les côtés, puis roulez bien serré. Coupez en deux en biais pour servir."}
     ]
   },
   {
@@ -146,9 +160,10 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Rincez et égouttez les pois chiches."},
-      {"ordre": 2, "instruction": "Coupez le concombre, la tomate et l’oignon en petits dés."},
-      {"ordre": 3, "instruction": "Mélangez le tout avec l’huile d’olive et le cumin."}
+      {"ordre": 1, "instruction": "Préparation : versez les pois chiches dans une passoire, rincez-les sous l’eau froide jusqu’à ce que la mousse disparaisse, puis laissez-les égoutter."},
+      {"ordre": 2, "instruction": "Lavez le concombre et la tomate (80 g). Coupez-les en dés de la taille d’un pois chiche, pour avoir un peu de tout dans chaque bouchée. Pelez l’oignon (40 g) et hachez-le finement."},
+      {"ordre": 3, "instruction": "Dans le saladier, mélangez l’huile d’olive, le cumin, une pincée de sel et une cuillère à soupe d’eau froide : c’est la sauce, elle enrobe mieux ainsi les pois chiches."},
+      {"ordre": 4, "instruction": "Ajoutez les pois chiches, le concombre, la tomate et l’oignon, puis mélangez. Laissez reposer 10 minutes avant de servir : les pois chiches prennent le goût du cumin."}
     ]
   },
   {
@@ -164,10 +179,11 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites cuire le riz dans une casserole d’eau salée.", "dureeMinuteur": 12},
-      {"ordre": 2, "instruction": "Coupez le poulet, le poivron et l’oignon en lanières."},
-      {"ordre": 3, "instruction": "Faites sauter le poulet à feu vif dans la poêle avec l’huile d’olive.", "dureeMinuteur": 6},
-      {"ordre": 4, "instruction": "Ajoutez les légumes et le cumin, puis servez avec le riz.", "dureeMinuteur": 5}
+      {"ordre": 1, "instruction": "Préparation : rincez le riz (80 g) jusqu’à ce que l’eau soit claire. Coupez le poulet (150 g) en lanières de 1 cm. Épépinez le poivron et coupez-le en lanières, puis émincez l’oignon."},
+      {"ordre": 2, "instruction": "Portez une casserole d’eau salée à ébullition et faites-y cuire le riz à feu moyen. Goûtez : il est prêt quand le grain est tendre au cœur. Égouttez et couvrez pour le garder chaud.", "dureeMinuteur": 12},
+      {"ordre": 3, "instruction": "Faites chauffer l’huile d’olive dans la poêle à feu vif, puis faites sauter le poulet en une seule couche, sans trop remuer, pour qu’il dore au lieu de bouillir.", "dureeMinuteur": 6},
+      {"ordre": 4, "instruction": "Ajoutez le poivron, l’oignon et le cumin, puis faites sauter à feu vif en remuant : les légumes doivent rester un peu croquants et le poulet ne plus être rose au cœur.", "dureeMinuteur": 5},
+      {"ordre": 5, "instruction": "Goûtez, salez, puis servez le poulet et ses légumes sur le riz, en versant le jus de la poêle par-dessus."}
     ]
   },
   {
@@ -183,9 +199,11 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites revenir l’oignon et le poivron dans la poêle avec l’huile d’olive.", "dureeMinuteur": 5},
-      {"ordre": 2, "instruction": "Ajoutez les tomates en dés et le cumin, puis laissez mijoter.", "dureeMinuteur": 10},
-      {"ordre": 3, "instruction": "Cassez les œufs dans la sauce et laissez-les prendre à couvert.", "dureeMinuteur": 4}
+      {"ordre": 1, "instruction": "Préparation : épépinez le poivron (100 g) et coupez-le en fines lanières. Émincez l’oignon (40 g). Coupez les tomates (150 g) en petits dés, avec leur jus."},
+      {"ordre": 2, "instruction": "Faites chauffer l’huile d’olive dans la poêle à feu moyen, puis faites revenir l’oignon et le poivron en remuant, jusqu’à ce que le poivron soit tendre.", "dureeMinuteur": 5},
+      {"ordre": 3, "instruction": "Ajoutez les tomates, le cumin, une pincée de sel et un demi-verre d’eau. Laissez mijoter à feu doux : la sauce est prête quand une cuillère y trace un sillon qui ne se referme pas.", "dureeMinuteur": 10},
+      {"ordre": 4, "instruction": "Creusez deux puits dans la sauce, cassez un œuf dans chacun, couvrez et laissez cuire à feu doux : le blanc doit être pris et le jaune encore coulant.", "dureeMinuteur": 4},
+      {"ordre": 5, "instruction": "Servez l’ojja dans la poêle, avec du pain pour saucer. Si vous aimez les jaunes bien pris, gardez le couvercle 2 minutes de plus avant de servir."}
     ]
   },
   {
@@ -200,9 +218,11 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites cuire les penne dans une grande casserole d’eau salée.", "dureeMinuteur": 11},
-      {"ordre": 2, "instruction": "Faites revenir l’oignon dans la poêle, ajoutez les tomates et le cumin.", "dureeMinuteur": 8},
-      {"ordre": 3, "instruction": "Mélangez la sauce avec les penne égouttées."}
+      {"ordre": 1, "instruction": "Préparation : pelez l’oignon (40 g) et ciselez-le finement. Coupez les tomates (100 g) en petits dés en gardant leur jus. Remplissez une grande casserole d’eau."},
+      {"ordre": 2, "instruction": "Portez l’eau à ébullition, salez, versez les penne et faites-les cuire à feu vif en remuant au début. Goûtez 1 minute avant la fin : elles doivent être tendres mais fermes sous la dent.", "dureeMinuteur": 11},
+      {"ordre": 3, "instruction": "Pendant ce temps, faites revenir l’oignon dans la poêle avec l’huile d’olive à feu moyen, jusqu’à ce qu’il soit translucide.", "dureeMinuteur": 4},
+      {"ordre": 4, "instruction": "Ajoutez les tomates, le cumin et une pincée de sel, puis laissez mijoter à feu doux jusqu’à ce que les tomates fondent en sauce.", "dureeMinuteur": 6},
+      {"ordre": 5, "instruction": "Égouttez les penne en gardant un peu d’eau de cuisson, versez-les dans la poêle et mélangez 1 minute : la sauce doit enrober chaque penne. Ajoutez un peu d’eau de cuisson si c’est sec."}
     ]
   },
   {
@@ -216,9 +236,11 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites dorer l’oignon émincé dans la casserole avec l’huile d’olive.", "dureeMinuteur": 5},
-      {"ordre": 2, "instruction": "Ajoutez le riz et le cumin, remuez, puis couvrez d’eau.", "dureeMinuteur": 15},
-      {"ordre": 3, "instruction": "Laissez reposer à couvert avant de servir."}
+      {"ordre": 1, "instruction": "Préparation : rincez le riz (90 g) dans une passoire sous l’eau froide jusqu’à ce que l’eau soit claire. Pelez l’oignon (80 g) et émincez-le finement. Mesurez deux fois le volume du riz en eau."},
+      {"ordre": 2, "instruction": "Faites chauffer l’huile d’olive dans la casserole à feu moyen et faites dorer l’oignon en remuant, jusqu’à ce qu’il soit doré et fondant.", "dureeMinuteur": 5},
+      {"ordre": 3, "instruction": "Ajoutez le riz égoutté et le cumin, remuez 1 minute : les grains deviennent nacrés, c’est ce qui les garde bien séparés. Versez l’eau, salez et portez à ébullition."},
+      {"ordre": 4, "instruction": "Couvrez et laissez cuire à feu doux sans soulever le couvercle : le riz est prêt quand l’eau est absorbée et que de petits trous apparaissent à la surface.", "dureeMinuteur": 15},
+      {"ordre": 5, "instruction": "Hors du feu, laissez reposer 5 minutes à couvert, puis égrainez le riz à la fourchette avant de servir : il sera léger et ne collera pas."}
     ]
   },
   {
@@ -231,9 +253,11 @@
       {"ingredient": "datte", "quantite": 40, "unite": "g"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Portez le lait à frémissement dans une casserole."},
-      {"ordre": 2, "instruction": "Ajoutez le riz et laissez cuire à feu doux en remuant souvent.", "dureeMinuteur": 25},
-      {"ordre": 3, "instruction": "Servez avec les dattes coupées en morceaux."}
+      {"ordre": 1, "instruction": "Préparation : rincez le riz (60 g) rapidement sous l’eau froide. Dénoyautez les dattes (40 g) et coupez-les en petits morceaux. Mesurez 250 ml de lait."},
+      {"ordre": 2, "instruction": "Versez le lait dans la casserole et portez-le à frémissement à feu moyen, en surveillant : il monte d’un coup quand il commence à bouillir."},
+      {"ordre": 3, "instruction": "Ajoutez le riz, baissez à feu doux et laissez cuire en remuant souvent, surtout vers la fin, pour qu’il n’attache pas : il est prêt quand les grains sont fondants et le lait crémeux.", "dureeMinuteur": 25},
+      {"ordre": 4, "instruction": "Hors du feu, ajoutez la moitié des dattes : elles sucrent le riz en fondant. Il épaissit encore en refroidissant ; si c’est trop épais, ajoutez un peu de lait."},
+      {"ordre": 5, "instruction": "Servez tiède ou froid, avec le reste des dattes sur le dessus. Il se garde 2 jours au réfrigérateur, couvert d’un film ou dans une boîte."}
     ]
   },
   {
@@ -248,9 +272,12 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites dorer l’oignon dans la casserole avec l’huile d’olive.", "dureeMinuteur": 5},
-      {"ordre": 2, "instruction": "Ajoutez le riz, le cumin et deux fois son volume d’eau.", "dureeMinuteur": 15},
-      {"ordre": 3, "instruction": "Incorporez les pois chiches égouttés et réchauffez 2 minutes."}
+      {"ordre": 1, "instruction": "Préparation : rincez le riz (80 g) jusqu’à ce que l’eau soit claire. Rincez et égouttez les pois chiches (150 g). Pelez l’oignon (60 g) et émincez-le."},
+      {"ordre": 2, "instruction": "Faites dorer l’oignon dans la casserole avec l’huile d’olive à feu moyen, en remuant, jusqu’à ce qu’il soit blond.", "dureeMinuteur": 5},
+      {"ordre": 3, "instruction": "Ajoutez le riz et le cumin, remuez 1 minute pour bien les enrober d’huile, puis versez deux fois le volume du riz en eau et une pincée de sel. Portez à ébullition."},
+      {"ordre": 4, "instruction": "Couvrez et laissez cuire à feu doux, sans soulever le couvercle, jusqu’à ce que l’eau soit absorbée et que le grain soit tendre.", "dureeMinuteur": 15},
+      {"ordre": 5, "instruction": "Incorporez les pois chiches à la fourchette, couvrez et laissez cuire encore à feu doux pour les réchauffer sans écraser le riz.", "dureeMinuteur": 2},
+      {"ordre": 6, "instruction": "Goûtez, salez si besoin et servez. Astuce : un filet d’huile d’olive crue au moment de servir réveille le parfum du cumin."}
     ]
   },
   {
@@ -264,9 +291,11 @@
       {"ingredient": "fromage-rape", "quantite": 50, "unite": "g"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Préchauffez le four à 220 °C."},
-      {"ordre": 2, "instruction": "Étalez la pâte, garnissez-la de tomates, de thon et de fromage."},
-      {"ordre": 3, "instruction": "Faites cuire au four.", "dureeMinuteur": 15}
+      {"ordre": 1, "instruction": "Préparation : préchauffez le four à 220 °C. Coupez les tomates (100 g) en fines rondelles et posez-les sur du papier absorbant. Égouttez le thon et émiettez-le à la fourchette."},
+      {"ordre": 2, "instruction": "Étalez la pâte à pizza sur une plaque couverte de papier cuisson, sur 3 à 4 mm d’épaisseur, en gardant un bord un peu plus épais pour la croûte."},
+      {"ordre": 3, "instruction": "Répartissez les rondelles de tomate, puis le thon, en laissant 1 cm libre sur le bord. Parsemez de fromage râpé et d’une pincée de sel."},
+      {"ordre": 4, "instruction": "Faites cuire la pizza au four, sur la grille du milieu : elle est prête quand le bord est doré, le fromage fondu et bouillonnant, et le dessous croustillant.", "dureeMinuteur": 15},
+      {"ordre": 5, "instruction": "Laissez reposer 2 minutes sur une planche avant de couper en parts : le fromage se tient et ne glisse plus quand on coupe."}
     ]
   },
   {
@@ -281,9 +310,11 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites cuire les nouilles dans l’eau bouillante.", "dureeMinuteur": 4},
-      {"ordre": 2, "instruction": "Faites sauter le poivron et l’oignon dans la poêle.", "dureeMinuteur": 5},
-      {"ordre": 3, "instruction": "Ajoutez les nouilles et le beurre de cacahuète délayé dans un peu d’eau."}
+      {"ordre": 1, "instruction": "Préparation : épépinez le poivron (80 g) et coupez-le en lanières fines. Émincez l’oignon (40 g). Dans un bol, délayez le beurre de cacahuète avec 3 cuillères à soupe d’eau chaude jusqu’à une sauce lisse."},
+      {"ordre": 2, "instruction": "Portez une casserole d’eau à ébullition et faites cuire les nouilles à feu vif, en les séparant à la fourchette. Égouttez-les et passez-les sous l’eau froide pour qu’elles ne collent pas.", "dureeMinuteur": 4},
+      {"ordre": 3, "instruction": "Faites chauffer l’huile d’olive dans la poêle à feu vif et faites sauter le poivron et l’oignon en remuant sans arrêt : ils doivent rester un peu croquants.", "dureeMinuteur": 5},
+      {"ordre": 4, "instruction": "Ajoutez les nouilles et la sauce cacahuète, puis faites sauter à feu moyen en mélangeant avec deux spatules, jusqu’à ce que chaque nouille soit enrobée et chaude.", "dureeMinuteur": 2},
+      {"ordre": 5, "instruction": "Goûtez, salez si besoin et servez aussitôt. Si la sauce épaissit trop dans la poêle, détendez-la avec une cuillère d’eau chaude."}
     ]
   },
   {
@@ -297,9 +328,11 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites griller l’aubergine, le poivron et la tomate dans la poêle.", "dureeMinuteur": 12},
-      {"ordre": 2, "instruction": "Pelez les légumes, puis hachez-les finement."},
-      {"ordre": 3, "instruction": "Assaisonnez avec l’huile d’olive."}
+      {"ordre": 1, "instruction": "Préparation : lavez et séchez l’aubergine (200 g), le poivron (100 g) et la tomate (100 g). Piquez l’aubergine de quelques coups de fourchette pour qu’elle n’éclate pas."},
+      {"ordre": 2, "instruction": "Faites griller les légumes entiers dans la poêle sèche à feu moyen, en les tournant souvent : la peau doit noircir partout et la chair devenir molle. Retirez la tomate dès qu’elle se fend.", "dureeMinuteur": 12},
+      {"ordre": 3, "instruction": "Mettez les légumes chauds dans un bol couvert d’une assiette pendant 5 minutes : la vapeur décolle la peau. Pelez-les, retirez les graines du poivron et la queue de l’aubergine."},
+      {"ordre": 4, "instruction": "Hachez finement la chair au couteau sur la planche, jusqu’à une purée grossière : la méchouia doit garder un peu de mâche."},
+      {"ordre": 5, "instruction": "Assaisonnez avec l’huile d’olive et une pincée de sel, mélangez et laissez refroidir. Servez tiède ou froide : elle est encore meilleure après 30 minutes au frais."}
     ]
   },
   {
@@ -315,9 +348,11 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites revenir l’oignon et la carotte en dés dans la casserole.", "dureeMinuteur": 5},
-      {"ordre": 2, "instruction": "Ajoutez les lentilles rincées, la tomate, le cumin et 50 cl d’eau."},
-      {"ordre": 3, "instruction": "Laissez cuire à feu doux jusqu’à ce que les lentilles fondent.", "dureeMinuteur": 20}
+      {"ordre": 1, "instruction": "Préparation : rincez les lentilles corail (100 g) dans une passoire jusqu’à ce que l’eau soit claire. Pelez la carotte (80 g) et l’oignon (50 g), coupez-les en petits dés. Coupez la tomate (80 g) en morceaux."},
+      {"ordre": 2, "instruction": "Faites chauffer l’huile d’olive dans la casserole à feu moyen et faites revenir l’oignon et la carotte en remuant, jusqu’à ce que l’oignon soit translucide.", "dureeMinuteur": 5},
+      {"ordre": 3, "instruction": "Ajoutez les lentilles, la tomate, le cumin et 50 cl d’eau. Portez à ébullition, puis laissez cuire à feu doux, à demi couvert, en remuant de temps en temps : les lentilles sont prêtes quand elles se défont.", "dureeMinuteur": 20},
+      {"ordre": 4, "instruction": "Salez, puis écrasez la soupe au presse-purée ou au fouet pour la rendre veloutée. Trop épaisse ? Ajoutez un peu d’eau chaude. Trop liquide ? Laissez réduire quelques minutes à découvert."},
+      {"ordre": 5, "instruction": "Servez bien chaud, avec un filet d’huile d’olive et une pincée de cumin sur le dessus. Elle se garde 3 jours au réfrigérateur : allongez-la d’un peu d’eau en la réchauffant."}
     ]
   },
   {
@@ -334,9 +369,10 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Coupez la tomate, le concombre et l’oignon."},
-      {"ordre": 2, "instruction": "Ajoutez la feta en cubes et les olives."},
-      {"ordre": 3, "instruction": "Arrosez d’huile d’olive et servez avec le pain complet."}
+      {"ordre": 1, "instruction": "Préparation : lavez la tomate (150 g) et le concombre. Coupez la tomate en gros quartiers et le concombre en demi-rondelles épaisses. Pelez l’oignon (30 g) et coupez-le en fines rondelles."},
+      {"ordre": 2, "instruction": "Mettez l’oignon 5 minutes dans un bol d’eau froide, puis égouttez-le : il garde son croquant mais perd son goût piquant, plus agréable cru."},
+      {"ordre": 3, "instruction": "Réunissez la tomate, le concombre, l’oignon et les olives dans une assiette creuse. Posez la feta (80 g) dessus, en un bloc ou en gros cubes, sans l’émietter."},
+      {"ordre": 4, "instruction": "Arrosez d’huile d’olive, ajoutez une petite pincée de sel (la feta et les olives sont déjà salées) et servez avec le pain complet coupé en tranches pour saucer."}
     ]
   },
   {
@@ -352,9 +388,11 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites revenir l’oignon et le poivron dans la casserole.", "dureeMinuteur": 5},
-      {"ordre": 2, "instruction": "Ajoutez les tomates, le cumin et les haricots égouttés.", "dureeMinuteur": 25},
-      {"ordre": 3, "instruction": "Rectifiez l’assaisonnement et servez chaud."}
+      {"ordre": 1, "instruction": "Préparation : rincez et égouttez les haricots rouges (200 g). Émincez l’oignon (60 g), épépinez le poivron (80 g) et coupez-le en dés. Coupez les tomates (120 g) en petits dés."},
+      {"ordre": 2, "instruction": "Faites chauffer l’huile d’olive dans la casserole à feu moyen et faites revenir l’oignon et le poivron en remuant, jusqu’à ce qu’ils soient tendres.", "dureeMinuteur": 5},
+      {"ordre": 3, "instruction": "Ajoutez le cumin et remuez 30 secondes, puis les tomates, les haricots, une pincée de sel et un demi-verre d’eau. Portez à petite ébullition."},
+      {"ordre": 4, "instruction": "Laissez mijoter à feu doux, à demi couvert, en remuant de temps en temps : le chili est prêt quand la sauce est épaisse et que les haricots s’écrasent facilement.", "dureeMinuteur": 25},
+      {"ordre": 5, "instruction": "Goûtez et rectifiez le sel. Écrasez une cuillère de haricots contre la paroi et mélangez : la sauce devient plus onctueuse. Servez bien chaud."}
     ]
   },
   {
@@ -368,9 +406,11 @@
       {"ingredient": "huile-olive", "quantite": 10, "unite": "ml"}
     ],
     "etapes": [
-      {"ordre": 1, "instruction": "Faites griller la dorade dans la poêle huilée, 8 minutes de chaque côté.", "dureeMinuteur": 16},
-      {"ordre": 2, "instruction": "Faites griller le poivron et la tomate à côté.", "dureeMinuteur": 8},
-      {"ordre": 3, "instruction": "Servez avec un filet d’huile d’olive."}
+      {"ordre": 1, "instruction": "Préparation : faites vider et écailler la dorade par le poissonnier. Rincez-la, séchez-la bien avec du papier, puis faites 2 entailles de chaque côté. Salez l’intérieur et l’extérieur."},
+      {"ordre": 2, "instruction": "Coupez le poivron (100 g) en lanières et la tomate (100 g) en deux. Huilez légèrement la dorade avec la moitié de l’huile d’olive, sur les deux faces."},
+      {"ordre": 3, "instruction": "Faites chauffer la poêle à feu moyen, posez la dorade et faites-la griller sans la bouger, 8 minutes de chaque côté : retournez-la une seule fois, quand la peau se décolle toute seule.", "dureeMinuteur": 16},
+      {"ordre": 4, "instruction": "Pendant ce temps, faites griller le poivron et la tomate à feu moyen dans un coin de la poêle, en les retournant, jusqu’à ce qu’ils soient tendres et marqués.", "dureeMinuteur": 8},
+      {"ordre": 5, "instruction": "Vérifiez la cuisson : près de l’arête, la chair doit être blanche et se détacher facilement. Servez avec les légumes et le reste de l’huile d’olive en filet."}
     ]
   }
 ]

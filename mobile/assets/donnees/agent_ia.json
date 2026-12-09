@@ -50,16 +50,16 @@
     "r-curry": {
       "mixeur": {
         "description": "Sans mixeur : les tomates sont écrasées à la fourchette.",
-        "ordreEtape": 4,
-        "instruction": "Écrasez les tomates à la fourchette, puis versez-les dans la poêle avec les oignons.",
-        "conseil": "Écrasez longuement pour une sauce lisse."
+        "ordreEtape": 5,
+        "instruction": "Écrasez les tomates à la fourchette dans une assiette creuse, puis versez-les dans la poêle avec les oignons et les pois chiches, et mélangez.",
+        "conseil": "Écrasez longuement, jusqu’à ce qu’il ne reste presque plus de morceaux : la sauce sera plus lisse."
       }
     },
     "r-lentilles": {
       "casserole": {
         "description": "Sans casserole : la soupe cuit dans la cocotte-minute.",
         "ordreEtape": 3,
-        "instruction": "Fermez la cocotte-minute et laissez cuire à feu doux jusqu’à ce que les lentilles fondent.",
+        "instruction": "Ajoutez les lentilles, la tomate, le cumin et 50 cl d’eau, fermez la cocotte-minute et laissez cuire à feu doux jusqu’à ce que les lentilles fondent.",
         "conseil": "Comptez 8 minutes après le sifflement."
       }
     }

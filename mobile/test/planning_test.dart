@@ -87,7 +87,7 @@ void main() {
       expect(curry.recette.equipements, contains(mixeur)); // la recette demande toujours un mixeur
       final sansMixeur = curry.adaptations.where((a) => a.type == TypeAdaptation.equipement).single;
       expect(sansMixeur.description, startsWith('Sans mixeur'));
-      expect(sansMixeur.ordreEtape, 4);
+      expect(sansMixeur.ordreEtape, 5);
       expect(sansMixeur.instruction, contains('fourchette'));
       expect(curry.adaptations.where((a) => a.type == TypeAdaptation.ingredientLocal), hasLength(1));
     });

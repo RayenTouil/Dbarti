@@ -75,3 +75,31 @@ describe('les fichiers de l’équipe', () => {
     assert.deepEqual(toutes.filter((r) => titres.has(identifiant(r.titre))).map((r) => r.titre), []);
   });
 });
+
+describe('étapes détaillées', () => {
+  // Les fichiers déjà réécrits en étapes détaillées ; les autres suivent, par lots.
+  const DETAILLES = ['recettes-01-tunisie.txt'];
+
+  it('une étape courte, une cuisson sans feu ni minuteur et un ingrédient oublié sont signalés', async () => {
+    const { defautsDesEtapes } = await import('../commun/etapes.js');
+    const defauts = defautsDesEtapes({
+      lignes: [{ ingredient: 'huile-olive', quantite: 10, unite: 'ml' }, { ingredient: 'oeuf', quantite: 2, unite: 'pièce' }],
+      etapes: [
+        { ordre: 1, instruction: 'Préparation : cassez les œufs dans un bol et battez-les à la fourchette avec une pincée de sel.' },
+        { ordre: 2, instruction: 'Faites cuire.' },
+      ],
+    });
+    assert.deepEqual(defauts, ['2 étapes (au moins 4)', 'huile-olive absent des étapes', 'étape 2 trop courte', 'étape 2 : quel feu ?', 'étape 2 : sans minuteur']);
+  });
+
+  for (const fichier of DETAILLES) {
+    it(`${fichier} : chaque recette est détaillée`, async () => {
+      const { defautsDesEtapes } = await import('../commun/etapes.js');
+      const dossier = new URL('../../donnees/monde/', import.meta.url);
+      const ingredients = lireIngredients(readFileSync(new URL('ingredients.txt', dossier), 'utf8'));
+      const { recettes } = lireRecettes(readFileSync(new URL(fichier, dossier), 'utf8'), new Map(ingredients.map((i) => [i.id, i])));
+      const defauts = recettes.flatMap((r) => defautsDesEtapes(r).map((d) => `${r.titre} : ${d}`));
+      assert.deepEqual(defauts, []);
+    });
+  }
+});
