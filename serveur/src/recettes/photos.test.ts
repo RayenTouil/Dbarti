@@ -84,3 +84,12 @@ describe('photos choisies par l’équipe', () => {
     assert.equal(await photoFichierCommons(reponse('Copyrighted'), 'File:Attieke poisson.jpg'), null);
   });
 });
+
+describe('photos.txt', () => {
+  it('se lit sans erreur, chaque titre une seule fois', async () => {
+    const { lirePhotosChoisies } = await import('./photos.js');
+    const texte = readFileSync(new URL('../../donnees/monde/photos.txt', import.meta.url), 'utf8');
+    const lignes = texte.split('\n').filter((l) => l.trim() && !l.startsWith('#'));
+    assert.equal(lirePhotosChoisies(texte).size, lignes.length);
+  });
+});

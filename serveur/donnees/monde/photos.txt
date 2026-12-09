@@ -2,3 +2,70 @@
 # « Titre exact | File:Nom du fichier.jpg » : ce fichier de Wikimedia Commons (licence libre) ;
 # « Titre exact | ingrédient » : la photo de l'ingrédient principal du plat.
 # Appliqué par « npm run photos » (chaque nuit).
+Accras de poisson | File:Accras et sauce chili.jpg
+Ají de gallina | File:Ají de gallina.jpg
+Alloco | File:Aloko.jpg
+Attiéké au poisson | File:Breakfast of Attieke and fried fish (33403482835).jpg
+Avoine au cacao à la mexicaine | ingrédient
+Bacalhau à brás simplifié | File:Bacalhau a Bras.jpg
+Baghrir | File:Baghrir 1.jpg
+Bambalouni | File:Bambalouni 05.JPG
+Batata harra | ingrédient
+Bibimbap | File:Korean.food-Bibimbap-02.jpg
+Bissara aux pois cassés | File:Thamarakt, purée de pois cassés à servir avec un bon filet d'huile d'olive..jpg
+Bœuf sauté mongol | File:Mongolian beef.jpg
+Bol d’avoine aux dattes et amandes | File:Oatmeal 4.jpg
+Boulgour au poulet et aux amandes | ingrédient
+Bouza aux noisettes | ingrédient
+Brinjal moju | File:Sri Lankan cuisine - Achcharu, Brinjal moju, Fish embul thiyal.jpg
+Bsissa | File:Bsissa 08.JPG
+Burritos aux haricots et riz | File:Burrito chihuahuense de chile verde.jpg
+Byrek aux poireaux | ingrédient
+Calabacitas | ingrédient
+Calamars à la romaine | ingrédient
+Carbonnade au bœuf sans bière | File:Carbonade flamande 1.jpg
+Ceviche de poisson | File:Ceviche del Perú.jpg
+Chai et tartines | File:Masala Chai.JPG
+Chakalaka | File:Chakalaka.jpg
+Chakhchoukha | File:Algerian Chakhchoukha.jpg
+Chana masala | File:Chana Masala in Paulínia, 2023-10-16.jpg
+Chapati kényan | File:Chapati-1.jpg
+Chapati tunisien | File:Tunisia239.jpg
+Chili végétarien aux haricots | File:Two-Bean Vegetarian Chili.jpg
+Clafoutis aux fruits | File:Clafoutis cerises.jpg
+Colcannon | File:Colcannon (4438873634) (2).jpg
+Congee sucré aux dattes | File:Rice Porridge in Texas.jpg
+Couscous au merguez | File:Couscous merguez, kedid, Tunisie 2021.jpg
+Couscous berbère aux légumes et lben | File:Couscous avec lben.jpeg
+Crumpets simplifiés au miel | File:Crumpets, hot.jpg
+Curry d’œufs | File:Spicy Anda Curry.jpg
+Curry vert de poulet | File:Thai green chicken curry and roti.jpg
+Doigts de Fatma au thon | ingrédient
+Donburi au poulet et aux œufs | File:Oyakodon Kyo no Tsukuneya.jpg
+Fava, purée de pois cassés | File:Fava Schinoussa.jpg
+Felfel mahchi | File:Quinoa stuffed peppers.jpg
+Fenouil gratiné au parmesan | ingrédient
+Focaccia au romarin et tomates | File:Focaccia 1.jpg
+Frijoles charros | File:Frijoles charros.jpg
+Ftira maltaise | File:Ftira Eggs and Bacon.jpg
+Galettes coréennes aux légumes | File:Pajeon (spring onion pancake) - Kogi, Brighton.jpg
+Gaspacho | File:Gazpacho Cazuela Barro.jpg
+Gâteau de riz aux œufs à la vapeur | File:Unagi Chawanmushi (steamed egg custard with Unagi, dashi and shark fin at the bottom).jpg
+Gaufres maison | File:Waffle with strawberries and confectioner's sugar.jpg
+Goulash | File:Hungarian Goulash Recipe.png
+Goulash de pois chiches | ingrédient
+Hachis aux lentilles et légumes | ingrédient
+Hachis de poisson à la provençale | ingrédient
+Haricots à l’huile rouge | ingrédient
+Haricots noirs mijotés | ingrédient
+Hawawshi | File:Egyptian meatloaf.jpg
+Jacket potato au thon | File:Jacket Potato (Chicken Mayo Crispy Bacon) - Dyke Road Park Cafe.jpg
+Kaak warka simplifié aux amandes | File:Almond cookies in shop window. Rome, Italy.jpg
+Kafta au four et pommes de terre | ingrédient
+Kefta tajine aux œufs | ingrédient
+Kitchari aux légumes | ingrédient
+Lablabi | File:Lablebi Tunisian dish.jpg
+Lasagnes aux légumes | File:Eggplant Lasagna (Vegitarian) (1 of 6).jpg
+Lentilles et blettes au citron | ingrédient
+Lentilles vertes aux carottes | ingrédient
+Lomo saltado | File:Lomo-saltado-perudelights.jpg
