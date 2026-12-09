@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'demarrage.dart';
 import 'ecrans/coquille_onglets.dart';
+import 'ecrans/ecran_00_intro.dart';
 import 'ecrans/ecran_01_bienvenue.dart';
 import 'ecrans/ecran_questionnaire.dart';
 import 'theme/theme.dart';
@@ -36,9 +37,11 @@ class AppDbarti extends StatelessWidget {
     );
   }
 
-  /// Au lancement : bienvenue (01), questionnaire (04) si le profil est incomplet, sinon le planning (12).
+  /// Au lancement : l'introduction (00) la première fois, puis bienvenue (01), questionnaire (04)
+  /// si le profil est incomplet, sinon le planning (12).
   static Widget _ecranDeDepart(Dependances d) {
     final u = d.auth.utilisateurCourant;
+    if (u == null && !d.introVue) return EcranIntro(fini: d.marquerIntroVue);
     if (u == null) return const EcranBienvenue();
     if (!(u.profil?.estComplet() ?? false)) {
       d.profil.demarrer();

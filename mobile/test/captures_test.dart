@@ -3,6 +3,7 @@
 //   flutter test --dart-define=CAPTURES=true --update-goldens test/captures_test.dart
 import 'package:dbarti/demarrage.dart';
 import 'package:dbarti/ecrans/coquille_onglets.dart';
+import 'package:dbarti/ecrans/ecran_00_intro.dart';
 import 'package:dbarti/ecrans/ecran_01_bienvenue.dart';
 import 'package:dbarti/ecrans/ecran_02_inscription.dart';
 import 'package:dbarti/ecrans/ecran_03_connexion.dart';
@@ -65,6 +66,14 @@ void main() {
     await t.pumpAndSettle();
   }
 
+  for (var i = 0; i < 6; i++) {
+    capture('00_intro_${i + 1}', (d) => EcranIntro(fini: () async {}), puis: (t) async {
+      for (var k = 0; k < i; k++) {
+        await t.tap(find.byKey(const Key('intro-suivant')));
+        await t.pumpAndSettle();
+      }
+    });
+  }
   capture('01_bienvenue', (d) => const EcranBienvenue());
   capture('01v_visiteur', (d) => const CoquilleVisiteur());
   capture('01r_compte_demande', (d) => const CoquilleVisiteur(), puis: (t) => t.tap(find.text('Courses')));

@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="docs/readme/banniere.gif" alt="Dbarti : recettes, planning de la semaine et courses chiffrées" width="100%">
+  <img src="docs/readme/banniere.gif" alt="Dbarti : l'émail cobalt coule, l'assiette du logo arrive en roulant, trois plats se posent" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&duration=3000&pause=900&color=E0482B&center=true&vCenter=true&width=720&lines=Tu+r%C3%A9ponds+%C3%A0+6+questions+courtes;Dbarti+compose+ta+semaine+de+21+repas;Les+recettes+s'adaptent+%C3%A0+ta+cuisine;Ta+liste+de+courses+est+chiffr%C3%A9e+en+dinars" alt="Ce que fait Dbarti">
+  <img src="https://readme-typing-svg.demolab.com?font=Rubik&weight=600&size=22&duration=3000&pause=900&color=2C60C8&center=true&vCenter=true&width=720&lines=Tu+r%C3%A9ponds+%C3%A0+quelques+questions%2C+une+fois;Dbarti+compose+ta+semaine+de+21+repas;Un+vrai+plat+%C3%A0+midi+et+le+soir;Ta+liste+de+courses+en+dinars" alt="Ce que fait Dbarti">
 </p>
 
 <p align="center">
-  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-Dart-2F6DB5?style=for-the-badge&logo=flutter&logoColor=white">
-  <img alt="Android" src="https://img.shields.io/badge/Android-APK-5B8A3A?style=for-the-badge&logo=android&logoColor=white">
-  <img alt="Langue" src="https://img.shields.io/badge/Interface-Fran%C3%A7ais-E0482B?style=for-the-badge">
-  <img alt="Monnaie" src="https://img.shields.io/badge/Prix-Dinar%20tunisien-F2A32A?style=for-the-badge">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-Dart-2C60C8?style=for-the-badge&logo=flutter&logoColor=white">
+  <img alt="Android" src="https://img.shields.io/badge/Android-APK-1B7A53?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="Langue" src="https://img.shields.io/badge/Interface-Fran%C3%A7ais-D2361E?style=for-the-badge">
+  <img alt="Monnaie" src="https://img.shields.io/badge/Prix-Dinar%20tunisien-F2AE33?style=for-the-badge">
 </p>
 
 # Dbarti
@@ -18,21 +18,23 @@
 
 Dbarti est une application mobile Android, en français, qui prépare les repas de la semaine :
 
+- une **introduction en 6 pages** au premier lancement, chacune dans son émail ;
 - un **questionnaire en 6 étapes** (corps, objectif, contraintes, préférences, foyer et budget, équipement) calcule le besoin en calories avec la formule de Mifflin-St Jeor ;
 - un **planning de 7 jours** (21 repas) est composé par un agent IA, puis **vérifié par le code** : aucune recette avec un allergène ou un aliment exclu, et une méthode adaptée quand un appareil manque (« Sans mixeur ») ;
+- à midi et le soir, **toujours un vrai plat** : une salade, une méchouia ou un riz seul ne font pas un repas. Quand le plat est léger (un poisson grillé…), un **accompagnement** sûr pour la famille le complète (« Dorade grillée + Riz pilaf ») ;
 - chaque **recette** a ses ingrédients, ses étapes, ses valeurs caloriques, des portions ajustables et un **mode cuisine** pas à pas avec minuteur ;
 - la **liste de courses** additionne les 21 repas, associe chaque ingrédient à un produit de l'enseigne et affiche le **total en dinars** (3 décimales) et le reste du budget ;
 - les courses se font **en magasin** (itinéraire) ou **en livraison** sur le site de l'enseigne : la liste est copiée, le paiement se fait hors de l'application.
 
-Les comptes et les données passent par **Firebase** (Authentication et Firestore, projet `dbari-8eb19`) : le même compte marche sur plusieurs téléphones, et une copie reste sur le téléphone pour le mode hors ligne. Les recettes et les prix de Carrefour sont mis à jour chaque nuit, gratuitement (voir [serveur/README.md](serveur/README.md)).
+Les comptes et les données passent par **Firebase** (Authentication et Firestore, projet `dbari-8eb19`) : le même compte marche sur plusieurs téléphones, et une copie reste sur le téléphone pour le mode hors ligne. Plus de 750 recettes, avec leurs photos libres, et les prix de Carrefour sont mis à jour chaque nuit, gratuitement (voir [serveur/README.md](serveur/README.md)).
 
-> **Données de démonstration.** Les plats, les produits et les prix sont inventés pour la démonstration. Ils ne correspondent pas aux catalogues réels des enseignes. Cette mention figure aussi dans l'application (onglet Profil, rubrique « À propos »).
+Le style **Glaçure** vient de la poterie émaillée de Nabeul : un émail qui coule du haut de l'écran (miel le matin, vert cuivre à midi, cobalt le soir), des assiettes au filet peint, le fond blanc émail, les titres en Bagel Fat One et le texte en Rubik.
 
 
-## 🧭 Le parcours
+## 🧭 L'introduction
 
 <p align="center">
-  <img src="docs/readme/parcours.gif" alt="Parcours en 7 étapes" width="100%">
+  <img src="docs/readme/intro.png" alt="Les six pages de l'introduction : bienvenue, qui mange à ta table, la semaine, les allergies, la cuisine pas à pas, les courses en dinars" width="100%">
 </p>
 
 ## 📱 Démonstration
@@ -43,25 +45,29 @@ Les comptes et les données passent par **Firebase** (Authentication et Firestor
 
 ## Captures
 
-Écrans dessinés par Flutter en 360 × 800 dp, avec une famille de démonstration (4 personnes, 200 DT par semaine chez Carrefour, allergie aux arachides, sans four ni mixeur).
+Écrans dessinés par Flutter en 360 × 800 dp, avec la famille de Leïla (4 personnes, 200 DT par semaine chez Carrefour, allergie aux arachides, sans four ni mixeur).
 
-| Bienvenue (01) | Profil nutritionnel (11) | Planning (12) | Remplacer un repas (13) |
+| Bienvenue (01) | La semaine se remplit (12g) | Aujourd'hui (12) | Les 7 jours (12s) |
 |---|---|---|---|
-| ![01](docs/captures/01_bienvenue.png) | ![11](docs/captures/11_besoin.png) | ![12](docs/captures/12_aujourdhui.png) | ![13](docs/captures/13_remplacer.png) |
+| ![01](docs/captures/01_bienvenue.png) | ![12g](docs/captures/12g_generation.png) | ![12](docs/captures/12_aujourdhui.png) | ![12s](docs/captures/12s_semaine.png) |
+
+| Profil nutritionnel (11) | Remplacer un repas (13) | Recettes (19) | Profil (18) |
+|---|---|---|---|
+| ![11](docs/captures/11_besoin.png) | ![13](docs/captures/13_remplacer.png) | ![19](docs/captures/19_recettes.png) | ![18](docs/captures/18_profil.png) |
 
 | Recette (14) | Mode cuisine (15) | Liste de courses (16) | Faire ses courses (17) |
 |---|---|---|---|
 | ![14](docs/captures/14_recette.png) | ![15](docs/captures/15_cuisine.png) | ![16](docs/captures/16_courses.png) | ![17](docs/captures/17_achat.png) |
 
-| Inscription, erreur (02E) | Questionnaire 1/6 (04) | Questionnaire 6/6 (09) | Profil (18) |
+| Inscription, erreur (02E) | Questionnaire 1/6 (04) | Questionnaire 6/6 (09) | Logo |
 |---|---|---|---|
-| ![02E](docs/captures/02E_inscription_erreur.png) | ![04](docs/captures/04_corps.png) | ![09](docs/captures/09_cuisine.png) | ![18](docs/captures/18_profil.png) |
+| ![02E](docs/captures/02E_inscription_erreur.png) | ![04](docs/captures/04_corps.png) | ![09](docs/captures/09_cuisine.png) | ![Logo](docs/logo/logo.png) |
 
 ## Installer l'APK
 
-1. Téléchargez `Dbarti.apk` depuis la page [Releases](../../releases/latest) du dépôt.
-2. Sur le téléphone Android (7.0 ou plus récent), ouvrez le fichier et autorisez l'installation depuis cette source si Android le demande.
-3. Lancez **Dbarti**, puis « Créer mon compte ».
+1. Dernière version : onglet [Actions](../../actions/workflows/build-apk.yml), dernière exécution verte de « Analyse, tests et APK », artefact **Dbarti-apk** (un fichier zip qui contient `Dbarti.apk`). Les versions publiées sont aussi sur la page [Releases](../../releases).
+2. Sur le téléphone Android (7.0 ou plus récent), ouvrez `Dbarti.apk` et autorisez l'installation depuis cette source si Android le demande.
+3. Lancez **Dbarti** : l'introduction s'ouvre, puis « Créer un compte ».
 
 L'APK est signé avec la clé de debug : il convient pour une démonstration, pas pour une publication sur un store.
 
@@ -83,10 +89,13 @@ Régénérer les captures de ce README :
 flutter test --dart-define=CAPTURES=true --update-goldens test/captures_test.dart
 ```
 
-Régénérer l'icône de l'application (depuis `assets/icone/`) :
+Régénérer le logo et l'icône de l'application, puis les images de ce README :
 
 ```bash
+flutter test --dart-define=LOGO=true --update-goldens test/logo_test.dart
 dart run flutter_launcher_icons
+flutter test --dart-define=README=true --update-goldens test/readme_test.dart
+bash ../docs/readme/fabriquer.sh
 ```
 
 ### Agent IA (gratuit)
@@ -96,9 +105,10 @@ Tout est gratuit : Firebase formule **Spark**, aucune Cloud Function, aucune cl�
 - **La semaine** : Gemini par **Firebase AI Logic**, offre gratuite (aucune clé dans l'application).
   Le code garde d'abord les recettes permises ; Gemini choisit parmi elles, sans recevoir le nom, l'e-mail
   ni les allergies ; le téléphone revérifie chaque plat. Si Gemini ne répond pas (limite gratuite, pas d'Internet),
-  le code compose la semaine et l'application le dit.
-- **Les recettes et les prix** : chaque nuit, GitHub Actions lit carrefour.tn et ajoute 5 recettes de Wikibooks,
-  avec un modèle libre (Groq gratuit, ou Ollama sans compte). Voir [serveur/README.md](serveur/README.md).
+  le code compose la semaine.
+- **Les recettes et les prix** : chaque nuit, GitHub Actions lit carrefour.tn, ajoute 5 recettes avec un modèle libre
+  (Groq gratuit, ou Ollama sans compte), écrit le rôle de chaque recette (plat, accompagnement, entrée…) et cherche
+  les photos libres sur Wikimedia Commons. Voir [serveur/README.md](serveur/README.md).
 
 ## Architecture
 
@@ -110,9 +120,9 @@ lib/
 ├─ services/     4 contrôleurs : ServiceAuthentification, ServiceProfil, ServicePlanning, ServiceCourses
 ├─ externes/     3 systèmes externes (classes abstraites) : AgentIA, ServiceLivraisonEnseigne, OutilCollecte
 ├─ donnees/      BaseDeDonnees (Firestore + copie Hive), synchronisation des recettes et des prix
-├─ ecrans/       un fichier par écran (01 à 18, 02E, 17D), numéro en commentaire
-├─ composants/   éléments réutilisés (boutons, champs, cartes)
-├─ theme/        charte graphique : couleurs, Poppins et Inter
+├─ ecrans/       un fichier par écran (00 introduction, 01 à 19, 02E, 17D), numéro en commentaire
+├─ composants/   éléments réutilisés : assiettes et vignettes, coulée d'émail, logo, mouvements, boutons
+├─ theme/        charte Glaçure : émaux (miel, vert cuivre, cobalt, piment), Bagel Fat One et Rubik
 └─ main.dart
 assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJour), agent IA, collecte simulée
 ```
@@ -150,7 +160,8 @@ assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJo
 - **L'IA propose, le code vérifie.** L'agent compose les menus ; `ServicePlanning` retire toute recette qui contient un allergène, un aliment exclu ou qui ne respecte pas le régime, et la remplace. S'il manque un appareil sans méthode de remplacement, la recette est retirée.
 - **Mot de passe** : confié à Firebase Authentication, jamais enregistré avec le compte. Mot de passe oublié : lien par e-mail.
 - **Données** : les règles Firestore (`firestore.rules`) ne laissent lire un compte qu'à lui-même ; recettes et prix sont en lecture seule.
-- **Catalogue** : l'outil de collecte est simulé par un import JSON local (`assets/donnees/collecte/`), lancé au plus une fois par jour. Aucun scraping. Un catalogue de plus de 7 jours affiche des prix « indicatifs » (cas de Monoprix dans les données de démonstration).
+- **Un vrai repas** : chaque recette a un rôle (plat, accompagnement, entrée, soupe, dessert, petit-déjeuner). Midi et soir, l'agent ne propose qu'un plat ; `ServicePlanning` ajoute un accompagnement seulement si le plat couvre moins de 80 % de la cible du repas, sans dépasser la cible, et jamais deux fois le même plat plus de deux fois dans la semaine.
+- **Catalogue** : les prix de Carrefour sont lus chaque nuit sur carrefour.tn par le serveur et publiés dans Firestore ; l'application garde la dernière copie pour le mode hors ligne.
 - **Ergonomie** : les 8 critères de Bastien et Scapin (guidage, charge de travail, contrôle explicite, adaptabilité, gestion des erreurs, homogénéité, signifiance des codes, compatibilité), trois onglets fixes, un seul bouton principal par écran, cibles tactiles d'au moins 48 dp.
 
 ### Écarts techniques avec le diagramme de classes
@@ -160,7 +171,8 @@ Les noms du diagramme sont tous conservés. Quelques membres ont été ajoutés 
 - `Adaptation` : trois attributs privés facultatifs (`_ordreEtape`, `_instruction`, `_conseil`) pour afficher la consigne adaptée dans le mode cuisine ;
 - `ArticleCourse._nbRecettes` : le nombre de repas qui utilisent l'ingrédient (« 1 kg · 9 recettes ») ;
 - `PlanningSemaine` et `ListeCourses` gardent une référence privée vers le catalogue de l'enseigne, pour chiffrer `coutEstime()` et `generer()` ;
-- les repas types (petit-déjeuner, déjeuner, dîner) sont dans la base de connaissances de l'agent, pas dans `Recette` ;
+- les repas types (petit-déjeuner, déjeuner, dîner) sont dans la base de connaissances de l'agent ; `Recette` a en plus un `role` (plat, accompagnement…) ;
+- `Repas` peut porter un accompagnement (association 0..1 vers `Recette`), compté dans les calories, le coût et la liste de courses ;
 - méthodes de lecture et d'écriture JSON pour la persistance.
 
 Les choix et les points ambigus sont détaillés dans [PLAN.md](PLAN.md).
@@ -170,29 +182,24 @@ Les choix et les points ambigus sont détaillés dans [PLAN.md](PLAN.md).
 `flutter test` lance :
 
 - `profil_test.dart` : `calculerBesoin()` (2 090 kcal pour le persona), facteurs d'activité, macros, limites du poids (30 à 250 kg), valeurs par défaut de l'étape Préférences ;
-- `planning_test.dart` : 21 repas exactement, filtre des allergènes (arachides) et des exclusions, adaptation « Sans mixeur », recette au four retirée, coût de 55,830 DT, dépassement du budget, agent en panne (l'ancien planning reste), remplacement d'un repas ;
-- `courses_test.dart` : agrégation des quantités, « à acheter ailleurs », total de 55,830 DT et reste de 4,170 DT, « déjà à la maison », prix indicatifs, collecte simulée, achat en livraison ou en magasin ;
+- `planning_test.dart` : 21 repas exactement, filtre des allergènes (arachides) et des exclusions, adaptation « Sans mixeur », recette au four retirée, coût de 83,660 DT pour un budget de 90 DT, dépassement du budget, agent en panne (l'ancien planning reste), remplacement d'un repas ;
+- `accompagnement_test.dart` : un vrai plat midi et soir, accompagnement seulement pour un plat léger, féculent ou salade selon le plat, allergies respectées, pas plus de deux fois le même plat ;
+- `courses_test.dart` : agrégation des quantités, « à acheter ailleurs », total de 83,660 DT et reste de 6,340 DT, « déjà à la maison », collecte, achat en livraison ou en magasin ;
+- `intro_test.dart` : les six pages, « Passer » et « Commencer », animations réduites et texte agrandi ;
+- `ton_test.dart` : aucun message qui doute (« prix estimé », « indicatif », « démonstration ») dans les écrans ;
 - `authentification_test.dart` : mot de passe haché et salé, connexion, formats, suppression du compte ;
-- `parcours_test.dart` (widgets) : inscription → questionnaire → analyse → profil → planning, puis liste de courses.
+- `parcours_test.dart` (widgets) : introduction → inscription → questionnaire → analyse → profil → planning, puis liste de courses.
 
 La CI (`.github/workflows/build-apk.yml`) lance `flutter analyze`, `flutter test` et `flutter build apk --release`, puis publie l'APK en artefact.
 
 ## Crédits
 
-Photos des plats : Wikimedia Commons (CC0, CC BY, CC BY-SA). Polices : Poppins et Inter (SIL Open Font License). Icônes : Lucide (ISC). Le détail des sources et des licences est dans [CREDITS.md](CREDITS.md).
+Photos des plats et des ingrédients : Wikimedia Commons (CC0, CC BY, CC BY-SA). Polices : Bagel Fat One et Rubik (SIL Open Font License). Icônes : Lucide (ISC). Le détail des sources et des licences est dans [CREDITS.md](CREDITS.md).
 
 Projet pédagogique de développement mobile.
 
 ## 👥 L'équipe
 
 <p align="center">
-  <img src="docs/readme/equipe.gif" alt="L'équipe Dbarti" width="100%">
-</p>
-
-<p align="center">
-  <img alt="Youssef Kobbi" src="https://img.shields.io/badge/Youssef%20Kobbi-E0482B?style=for-the-badge">
-  <img alt="Yassine Affes" src="https://img.shields.io/badge/Yassine%20Affes-2F6DB5?style=for-the-badge">
-  <img alt="Mohamed Amine Chakroun" src="https://img.shields.io/badge/Mohamed%20Amine%20Chakroun-5B8A3A?style=for-the-badge">
-  <img alt="Ghada Hajjem" src="https://img.shields.io/badge/Ghada%20Hajjem-C47A0A?style=for-the-badge">
-  <img alt="Rayen Touil" src="https://img.shields.io/badge/Rayen%20Touil-8B3A62?style=for-the-badge">
+  <img src="docs/readme/equipe.png" alt="L'équipe Dbarti : Youssef Kobbi, Yassine Affes, Mohamed Amine Chakroun, Ghada Hajjem, Rayen Touil" width="100%">
 </p>

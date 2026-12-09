@@ -9,6 +9,7 @@ Pas de serveur à payer : Firebase reste en formule **Spark**, les tâches tourn
 | Donner une photo libre à chaque ingrédient et à chaque recette | `npm run photos -- --max=2000` | une fois, puis 80 recherches par nuit |
 | Lire les prix de carrefour.tn | `npm run prix` | chaque nuit à 3 h |
 | Ajouter 5 recettes du monde (Wikibooks) | `npm run recettes:du-jour` | chaque nuit, après les prix |
+| Écrire le rôle de chaque recette (plat, accompagnement, entrée, soupe, dessert, petit-déjeuner) | `npm run roles` | chaque nuit, après les recettes |
 | Remplir la base au début (Wikibooks) | `npm run recettes:initiales -- --max=300` | à la main, autant de fois qu'on veut |
 
 ## Les 719 recettes du monde (`donnees/monde/`)
@@ -22,6 +23,11 @@ Pas de serveur à payer : Firebase reste en formule **Spark**, les tâches tourn
 `ingredients.txt` qui n'ont pas de « ✓ » (environ 150 lignes), mettre « ✓ » devant chaque ligne vérifiée,
 puis relancer `npm run semer` (ou le bouton « mise en route » de GitHub Actions). Tant qu'un ingrédient n'a
 pas de « ✓ », les recettes qui l'utilisent ne sont pas proposées aux familles qui ont une allergie.
+
+**Rôle des recettes.** Un déjeuner ou un dîner a toujours un vrai plat : une salade, une méchouia ou un riz
+seul l'accompagnent mais ne font pas le repas. Le rôle est déduit du titre et des calories
+(`src/commun/role.ts`) ; quand la règle se trompe, une ligne « Titre exact | rôle » dans
+`donnees/monde/roles.txt` la corrige (par exemple « Lablabi | plat »).
 
 La semaine de chaque famille n'est **pas** faite ici : elle est faite dans l'application, avec Gemini gratuit
 (Firebase AI Logic), ou par le code si Gemini ne répond pas.

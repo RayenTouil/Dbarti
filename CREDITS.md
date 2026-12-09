@@ -44,7 +44,7 @@ Texte de la licence : https://openfontlicense.org/open-font-license-official-tex
 
 ## Icônes
 
-**Lucide** (https://lucide.dev), licence ISC, via le paquet `lucide_icons_flutter`. L'icône de l'application reprend le pictogramme « cooking-pot » de Lucide sur le carré rouge harissa du logo.
+**Lucide** (https://lucide.dev), licence ISC, via le paquet `lucide_icons_flutter`. L'icône de l'application est le logo Glaçure (assiette miel au filet peint, « d » brun, fond cobalt), dessiné par l'équipe avec le code de l'application (`mobile/lib/composants/logo.dart`).
 
 ## Données
 

@@ -39,7 +39,9 @@ Future<Dependances> _yasmine(WidgetTester t) async => (await t.runAsync(() async
       return d;
     }))!;
 
-Future<void> _ouvrir(WidgetTester t, Dependances d) async {
+/// Ouvre l'application ; l'introduction du premier lancement est déjà vue, sauf si [intro].
+Future<void> _ouvrir(WidgetTester t, Dependances d, {bool intro = false}) async {
+  if (!intro) await t.runAsync(d.marquerIntroVue);
   await t.pumpWidget(AppDbarti(dependances: d));
   await t.pumpAndSettle();
 }
@@ -60,7 +62,14 @@ void main() {
   testWidgets('inscription, questionnaire, semaine', (t) async {
     _telephone(t);
     final d = (await t.runAsync(preparer))!;
-    await _ouvrir(t, d);
+    await _ouvrir(t, d, intro: true);
+    // Premier lancement : l'introduction, qu'on peut passer ; elle ne revient plus ensuite.
+    expect(find.text('Bienvenue chez Dbarti'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('intro-suivant')));
+    expect(find.text('Dis-nous qui mange à ta table'), findsOneWidget);
+    await _appuyer(t, find.byKey(const Key('intro-passer')).last);
+    expect(d.introVue, isTrue);
+    expect(await t.runAsync(() => d.base.reglage('intro-vue')), 'oui');
     await _appuyer(t, find.text('Créer un compte'));
 
     await t.enterText(find.byKey(const Key('champ-nom')), 'Yasmine Trabelsi');

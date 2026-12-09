@@ -26,7 +26,8 @@ class Dependances {
     required this.profil,
     required this.planning,
     required this.courses,
-  });
+    required bool introVue,
+  }) : _introVue = introVue;
 
   final DepotDonnees depot;
   final BaseDeDonnees base;
@@ -35,6 +36,16 @@ class Dependances {
   final ServiceProfil profil;
   final ServicePlanning planning;
   final ServiceCourses courses;
+
+  /// L'introduction (écran 00) ne s'affiche qu'au premier lancement.
+  bool get introVue => _introVue;
+  bool _introVue;
+  static const _cleIntro = 'intro-vue';
+
+  Future<void> marquerIntroVue() async {
+    _introVue = true;
+    await base.definirReglage(_cleIntro, 'oui');
+  }
 
   static Future<Dependances> creer({
     required BaseDeDonnees base,
@@ -86,6 +97,7 @@ class Dependances {
       profil: profil,
       planning: planning,
       courses: courses,
+      introVue: await base.reglage(_cleIntro) != null,
     );
   }
 }
