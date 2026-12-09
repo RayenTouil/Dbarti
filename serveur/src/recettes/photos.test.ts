@@ -48,3 +48,39 @@ describe('photos', () => {
     }
   });
 });
+
+describe('photos choisies par l’équipe', () => {
+  it('lit « Titre | File:… » et « Titre | ingrédient », ignore les commentaires', async () => {
+    const { lirePhotosChoisies } = await import('./photos.js');
+    const choix = lirePhotosChoisies('# commentaire\nAttiéké au poisson | File:Attieke poisson.jpg\nZrir | ingrédient\n');
+    assert.equal(choix.get('attieke au poisson'), 'File:Attieke poisson.jpg');
+    assert.equal(choix.get('zrir'), 'ingrédient');
+    assert.throws(() => lirePhotosChoisies('Zrir | une photo'), /photo choisie illisible/);
+  });
+
+  it('le fichier choisi est lu sur Commons avec son auteur et sa licence ; une licence non libre est refusée', async () => {
+    const { photoFichierCommons } = await import('./sources.js');
+    const reponse = (licence: string) => async () => ({
+      query: {
+        pages: {
+          '1': {
+            title: 'File:Attieke poisson.jpg',
+            imageinfo: [{
+              thumburl: 'https://upload.wikimedia.org/a.jpg',
+              descriptionurl: 'https://commons.wikimedia.org/wiki/File:Attieke_poisson.jpg',
+              extmetadata: { LicenseShortName: { value: licence }, Artist: { value: '<a>Awa</a>' } },
+            }],
+          },
+        },
+      },
+    });
+    const p = await photoFichierCommons(reponse('CC BY-SA 4.0'), 'File:Attieke poisson.jpg');
+    assert.deepEqual(p, {
+      url: 'https://upload.wikimedia.org/a.jpg',
+      auteur: 'Awa',
+      licence: 'CC BY-SA 4.0',
+      page: 'https://commons.wikimedia.org/wiki/File:Attieke_poisson.jpg',
+    });
+    assert.equal(await photoFichierCommons(reponse('Copyrighted'), 'File:Attieke poisson.jpg'), null);
+  });
+});

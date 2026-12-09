@@ -1,0 +1,209 @@
+# Prix de référence, en dinars, pour les ingrédients que le catalogue Carrefour ne relie pas
+# (marché, boucherie, épices en vrac…). La liste de courses les compte comme les prix de Carrefour.
+# Format : id | prix | par (kg, l ou pièce) | source
+#
+# Sources :
+#   TN-Sfax-09-2026     Tunisie Numérique, prix relevés au marché de Sfax, septembre 2026
+#   Ellouhoum-12-2026   Société des viandes (Ellouhoum), vente directe, décembre 2026 (L'Économiste Maghrébin, 5/12/2026)
+#   LaPresse-10-2026    La Presse de Tunisie, viande ovine chez les bouchers de Sfax (38 à 60 DT), 29/10/2026
+#   LaPresse-03-2026    La Presse de Tunisie, volailles en vente directe, 12/03/2026
+#   Commerce-2026       Ministère du Commerce, prix encadré du sucre conditionné (1,520 DT), 2026
+#   Commerce-02-2026    Ministère du Commerce, dattes Deglet Nour (2 à 10 DT), février 2026
+#   UTAP-11-2026        UTAP, huile d'olive de 9 à 12 DT le litre (La Presse de Tunisie, 26/11/2026)
+#   TunisiePrix-04-2026 tunisie-prix.com, lait demi-écrémé Délice 1 L, avril 2026
+#   Estimation-12-2026  estimation de l'équipe Dbarti au niveau des prix de décembre 2026 :
+#                       à remplacer par un relevé daté dès qu'il existe (marché, ONAGRI, INS).
+
+tomate | 2.5 | kg | TN-Sfax-09-2026
+oignon | 1.6 | kg | TN-Sfax-09-2026
+poivron | 3.5 | kg | Estimation-12-2026
+concombre | 2 | kg | Estimation-12-2026
+datte | 9 | kg | Commerce-02-2026
+aubergine | 2.5 | kg | Estimation-12-2026
+carotte | 1.8 | kg | Estimation-12-2026
+banane | 7.5 | kg | Estimation-12-2026
+orange | 3.5 | kg | Estimation-12-2026
+pois-chiche | 4.5 | kg | Estimation-12-2026
+riz | 4.5 | kg | Estimation-12-2026
+penne | 2.4 | kg | Estimation-12-2026
+thon | 28 | kg | Estimation-12-2026
+avoine | 9 | kg | Estimation-12-2026
+cumin | 40 | kg | Estimation-12-2026
+tortilla | 20 | kg | Estimation-12-2026
+huile-olive | 12 | l | UTAP-11-2026
+lentilles | 9 | kg | Estimation-12-2026
+olives | 10 | kg | Estimation-12-2026
+haricots-rouges | 6 | kg | Estimation-12-2026
+beurre-cacahuete | 35 | kg | Estimation-12-2026
+nouilles | 9 | kg | Estimation-12-2026
+pate-pizza | 8 | kg | Estimation-12-2026
+yaourt | 3.6 | kg | Estimation-12-2026
+lait | 1.35 | l | TunisiePrix-04-2026
+oeuf | 0.33 | pièce | Estimation-12-2026
+poulet | 19.9 | kg | TN-Sfax-09-2026
+feta | 30 | kg | Estimation-12-2026
+fromage-rape | 35 | kg | Estimation-12-2026
+dorade | 22 | kg | TN-Sfax-09-2026
+pain-complet | 3 | kg | Estimation-12-2026
+
+courgette | 2.5 | kg | Estimation-12-2026
+pomme-de-terre | 2.5 | kg | TN-Sfax-09-2026
+patate-douce | 4.5 | kg | Estimation-12-2026
+ail | 18 | kg | Estimation-12-2026
+gingembre | 30 | kg | Estimation-12-2026
+piment | 3.5 | kg | Estimation-12-2026
+citron | 3.5 | kg | Estimation-12-2026
+citron-vert | 12 | kg | Estimation-12-2026
+pomme | 7 | kg | Estimation-12-2026
+poire | 7 | kg | Estimation-12-2026
+fraise | 6 | kg | Estimation-12-2026
+raisin-sec | 25 | kg | Estimation-12-2026
+figue-seche | 30 | kg | Estimation-12-2026
+abricot-sec | 40 | kg | Estimation-12-2026
+mangue | 18 | kg | Estimation-12-2026
+ananas | 12 | kg | Estimation-12-2026
+avocat | 25 | kg | Estimation-12-2026
+grenade | 4 | kg | Estimation-12-2026
+pasteque | 1.2 | kg | Estimation-12-2026
+melon | 2.5 | kg | Estimation-12-2026
+kiwi | 12 | kg | Estimation-12-2026
+epinard | 2.5 | kg | Estimation-12-2026
+blette | 1.5 | kg | Estimation-12-2026
+chou | 1.5 | kg | Estimation-12-2026
+chou-fleur | 2.5 | kg | Estimation-12-2026
+brocoli | 6 | kg | Estimation-12-2026
+haricot-vert | 5 | kg | Estimation-12-2026
+petits-pois | 4 | kg | Estimation-12-2026
+mais | 9 | kg | Estimation-12-2026
+champignon | 12 | kg | Estimation-12-2026
+laitue | 2 | kg | Estimation-12-2026
+roquette | 8 | kg | Estimation-12-2026
+celeri | 2 | kg | Estimation-12-2026
+poireau | 2 | kg | Estimation-12-2026
+navet | 1.5 | kg | Estimation-12-2026
+betterave | 2.5 | kg | Estimation-12-2026
+radis | 2.5 | kg | Estimation-12-2026
+fenouil | 2 | kg | Estimation-12-2026
+artichaut | 3 | kg | Estimation-12-2026
+gombo | 8 | kg | Estimation-12-2026
+potiron | 2 | kg | Estimation-12-2026
+oignon-vert | 3 | kg | Estimation-12-2026
+persil | 5 | kg | Estimation-12-2026
+coriandre | 5 | kg | Estimation-12-2026
+menthe | 5 | kg | Estimation-12-2026
+basilic | 15 | kg | Estimation-12-2026
+aneth | 6 | kg | Estimation-12-2026
+tomate-cerise | 6 | kg | Estimation-12-2026
+germes-soja | 15 | kg | Estimation-12-2026
+
+semoule | 1.5 | kg | Estimation-12-2026
+couscous | 2.2 | kg | Estimation-12-2026
+boulgour | 5 | kg | Estimation-12-2026
+farine | 1.2 | kg | Estimation-12-2026
+farine-mais | 6 | kg | Estimation-12-2026
+maizena | 10 | kg | Estimation-12-2026
+spaghetti | 2.4 | kg | Estimation-12-2026
+macaroni | 2.4 | kg | Estimation-12-2026
+lasagne | 9 | kg | Estimation-12-2026
+langues-oiseau | 2.4 | kg | Estimation-12-2026
+vermicelle | 2.6 | kg | Estimation-12-2026
+nouilles-riz | 14 | kg | Estimation-12-2026
+riz-basmati | 12 | kg | Estimation-12-2026
+quinoa | 30 | kg | Estimation-12-2026
+lentilles-vertes | 7 | kg | Estimation-12-2026
+lentilles-noires | 12 | kg | Estimation-12-2026
+haricots-blancs | 5 | kg | Estimation-12-2026
+haricots-noirs | 9 | kg | Estimation-12-2026
+feves | 5 | kg | Estimation-12-2026
+pois-casses | 6 | kg | Estimation-12-2026
+concentre-tomate | 7 | kg | Estimation-12-2026
+tomate-concassee | 6 | kg | Estimation-12-2026
+harissa | 8 | kg | Estimation-12-2026
+huile-tournesol | 6.5 | l | Estimation-12-2026
+huile-sesame | 45 | l | Estimation-12-2026
+vinaigre | 2.5 | l | Estimation-12-2026
+sauce-soja | 25 | l | Estimation-12-2026
+sauce-poisson | 30 | l | Estimation-12-2026
+sucre | 1.52 | kg | Commerce-2026
+miel | 45 | kg | Estimation-12-2026
+sel | 0.7 | kg | Estimation-12-2026
+poivre | 50 | kg | Estimation-12-2026
+paprika | 30 | kg | Estimation-12-2026
+curcuma | 30 | kg | Estimation-12-2026
+cannelle | 40 | kg | Estimation-12-2026
+carvi | 30 | kg | Estimation-12-2026
+ras-el-hanout | 40 | kg | Estimation-12-2026
+garam-masala | 60 | kg | Estimation-12-2026
+curry-poudre | 45 | kg | Estimation-12-2026
+piment-poudre | 25 | kg | Estimation-12-2026
+origan | 60 | kg | Estimation-12-2026
+thym | 30 | kg | Estimation-12-2026
+laurier | 40 | kg | Estimation-12-2026
+safran | 15000 | kg | Estimation-12-2026
+levure | 20 | kg | Estimation-12-2026
+levure-boulanger | 25 | kg | Estimation-12-2026
+chocolat-noir | 40 | kg | Estimation-12-2026
+cacao | 40 | kg | Estimation-12-2026
+vanille | 25 | kg | Estimation-12-2026
+lait-coco | 15 | l | Estimation-12-2026
+noix-coco | 20 | kg | Estimation-12-2026
+amande | 45 | kg | Estimation-12-2026
+noix | 45 | kg | Estimation-12-2026
+noisette | 60 | kg | Estimation-12-2026
+pistache | 90 | kg | Estimation-12-2026
+cajou | 70 | kg | Estimation-12-2026
+cacahuete | 18 | kg | Estimation-12-2026
+pignon | 250 | kg | Estimation-12-2026
+sesame | 18 | kg | Estimation-12-2026
+tahini | 30 | kg | Estimation-12-2026
+chia | 40 | kg | Estimation-12-2026
+confiture | 12 | kg | Estimation-12-2026
+
+pain-mie | 6 | kg | Estimation-12-2026
+baguette | 0.25 | pièce | Estimation-12-2026
+pain-pita | 0.4 | pièce | Estimation-12-2026
+pain-burger | 0.5 | pièce | Estimation-12-2026
+brick | 0.12 | pièce | Estimation-12-2026
+pate-feuilletee | 3.5 | pièce | Estimation-12-2026
+chapelure | 6 | kg | Estimation-12-2026
+tortilla-mais | 25 | kg | Estimation-12-2026
+chips-mais | 30 | kg | Estimation-12-2026
+tofu | 30 | kg | Estimation-12-2026
+lait-soja | 9 | l | Estimation-12-2026
+pate-curry | 60 | kg | Estimation-12-2026
+mayonnaise | 12 | kg | Estimation-12-2026
+moutarde | 12 | kg | Estimation-12-2026
+ketchup | 9 | kg | Estimation-12-2026
+sardine | 20 | kg | Estimation-12-2026
+anchois | 60 | kg | Estimation-12-2026
+capres | 25 | kg | Estimation-12-2026
+olives-noires | 12 | kg | Estimation-12-2026
+bouillon | 0.15 | pièce | Estimation-12-2026
+
+beurre | 30 | kg | Estimation-12-2026
+creme | 15 | kg | Estimation-12-2026
+mozzarella | 30 | kg | Estimation-12-2026
+parmesan | 80 | kg | Estimation-12-2026
+ricotta | 25 | kg | Estimation-12-2026
+fromage-frais | 15 | kg | Estimation-12-2026
+emmental | 40 | kg | Estimation-12-2026
+cheddar | 40 | kg | Estimation-12-2026
+halloumi | 45 | kg | Estimation-12-2026
+ghee | 50 | kg | Estimation-12-2026
+yaourt-grec | 8 | kg | Estimation-12-2026
+lben | 1.5 | l | Estimation-12-2026
+
+boeuf | 38.5 | kg | Ellouhoum-12-2026
+viande-hachee | 38.5 | kg | Ellouhoum-12-2026
+agneau | 48 | kg | LaPresse-10-2026
+cuisse-poulet | 9 | kg | LaPresse-03-2026
+poulet-entier | 8.9 | kg | TN-Sfax-09-2026
+dinde | 18 | kg | Estimation-12-2026
+merguez | 30 | kg | Estimation-12-2026
+foie-volaille | 12 | kg | Estimation-12-2026
+saumon | 70 | kg | Estimation-12-2026
+loup | 25 | kg | TN-Sfax-09-2026
+poisson-blanc | 25 | kg | Estimation-12-2026
+crevette | 35 | kg | Estimation-12-2026
+calamar | 30 | kg | Estimation-12-2026
+moule | 15 | kg | Estimation-12-2026

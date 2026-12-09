@@ -318,8 +318,9 @@ class ServicePlanning extends ChangeNotifier {
       final facteur = repas.portions / recette.portions;
       for (final l in recette.lignes) {
         final produit = catalogue.rechercherProduit(l.ingredient);
-        if (produit == null) continue;
-        total += l.quantite * facteur * produit.prixDT / produit.contenu.quantite;
+        total += produit == null
+            ? l.ingredient.prixReference(l.quantite * facteur, l.unite) ?? 0
+            : l.quantite * facteur * produit.prixDT / produit.contenu.quantite;
       }
     }
     return total;

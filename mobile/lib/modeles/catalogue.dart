@@ -20,7 +20,7 @@ class Catalogue {
   List<Produit> get produits => List.unmodifiable(_produits);
 
   /// Le produit du catalogue qui correspond à l'ingrédient (le moins cher à l'unité),
-  /// ou null : l'ingrédient est alors « à acheter ailleurs ».
+  /// ou null : l'ingrédient est alors chiffré à son prix de référence (« au marché »).
   Produit? rechercherProduit(Ingredient ingredient) {
     final candidats = _produits.where((p) => p.ingredient == ingredient).toList();
     if (candidats.isEmpty) return null;

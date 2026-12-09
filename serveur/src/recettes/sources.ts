@@ -117,11 +117,28 @@ export async function photoCommons(
     .filter((c) => c.score >= 0.5)
     .sort((a, b) => b.score - a.score || (a.p.index ?? 99) - (b.p.index ?? 99));
   for (const { p } of candidates) {
-    const info = p.imageinfo?.[0];
-    const licence = info?.extmetadata?.LicenseShortName?.value ?? '';
-    if (!info?.thumburl || !LICENCES_LIBRES.test(licence)) continue;
-    const auteur = (info.extmetadata?.Artist?.value ?? 'auteur inconnu').replace(/<[^>]+>/g, '').trim();
-    return { url: info.thumburl, auteur, licence, page: info.descriptionurl };
+    const photo = photoLibre(p.imageinfo?.[0]);
+    if (photo) return photo;
   }
   return null;
+}
+
+type InfoImage = NonNullable<NonNullable<NonNullable<ImagesCommons['query']>['pages']>[string]['imageinfo']>[number];
+
+/** La photo si sa licence est libre ; sinon null. */
+function photoLibre(info: InfoImage | undefined): { url: string; auteur: string; licence: string; page: string } | null {
+  const licence = info?.extmetadata?.LicenseShortName?.value ?? '';
+  if (!info?.thumburl || !LICENCES_LIBRES.test(licence)) return null;
+  const auteur = (info.extmetadata?.Artist?.value ?? 'auteur inconnu').replace(/<[^>]+>/g, '').trim();
+  return { url: info.thumburl, auteur, licence, page: info.descriptionurl };
+}
+
+/** Un fichier précis de Wikimedia Commons (« File:Nom.jpg »), choisi par l'équipe ; null si sa licence n'est pas libre. */
+export async function photoFichierCommons(
+  telecharger: Telecharger,
+  fichier: string,
+): Promise<{ url: string; auteur: string; licence: string; page: string } | null> {
+  const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(fichier)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640`;
+  const r = (await telecharger(url)) as ImagesCommons;
+  return photoLibre(Object.values(r.query?.pages ?? {})[0]?.imageinfo?.[0]);
 }

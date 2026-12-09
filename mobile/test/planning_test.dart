@@ -109,10 +109,10 @@ void main() {
       expect(planning.kcalDuJour(planning.dateDebut), 1960);
     });
 
-    test('coutEstime() = 83,660 DT, dans le budget de 90 DT', () async {
+    test('coutEstime() = 85,400 DT, dans le budget de 90 DT', () async {
       final d = await preparer();
       final planning = await d.planning.genererSemaine(await inscrireYasmine(d));
-      expect(planning.coutEstime(), closeTo(83.660, 1e-9));
+      expect(planning.coutEstime(), closeTo(85.400, 1e-9));
       expect(d.planning.depassement, isNull);
     });
 
@@ -125,7 +125,7 @@ void main() {
       await d.profil.finaliserProfil(u);
       await d.planning.genererSemaine(u);
       final depassement = d.planning.depassement!;
-      expect(depassement.ecart, closeTo(3.660, 1e-9));
+      expect(depassement.ecart, closeTo(5.400, 1e-9));
       expect(depassement.plusChers, hasLength(3));
     });
 
@@ -167,8 +167,8 @@ void main() {
       final ecart = d.planning.ecartDePrix(diner, choix);
       await d.planning.remplacer(diner, choix);
       expect(diner.recette, choix);
-      expect(planning.coutEstime(), closeTo(83.660 + ecart, 1e-9));
-      expect(d.courses.liste!.totalDT, closeTo(83.660 + ecart, 1e-9));
+      expect(planning.coutEstime(), closeTo(85.400 + ecart, 1e-9));
+      expect(d.courses.liste!.totalDT, closeTo(85.400 + ecart, 1e-9));
     });
   });
 }

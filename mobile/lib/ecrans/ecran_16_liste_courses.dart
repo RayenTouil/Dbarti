@@ -155,7 +155,7 @@ class _LigneArticle extends StatelessWidget {
   String get _detail {
     final a = article;
     if (a.dejaALaMaison) return 'Déjà à la maison';
-    if (a.aAcheterAilleurs()) return 'À acheter ailleurs · ${formaterQuantite(a.quantite, a.unite)}';
+    if (a.aAcheterAilleurs()) return 'Au marché · ${formaterQuantite(a.quantite, a.unite)}';
     final p = a.produit!, n = a.nbConditionnements;
     if (n <= 1) return p.vendu;
     if (p.vendu != p.conditionnement || !p.conditionnement.startsWith('1 ')) return '$n × ${p.vendu}';
@@ -194,7 +194,7 @@ class _LigneArticle extends StatelessWidget {
                 ),
               ),
               Text(
-                a.aAcheterAilleurs() ? '?' : formaterDT(a.prixDT, unite: false),
+                a.prixDT > 0 ? formaterDT(a.prixDT, unite: false) : '',
                 style: Textes.corpsFort.copyWith(decoration: barre),
               ),
             ],

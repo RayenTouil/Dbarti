@@ -36,7 +36,7 @@ class ListeCourses {
 
   /// Construit les articles à partir des 21 repas (séquence 5, messages 3 à 13) :
   /// les quantités d'un même ingrédient sont additionnées, puis chaque ingrédient est
-  /// associé au produit du catalogue (ou marqué « à acheter ailleurs »).
+  /// associé au produit du catalogue (sinon chiffré à son prix de référence, « au marché »).
   /// Les articles déjà cochés « déjà à la maison » le restent.
   void generer(PlanningSemaine planning) {
     final dejaALaMaison = {for (final a in _articles) if (a.dejaALaMaison) a.ingredient.id};
@@ -57,7 +57,7 @@ class ListeCourses {
       }
     }
 
-    // Un produit par ingrédient, sinon « à acheter ailleurs » (messages 9 à 13).
+    // Un produit par ingrédient, sinon le prix de référence de l'ingrédient (« au marché »).
     _articles.clear();
     for (final entree in quantites.entries) {
       final ingredient = entree.key;
@@ -70,6 +70,8 @@ class ListeCourses {
             'Unité incohérente pour ${ingredient.nom} : ${contenu.unite} / ${unites[ingredient]}');
         final nb = (besoin / contenu.quantite - 1e-9).ceil().clamp(1, 1000);
         prix = _arrondi(nb * produit.prixDT);
+      } else {
+        prix = _arrondi(ingredient.prixReference(besoin, unites[ingredient]!) ?? 0);
       }
       _articles.add(ArticleCourse(
         quantite: besoin,
@@ -85,7 +87,7 @@ class ListeCourses {
     calculerTotal();
   }
 
-  /// Somme des articles à acheter, sans ceux « déjà à la maison » ni ceux « à acheter ailleurs ».
+  /// Somme des articles à acheter, sans ceux « déjà à la maison ».
   double calculerTotal() {
     _totalDT = _arrondi(_articles.fold(0.0, (s, a) => s + a.prixCompte));
     return _totalDT;

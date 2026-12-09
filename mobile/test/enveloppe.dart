@@ -26,7 +26,7 @@ Widget enveloppe(Dependances d, Widget ecran) => MultiProvider(
       ),
     );
 
-/// Leïla, 4 personnes, 200 DT, avec sa semaine et sa liste de courses.
+/// Leïla, 4 personnes, 260 DT, avec sa semaine et sa liste de courses.
 Future<Dependances> familleAvecSemaine() async {
   final d = await preparer();
   final u = await d.auth.inscrire('Leïla Ben Salem', 'leila@exemple.tn', 'jasmin2024', true);
@@ -50,7 +50,7 @@ Future<Dependances> familleAvecSemaine() async {
       'cuisinesPreferees': ['Orientale', 'Italienne'],
       'tempsMaxMinutes': 30,
     })
-    ..enregistrerEtape(5, {'nbPersonnes': 4, 'budgetHebdoDT': 200.0, 'enseigne': t.enseigne('carrefour')})
+    ..enregistrerEtape(5, {'nbPersonnes': 4, 'budgetHebdoDT': 260.0, 'enseigne': t.enseigne('carrefour')})
     ..enregistrerEtape(6, {
       'equipements': [
         for (final e in [TypeEquipement.plaque, TypeEquipement.casserole, TypeEquipement.poele, TypeEquipement.microOndes])

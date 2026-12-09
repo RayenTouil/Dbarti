@@ -1,0 +1,4 @@
+# Photo choisie par l'équipe quand la recherche automatique s'est trompée de plat.
+# « Titre exact | File:Nom du fichier.jpg » : ce fichier de Wikimedia Commons (licence libre) ;
+# « Titre exact | ingrédient » : la photo de l'ingrédient principal du plat.
+# Appliqué par « npm run photos » (chaque nuit).

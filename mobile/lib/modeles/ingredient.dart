@@ -11,7 +11,9 @@ class Ingredient {
     bool estLocal = true,
     this.photoUrl,
     this.creditPhoto,
-  })  : _id = id,
+    Map<String, double> prixParUnite = const {},
+  })  : _prixParUnite = Map.unmodifiable(prixParUnite),
+        _id = id,
         _nom = nom,
         _rayon = rayon,
         _kcalPour100g = kcalPour100g,
@@ -28,6 +30,14 @@ class Ingredient {
   /// Photo libre (Wikimedia Commons) et son crédit « auteur, licence », si elle existe.
   final String? photoUrl;
   final String? creditPhoto;
+
+  /// Prix de référence en dinars pour 1 g, 1 ml, 1 pièce ou 1 pot (serveur/donnees/monde/prix.txt) :
+  /// il chiffre l'ingrédient quand le catalogue de l'enseigne ne le vend pas.
+  final Map<String, double> _prixParUnite;
+
+  /// Prix de [quantite] dans l'[unite] des recettes ; null sans prix de référence pour cette unité.
+  double? prixReference(double quantite, String unite) =>
+      _prixParUnite[unite] == null ? null : quantite * _prixParUnite[unite]!;
 
   String get id => _id;
   String get nom => _nom;
@@ -50,6 +60,10 @@ class Ingredient {
         creditPhoto: switch (j['photo']) {
           {'licence': final String licence} && final Map p => '${p['auteur'] ?? 'auteur inconnu'}, $licence',
           _ => null,
+        },
+        prixParUnite: {
+          for (final MapEntry(:key, :value) in ((j['prixParUnite'] as Map?) ?? const {}).entries)
+            key as String: (value as num).toDouble(),
         },
       );
 

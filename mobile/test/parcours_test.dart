@@ -137,7 +137,7 @@ void main() {
 
     // Accueil : le plat du moment (mardi 9 h), sans calendrier
     expect(find.text('Bonjour Yasmine'), findsOneWidget);
-    expect(find.text(_n('83,660 DT')), findsOneWidget);
+    expect(find.text(_n('85,400 DT')), findsOneWidget);
     expect(d.planning.planning!.repas, hasLength(21));
     expect(d.auth.utilisateurCourant!.plannings, hasLength(1));
     await _appuyer(t, find.byKey(const Key('voir-7-jours')));
@@ -167,13 +167,13 @@ void main() {
     final d = await _yasmine(t);
     await _ouvrir(t, d);
     await _appuyer(t, find.text('Courses').last);
-    expect(find.text(_n('83,660 DT')), findsOneWidget);
-    expect(find.text('Il reste ${_n('6,340 DT')} sur 90'), findsOneWidget);
+    expect(find.text(_n('85,400 DT')), findsOneWidget);
+    expect(find.text('Il reste ${_n('4,600 DT')} sur 90'), findsOneWidget);
     await _appuyer(t, find.byKey(const Key('article-datte')));
     expect(find.text('Déjà à la maison'), findsOneWidget);
-    expect(d.courses.liste!.totalDT, closeTo(77.160, 1e-9));
+    expect(d.courses.liste!.totalDT, closeTo(78.900, 1e-9));
     await t.scrollUntilVisible(find.byKey(const Key('article-huile-olive')), 200, scrollable: find.byType(Scrollable).first);
-    expect(find.textContaining('À acheter ailleurs'), findsOneWidget);
+    expect(find.textContaining('Au marché'), findsOneWidget);
   });
 
   testWidgets('connexion : mauvais mot de passe, puis le bon', (t) async {
@@ -211,10 +211,10 @@ void main() {
     await _appuyer(t, find.byKey(const Key('modifier-5')));
     await _regler(t, 'curseur-budget', -2); // 90 → 80
     await _appuyer(t, find.text('Enregistrer'));
-    expect(d.planning.depassement!.ecart, closeTo(3.660, 1e-9));
+    expect(d.planning.depassement!.ecart, closeTo(5.400, 1e-9));
     await _appuyer(t, find.text('Semaine'));
     await t.scrollUntilVisible(find.byKey(const Key('depassement')), 200, scrollable: find.byType(Scrollable).first);
-    expect(find.textContaining('dépasse votre budget de 3,660'), findsOneWidget);
+    expect(find.textContaining('dépasse votre budget de 5,400'), findsOneWidget);
   });
 
   testWidgets('visiteur : lit et cherche les recettes ; le reste demande un compte', (t) async {

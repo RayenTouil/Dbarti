@@ -24,28 +24,32 @@ void main() {
       expect(parIngredient['pois-chiche']!.prixDT, closeTo(4.900, 1e-9));
       // Thon : 2 × 160 g → 2 boîtes
       expect(parIngredient['thon']!.nbConditionnements, 2);
-      // 19 produits de l'enseigne + 1 article « à acheter ailleurs »
+      // 19 produits de l'enseigne + l'huile d'olive au marché
       expect(liste.articles, hasLength(20));
     });
 
-    test('ingrédient absent du catalogue : « à acheter ailleurs », sans prix', () async {
+    test('ingrédient absent du catalogue : « au marché », au prix de référence, compté dans le total', () async {
       final d = await preparer();
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
-      final ailleurs = liste.articles.where((a) => a.aAcheterAilleurs()).toList();
-      expect(ailleurs.map((a) => a.ingredient.id), ['huile-olive']);
-      expect(ailleurs.single.produit, isNull);
-      expect(ailleurs.single.prixDT, 0);
-      expect(ailleurs.single.prixCompte, 0);
+      final marche = liste.articles.where((a) => a.auMarche).toList();
+      expect(marche.map((a) => a.ingredient.id), ['huile-olive']);
+      final huile = marche.single;
+      expect(huile.produit, isNull);
+      // Huile d'olive : 12 DT le litre (prix.txt, UTAP novembre 2026).
+      expect(huile.prixDT, closeTo((huile.quantite * 0.012 * 1000).round() / 1000, 1e-9));
+      expect(huile.prixDT, greaterThan(0));
+      expect(huile.prixCompte, huile.prixDT);
+      expect(liste.articles.where((a) => a.aAcheterAilleurs() && !a.auMarche), isEmpty);
     });
 
-    test('total 83,660 DT et reste du budget 6,340 DT', () async {
+    test('total 85,400 DT et reste du budget 4,600 DT', () async {
       final d = await preparer();
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
-      expect(liste.calculerTotal(), closeTo(83.660, 1e-9));
-      expect(liste.resteBudget(90), closeTo(6.340, 1e-9));
-      expect(formaterDT(liste.totalDT), '83,660 DT');
-      expect(formaterDT(liste.resteBudget(90)), '6,340 DT');
-      expect(liste.nbArticlesComptes, 19);
+      expect(liste.calculerTotal(), closeTo(85.400, 1e-9));
+      expect(liste.resteBudget(90), closeTo(4.600, 1e-9));
+      expect(formaterDT(liste.totalDT), '85,400 DT');
+      expect(formaterDT(liste.resteBudget(90)), '4,600 DT');
+      expect(liste.nbArticlesComptes, 20);
     });
 
     test('articles par rayon, dans l’ordre du parcours en magasin', () async {
@@ -61,11 +65,11 @@ void main() {
       final dattes = liste.articles.firstWhere((a) => a.ingredient.id == 'datte');
       await d.courses.marquerArticle(dattes);
       expect(dattes.dejaALaMaison, isTrue);
-      expect(liste.totalDT, closeTo(83.660 - 6.500, 1e-9));
-      expect(liste.resteBudget(90), closeTo(12.840, 1e-9));
+      expect(liste.totalDT, closeTo(85.400 - 6.500, 1e-9));
+      expect(liste.resteBudget(90), closeTo(11.100, 1e-9));
       await d.courses.marquerArticle(dattes);
       expect(dattes.dejaALaMaison, isFalse);
-      expect(liste.totalDT, closeTo(83.660, 1e-9));
+      expect(liste.totalDT, closeTo(85.400, 1e-9));
     });
 
     test('« déjà à la maison » reste coché quand la liste est régénérée', () async {
@@ -75,7 +79,7 @@ void main() {
       await d.courses.marquerArticle(liste.articles.firstWhere((a) => a.ingredient.id == 'lait'));
       final nouvelle = await d.courses.genererListe(planning);
       expect(nouvelle.articles.firstWhere((a) => a.ingredient.id == 'lait').dejaALaMaison, isTrue);
-      expect(nouvelle.totalDT, closeTo(83.660 - 1.450, 1e-9));
+      expect(nouvelle.totalDT, closeTo(85.400 - 1.450, 1e-9));
     });
 
     test('catalogue de plus de 7 jours : prix « indicatifs »', () async {
@@ -131,10 +135,10 @@ void main() {
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
       final achat = await d.courses.acheter(liste, ModeAchat.livraison);
       expect(achat.mode, ModeAchat.livraison);
-      expect(achat.montantDT, closeTo(83.660, 1e-9));
+      expect(achat.montantDT, closeTo(85.400, 1e-9));
       expect(d.courses.lien, 'https://www.carrefour.tn');
       expect(pressePapiers, contains('Tomates fraîches'));
-      expect(pressePapiers, contains('À acheter ailleurs'));
+      expect(pressePapiers, contains('Au marché'));
     });
 
     test('MAGASIN : lien d’itinéraire vers l’enseigne', () async {

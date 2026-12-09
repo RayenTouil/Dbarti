@@ -1,9 +1,12 @@
 // Donne une photo libre (Wikimedia Commons, avec auteur et licence) à chaque ingrédient puis à chaque
 // recette. Un plat sans photo trouvée prend celle de son ingrédient principal.
 //   npm run photos -- --max=2000   (nombre maximal de recherches sur Commons)
+import { readFileSync } from 'node:fs';
+
+import { normaliser } from '../commun/correspondance.js';
 import type { Ingredient, Recette } from '../commun/types.js';
-import { photoDeSecours, recherches, type Photo } from '../recettes/photos.js';
-import { photoCommons, telechargerJson } from '../recettes/sources.js';
+import { lirePhotosChoisies, photoDeSecours, recherches, type Photo } from '../recettes/photos.js';
+import { photoCommons, photoFichierCommons, telechargerJson } from '../recettes/sources.js';
 import { contact, exiger, option, stockage } from './commun.js';
 
 exiger('GOOGLE_APPLICATION_CREDENTIALS');
@@ -48,8 +51,28 @@ for (const i of ingredients.values()) {
 }
 
 // 2. Les recettes : leur propre photo, sinon celle de leur ingrédient principal.
-type RecettePhoto = Recette & { nomPhoto?: string; photoCherchee?: boolean; photoDe?: string };
+type RecettePhoto = Recette & { nomPhoto?: string; photoCherchee?: boolean; photoDe?: string; photoChoisie?: string };
 const recettes = [...(await s.lire('recettes')).values()].map((r) => r as unknown as RecettePhoto);
+
+// 2a. Les photos choisies par l'équipe (donnees/monde/photos.txt) remplacent celles qui se trompaient de plat.
+const choisies = lirePhotosChoisies(readFileSync(new URL('../../donnees/monde/photos.txt', import.meta.url), 'utf8'));
+let corrigees = 0;
+for (const r of recettes) {
+  const choix = choisies.get(normaliser(r.titre));
+  if (!choix || r.photoChoisie === choix) continue;
+  const p = choix === 'ingrédient' ? photoDeSecours(r.lignes ?? [], ingredients) : await photoFichierCommons(t, choix).catch(() => undefined);
+  if (choix !== 'ingrédient') await pause();
+  if (!p) {
+    console.warn(`choisie  ${r.titre} : ${choix} introuvable ou non libre`);
+    continue;
+  }
+  const maj = { ...enPhoto(p), photoDe: 'ingredient' in p ? p.ingredient : null, photoChoisie: choix, photoCherchee: true };
+  await s.ecrire('recettes', [[r.id, maj]]);
+  Object.assign(r, maj);
+  corrigees++;
+  console.log(`choisie  ${r.titre}`);
+}
+console.log(`Photos choisies par l'équipe : ${corrigees} appliquée(s).`);
 let propres = 0, secours = 0, sans = 0;
 for (const r of recettes) {
   // Déjà une photo : on garde, sauf une photo de secours dont le plat n'a pas encore été cherché.

@@ -1,4 +1,5 @@
 // Choix des photos libres : d'abord le plat lui-même, sinon son ingrédient principal.
+import { normaliser } from '../commun/correspondance.js';
 import type { Ingredient, Ligne } from '../commun/types.js';
 
 export interface Photo {
@@ -37,4 +38,21 @@ export function photoDeSecours(
     if (i?.photoUrl && i.photo) return { url: i.photoUrl, ...i.photo, auteur: i.photo.auteur ?? 'auteur inconnu', ingredient: i.id };
   }
   return null;
+}
+
+/** « ingrédient » : la photo de l'ingrédient principal ; sinon un fichier de Wikimedia Commons (« File:… »). */
+export type PhotoChoisie = 'ingrédient' | `File:${string}`;
+
+/** Lit `donnees/monde/photos.txt` : « Titre exact | File:Nom.jpg » ou « Titre exact | ingrédient ». */
+export function lirePhotosChoisies(texte: string): Map<string, PhotoChoisie> {
+  const choix = new Map<string, PhotoChoisie>();
+  for (const ligne of texte.split('\n').map((l) => l.trim())) {
+    if (!ligne || ligne.startsWith('#')) continue;
+    const [titre, valeur] = ligne.split('|').map((x) => x.trim());
+    if (!titre || !valeur || !(valeur === 'ingrédient' || valeur.startsWith('File:'))) {
+      throw new Error(`photo choisie illisible : « ${ligne} »`);
+    }
+    choix.set(normaliser(titre), valeur as PhotoChoisie);
+  }
+  return choix;
 }

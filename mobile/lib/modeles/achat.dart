@@ -62,13 +62,14 @@ class Achat {
         }
       }
       for (final a in aAcheter.where((a) => a.aAcheterAilleurs())) {
-        ailleurs.add('- ${a.ingredient.nom} · ${formaterQuantite(a.quantite, a.unite)}');
+        ailleurs.add('- ${a.ingredient.nom} · ${formaterQuantite(a.quantite, a.unite)}'
+            '${a.auMarche ? ' · ${formaterDT(a.prixDT)}' : ''}');
       }
     });
     if (ailleurs.isNotEmpty) {
       b
         ..writeln()
-        ..writeln('À acheter ailleurs')
+        ..writeln('Au marché')
         ..writeAll(ailleurs, '\n');
     }
     return b.toString().trim();

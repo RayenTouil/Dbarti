@@ -4,6 +4,7 @@
 //   npm run semer
 import { readdirSync, readFileSync } from 'node:fs';
 
+import { lirePrix } from '../commun/prix.js';
 import { lireExceptionsDeRole, roleDe } from '../commun/role.js';
 import { lireIngredients, lireRecettes } from '../recettes/monde.js';
 import { exiger, stockage } from './commun.js';
@@ -15,6 +16,8 @@ const json = (nom: string) => JSON.parse(readFileSync(new URL(nom, app), 'utf8')
 
 const ingredients = lireIngredients(readFileSync(new URL('ingredients.txt', monde), 'utf8'));
 const parId = new Map(ingredients.map((i) => [i.id, i]));
+// Le prix de référence sert quand le catalogue Carrefour ne relie pas l'ingrédient.
+const prix = lirePrix(readFileSync(new URL('prix.txt', monde), 'utf8'), parId);
 const roles = lireExceptionsDeRole(readFileSync(new URL('roles.txt', monde), 'utf8'));
 const recettes = readdirSync(monde).filter((f) => f.startsWith('recettes-')).flatMap((f) => {
   const { recettes, erreurs } = lireRecettes(readFileSync(new URL(f, monde), 'utf8'), parId, roles);
@@ -23,7 +26,10 @@ const recettes = readdirSync(monde).filter((f) => f.startsWith('recettes-')).fla
 });
 
 const s = stockage();
-await s.ecrire('ingredients', ingredients.map((i) => [i.id, { ...i }] as const));
+await s.ecrire('ingredients', ingredients.map((i) => [i.id, {
+  ...i,
+  ...(prix.has(i.id) ? { prixParUnite: prix.get(i.id)!.parUnite, prixSource: prix.get(i.id)!.source } : {}),
+}] as const));
 
 // Les 22 recettes de l'application, avec ce que l'agent local sait d'elles.
 const savoir = json('agent_ia.json');

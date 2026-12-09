@@ -4,7 +4,7 @@ import 'referentiel.dart';
 
 /// ArticleCourse — une ligne de la liste de courses.
 /// Associations : « pour » → Ingredient [1] ; « associé à » → Produit [0..1]
-/// (0 : l'ingrédient n'est pas au catalogue, il est « à acheter ailleurs »).
+/// (0 : l'ingrédient n'est pas au catalogue ; il s'achète « au marché », à son prix de référence).
 ///
 /// Écart documenté : [nbRecettes] (privé) garde le nombre de repas qui utilisent
 /// l'ingrédient, affiché à l'écran 16 (« 1 kg · 4 recettes »).
@@ -52,8 +52,11 @@ class ArticleCourse {
   /// Vrai si aucun produit de l'enseigne ne correspond à l'ingrédient.
   bool aAcheterAilleurs() => _produit == null;
 
-  /// Prix compté dans le total : 0 si l'article est déjà à la maison ou à acheter ailleurs.
-  double get prixCompte => _dejaALaMaison || _produit == null ? 0 : _prixDT;
+  /// Hors du catalogue de l'enseigne, chiffré au prix de référence (marché, boucherie, vrac).
+  bool get auMarche => _produit == null && _prixDT > 0;
+
+  /// Prix compté dans le total : 0 si l'article est déjà à la maison.
+  double get prixCompte => _dejaALaMaison ? 0 : _prixDT;
 
   factory ArticleCourse.depuisJson(Map<String, dynamic> j, Referentiel r, Produit? Function(String) produit) =>
       ArticleCourse(

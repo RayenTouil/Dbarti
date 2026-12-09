@@ -45,7 +45,7 @@ Le style **Glaçure** vient de la poterie émaillée de Nabeul : un émail qui c
 
 ## Captures
 
-Écrans dessinés par Flutter en 360 × 800 dp, avec la famille de Leïla (4 personnes, 200 DT par semaine chez Carrefour, allergie aux arachides, sans four ni mixeur).
+Écrans dessinés par Flutter en 360 × 800 dp, avec la famille de Leïla (4 personnes, 260 DT par semaine chez Carrefour, allergie aux arachides, sans four ni mixeur).
 
 | Bienvenue (01) | La semaine se remplit (12g) | Aujourd'hui (12) | Les 7 jours (12s) |
 |---|---|---|---|
@@ -182,9 +182,9 @@ Les choix et les points ambigus sont détaillés dans [PLAN.md](PLAN.md).
 `flutter test` lance :
 
 - `profil_test.dart` : `calculerBesoin()` (2 090 kcal pour le persona), facteurs d'activité, macros, limites du poids (30 à 250 kg), valeurs par défaut de l'étape Préférences ;
-- `planning_test.dart` : 21 repas exactement, filtre des allergènes (arachides) et des exclusions, adaptation « Sans mixeur », recette au four retirée, coût de 83,660 DT pour un budget de 90 DT, dépassement du budget, agent en panne (l'ancien planning reste), remplacement d'un repas ;
+- `planning_test.dart` : 21 repas exactement, filtre des allergènes (arachides) et des exclusions, adaptation « Sans mixeur », recette au four retirée, coût de 85,400 DT pour un budget de 90 DT, dépassement du budget, agent en panne (l'ancien planning reste), remplacement d'un repas ;
 - `accompagnement_test.dart` : un vrai plat midi et soir, accompagnement seulement pour un plat léger, féculent ou salade selon le plat, allergies respectées, pas plus de deux fois le même plat ;
-- `courses_test.dart` : agrégation des quantités, « à acheter ailleurs », total de 83,660 DT et reste de 6,340 DT, « déjà à la maison », collecte, achat en livraison ou en magasin ;
+- `courses_test.dart` : agrégation des quantités, l'huile d'olive chiffrée au prix de référence (« au marché »), total de 85,400 DT et reste de 4,600 DT, « déjà à la maison », collecte, achat en livraison ou en magasin ;
 - `intro_test.dart` : les six pages, « Passer » et « Commencer », animations réduites et texte agrandi ;
 - `ton_test.dart` : aucun message qui doute (« prix estimé », « indicatif », « démonstration ») dans les écrans ;
 - `authentification_test.dart` : mot de passe haché et salé, connexion, formats, suppression du compte ;
