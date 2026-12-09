@@ -78,7 +78,7 @@ describe('les fichiers de l’équipe', () => {
 
 describe('étapes détaillées', () => {
   // Les fichiers déjà réécrits en étapes détaillées ; les autres suivent, par lots.
-  const DETAILLES = ['recettes-01-tunisie.txt', 'recettes-02-maghreb.txt', 'recettes-21-tunisie-suite.txt', 'recettes-22-maghreb-orient.txt', 'recettes-23-afrique-mediterranee.txt', 'recettes-24-europe.txt', 'recettes-25-inde-suite.txt', 'recettes-26-asie-suite.txt', 'recettes-27-ameriques-suite.txt', 'recettes-28-matin-et-americaines.txt', 'recettes-03-moyen-orient.txt', 'recettes-04-afrique.txt', 'recettes-05-mediterranee.txt'];
+  const DETAILLES = ['recettes-01-tunisie.txt', 'recettes-02-maghreb.txt', 'recettes-21-tunisie-suite.txt', 'recettes-22-maghreb-orient.txt', 'recettes-23-afrique-mediterranee.txt', 'recettes-24-europe.txt', 'recettes-25-inde-suite.txt', 'recettes-26-asie-suite.txt', 'recettes-27-ameriques-suite.txt', 'recettes-28-matin-et-americaines.txt', 'recettes-03-moyen-orient.txt', 'recettes-04-afrique.txt', 'recettes-05-mediterranee.txt', 'recettes-06-italie.txt', 'recettes-07-italie-suite.txt', 'recettes-08-france.txt'];
 
   it('une étape courte, une cuisson sans feu ni minuteur et un ingrédient oublié sont signalés', async () => {
     const { defautsDesEtapes } = await import('../commun/etapes.js');
