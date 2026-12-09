@@ -1,96 +1,96 @@
 # Royaume-Uni, Irlande, Australie, Nouvelle-Zélande, Afrique du Sud anglophone (rangées en « Américaine »)
 Fish and chips | AM | dj,di | 40 | 4 | pl,po | Royaume-Uni | fish and chips
 poisson-blanc 600 g, farine 150 g, pomme-de-terre 6 p, petits-pois 300 g, citron 1 p, huile-tournesol 150 ml
-Faites dorer les frites. {20} | Plongez le poisson dans une pâte farine-eau et faites-le frire. {6} | Faites cuire les petits pois et écrasez-les. {6} | Servez avec le citron.
+Préparation : épluchez les pommes de terre et coupez-les en grosses frites. Coupez le poisson blanc en 4 filets, séchez-les et salez-les. Mélangez la farine avec 200 ml d’eau très froide jusqu’à une pâte épaisse. | Faites dorer les frites dans l’huile de tournesol à feu moyen, en les retournant, jusqu’à ce qu’elles soient croustillantes. Égouttez-les. {20} | Plongez le poisson dans la pâte et faites-le frire dans la même huile à feu moyen, jusqu’à ce qu’il soit doré et gonflé. {6} | Faites cuire les petits pois dans l’eau bouillante salée à feu moyen, puis écrasez-les à la fourchette avec un peu de beurre. {6} | Servez le poisson sur les frites, avec la purée de petits pois et un quartier de citron.
 
 Shepherd’s pie à l’agneau | AM | dj,di | 70 | 6 | pl,ca,po,fo | Royaume-Uni | shepherds pie lamb
 agneau 600 g, carotte 2 p, oignon 1 p, petits-pois 150 g, concentre-tomate 30 g, pomme-de-terre 8 p, lait 200 ml, beurre 40 g
-Faites revenir l’agneau haché avec les légumes et le concentré. {15} | Préparez une purée. {25} | Couvrez la viande de purée. | Faites dorer au four. {25}
+Préparation : préchauffez le four à 200 °C. Hachez l’agneau au couteau. Coupez les carottes en petits dés, hachez l’oignon. Épluchez les pommes de terre. | Faites revenir l’agneau avec l’oignon, les carottes, les petits pois et le concentré de tomate à feu moyen, avec un verre d’eau, jusqu’à une sauce épaisse. {15} | Faites cuire les pommes de terre dans l’eau bouillante salée à feu moyen, puis écrasez-les avec le lait chaud et le beurre. {25} | Étalez la viande dans un plat, couvrez de purée et striez le dessus à la fourchette pour qu’il dore bien. | Faites dorer au four jusqu’à ce que le dessus soit croustillant et que la sauce bouillonne sur les bords. {25}
 
 Petit-déjeuner anglais végétarien | AM | pd | 25 | 2 | pl,po | Royaume-Uni | english breakfast
 oeuf 2 p, haricots-blancs 200 g, tomate-concassee 100 g, champignon 150 g, tomate 1 p, pain-mie 2 p
-Faites chauffer haricots et tomate concassée. {6} | Faites sauter champignons et demi-tomates. {6} | Faites cuire les œufs au plat. {3} | Servez avec les toasts.
+Préparation : rincez les haricots blancs cuits à l’eau froide et égouttez-les bien. Coupez les champignons en quartiers et la tomate en deux. | Faites chauffer les haricots et la tomate concassée avec une pincée de sucre et de sel à feu doux, jusqu’à une sauce épaisse. {6} | Faites sauter les champignons et les demi-tomates dans un filet d’huile à feu vif, jusqu’à ce qu’ils soient dorés. {6} | Faites cuire les œufs au plat à feu moyen, et faites griller le pain de mie à côté. {3} | Servez tout ensemble dans une grande assiette, avec les toasts : un petit-déjeuner qui tient jusqu’au soir.
 
 Porridge écossais aux pommes | AM | pd | 15 | 2 | pl,ca | Écosse | scottish porridge
 avoine 100 g, lait 400 ml, pomme 1 p, cannelle 1 g, miel 20 g
-Faites cuire l’avoine dans le lait en remuant. {8} | Râpez la pomme dedans. | Ajoutez la cannelle. | Servez avec le miel.
+Préparation : lavez la pomme. Mettez le lait et une pincée de sel dans une casserole. | Faites cuire les flocons d’avoine dans le lait à feu doux, en remuant sans arrêt, jusqu’à ce qu’ils soient crémeux. {8} | Râpez la pomme avec la peau directement dans le porridge et mélangez hors du feu. | Ajoutez la cannelle, versez dans des bols et servez avec un filet de miel : le petit-déjeuner d’Écosse pour les matins froids.
 
 Scones | AM | pd | 30 | 6 | fo | Royaume-Uni | scones
 farine 300 g, beurre 70 g, lait 150 ml, sucre 40 g, levure 12 g, confiture 80 g
-Sablez farine, levure, sucre et beurre. | Ajoutez le lait et formez une pâte. | Découpez des disques épais. | Faites cuire au four à 210 °C. {13}
+Préparation : préchauffez le four à 210 °C. Coupez le beurre froid en dés. Farinez une plaque. | Sablez du bout des doigts la farine, la levure, le sucre, une pincée de sel et le beurre, jusqu’à ce que le mélange ressemble à du sable. | Ajoutez le lait et formez rapidement une pâte, sans trop la travailler : elle doit rester un peu collante. | Étalez la pâte sur 3 cm d’épaisseur et découpez des disques avec un verre fariné, sans le tourner. | Faites cuire au four jusqu’à ce que les scones soient gonflés et dorés, et servez-les tièdes, ouverts, avec la confiture. {13}
 
 Cottage pie au bœuf | AM | dj,di | 70 | 6 | pl,ca,po,fo | Royaume-Uni | cottage pie
 viande-hachee 600 g, oignon 1 p, carotte 2 p, bouillon 1 p, pomme-de-terre 8 p, beurre 40 g, cheddar 60 g
-Faites revenir la viande et les légumes, mouillez de bouillon. {20} | Préparez une purée. {25} | Montez dans un plat et ajoutez le fromage. | Faites gratiner. {20}
+Préparation : préchauffez le four à 200 °C. Hachez l’oignon, coupez les carottes en petits dés. Faites fondre le cube de bouillon dans 300 ml d’eau chaude. Épluchez les pommes de terre. Râpez le cheddar. | Faites revenir la viande hachée, l’oignon et les carottes à feu moyen, en émiettant, puis mouillez de bouillon et laissez mijoter à feu doux. {20} | Faites cuire les pommes de terre dans l’eau bouillante salée à feu moyen, puis écrasez-les avec le beurre. {25} | Étalez la viande dans un plat, couvrez de purée et parsemez de fromage râpé. | Faites gratiner au four jusqu’à ce que le fromage soit doré et la sauce bouillonnante. {20}
 
 Soupe aux poireaux et pommes de terre | AM | dj,di | 35 | 4 | pl,ca,mx | Irlande | leek potato soup
 poireau 3 p, pomme-de-terre 4 p, oignon 1 p, beurre 30 g, lait 200 ml
-Faites fondre poireaux et oignon dans le beurre. {8} | Ajoutez pommes de terre et 1 L d’eau. {20} | Mixez. | Ajoutez le lait.
+Préparation : émincez les poireaux et lavez-les bien. Hachez l’oignon. Épluchez les pommes de terre et coupez-les en dés. | Faites fondre les poireaux et l’oignon dans le beurre à feu doux, à couvert, jusqu’à ce qu’ils soient tendres sans colorer. {8} | Ajoutez les pommes de terre et 1 litre d’eau, salez et laissez cuire à feu doux jusqu’à ce qu’elles s’écrasent. {20} | Mixez la soupe au mixeur plongeant jusqu’à ce qu’elle soit lisse et veloutée. | Ajoutez le lait, réchauffez sans bouillir et poivrez : une soupe simple et douce, d’Irlande.
 
 Irish stew | AM | dj,di | 120 | 4 | pl,ca | Irlande | irish stew
 agneau 700 g, pomme-de-terre 6 p, carotte 3 p, oignon 2 p, thym 2 g, persil 15 g
-Rangez viande et légumes en couches dans une cocotte. | Couvrez d’eau avec le thym. | Laissez mijoter. {100} | Parsemez de persil.
+Préparation : coupez l’agneau en gros morceaux. Épluchez les pommes de terre et coupez-les en rondelles épaisses. Coupez les carottes en rondelles, émincez les oignons. | Rangez la viande et les légumes en couches dans une cocotte, en salant et poivrant chaque couche, et finissez par des pommes de terre. | Couvrez d’eau froide juste à hauteur, ajoutez le thym et portez doucement à frémissement. | Laissez mijoter à feu doux, à couvert, sans remuer, jusqu’à ce que la viande soit fondante et la sauce épaissie par les pommes de terre. {100} | Parsemez de persil et servez dans des assiettes creuses : le plat national d’Irlande.
 
 Colcannon | AM | dj,di | 35 | 4 | pl,ca | Irlande | colcannon
 pomme-de-terre 6 p, chou 0.3 p, oignon-vert 3 p, beurre 40 g, lait 150 ml
-Faites cuire les pommes de terre. {20} | Faites cuire le chou émincé. {6} | Écrasez avec lait et beurre. | Ajoutez chou et oignon vert.
+Préparation : épluchez les pommes de terre et coupez-les en morceaux. Émincez le chou finement et les oignons verts en rondelles. | Faites cuire les pommes de terre dans l’eau bouillante salée à feu moyen, jusqu’à ce qu’elles soient tendres. {20} | Faites cuire le chou émincé dans un peu de beurre à feu moyen, à couvert, jusqu’à ce qu’il soit tendre. {6} | Écrasez les pommes de terre avec le lait chaud et le reste du beurre, jusqu’à une purée lisse. | Ajoutez le chou et les oignons verts, mélangez et servez avec un morceau de beurre fondant au centre.
 
 Jacket potato au thon | AM | dj,di | 70 | 4 | fo | Royaume-Uni | jacket potato
 pomme-de-terre 4 p, thon 200 g, mayonnaise 50 g, mais 100 g, cheddar 60 g
-Faites cuire les pommes de terre entières au four à 200 °C. {60} | Mélangez thon, mayonnaise et maïs. | Ouvrez les pommes de terre et garnissez. | Ajoutez le fromage.
+Préparation : préchauffez le four à 200 °C. Lavez les pommes de terre et piquez-les à la fourchette. Râpez le cheddar. | Faites cuire les pommes de terre entières au four, directement sur la grille, jusqu’à ce que la peau soit croustillante et le cœur fondant. {60} | Mélangez le thon égoutté, la mayonnaise et le maïs égoutté, avec du sel et du poivre. | Ouvrez les pommes de terre en croix, écrasez un peu la chair et garnissez de thon. Ajoutez le fromage râpé, qui fond sur la chaleur.
 
 Welsh rarebit | AM | dj | 15 | 2 | fo | Pays de Galles | welsh rarebit
 pain-mie 4 p, cheddar 150 g, moutarde 10 g, lait 40 ml, beurre 10 g
-Faites fondre fromage, lait, moutarde et beurre. {3} | Faites griller le pain. | Nappez de fromage. | Faites gratiner. {4}
+Préparation : râpez le cheddar. Allumez le gril du four pour qu’il soit bien chaud. | Faites fondre le fromage avec le lait, la moutarde et le beurre à feu doux, en remuant, jusqu’à une crème lisse. {3} | Faites griller le pain de mie au grille-pain ou à la poêle à feu moyen, jusqu’à ce qu’il soit doré. {3} | Nappez les toasts de crème au fromage jusqu’aux bords et posez-les sur une plaque. | Faites gratiner sous le gril du four jusqu’à ce que le fromage bouillonne et soit doré par endroits. {4}
 
 Curry de poulet à l’anglaise | AM | dj,di | 45 | 4 | pl,ca | Royaume-Uni | chicken curry british
 poulet 600 g, oignon 2 p, curry-poudre 10 g, tomate-concassee 400 g, pomme 1 p, riz 300 g, huile-tournesol 30 ml
-Faites revenir les oignons et le curry. {6} | Ajoutez poulet, tomates et pomme râpée. {25} | Laissez épaissir. | Servez avec le riz.
+Préparation : coupez le poulet en morceaux. Émincez les oignons. Épluchez et râpez la pomme. Rincez le riz. | Faites revenir les oignons avec le curry en poudre dans l’huile de tournesol à feu moyen, jusqu’à ce qu’ils soient tendres. {6} | Ajoutez le poulet, la tomate concassée et la pomme râpée, salez et laissez mijoter à feu doux. Faites cuire le riz à part. {25} | Laissez épaissir à découvert à feu doux : la pomme rend le curry doux et légèrement sucré. {5} | Servez avec le riz : le curry tel qu’on le mange dans les pubs anglais.
 
 Salade de betteraves au fromage frais | AM | dj,di | 10 | 4 | pl | Australie | beetroot salad
 betterave 4 p, roquette 100 g, fromage-frais 120 g, noix 40 g, vinaigre 15 ml, huile-olive 30 ml
-Coupez les betteraves. | Disposez sur la roquette. | Ajoutez fromage et noix. | Assaisonnez.
+Préparation : épluchez les betteraves cuites et coupez-les en quartiers. Lavez la roquette. Concassez les noix. | Mélangez le vinaigre, l’huile d’olive, du sel et du poivre jusqu’à une vinaigrette. | Disposez les betteraves en quartiers sur la roquette, dans un grand plat de service. | Ajoutez le fromage frais en petites cuillères et les noix, puis la vinaigrette au moment de servir.
 
 Pavlova aux fruits | AM | pd | 120 | 8 | fo | Australie | pavlova
 oeuf 4 p, sucre 220 g, maizena 10 g, vinaigre 5 ml, creme 250 g, fraise 250 g, kiwi 2 p
-Montez les blancs en neige avec le sucre. | Ajoutez fécule et vinaigre. | Faites cuire au four doux à 120 °C. {90} | Garnissez de crème fouettée et de fruits.
+Préparation : préchauffez le four à 120 °C. Séparez les blancs des jaunes d’œufs (gardez les jaunes pour une autre recette). Couvrez une plaque de papier cuisson. | Montez les blancs en neige ferme, puis ajoutez le sucre petit à petit en fouettant jusqu’à une meringue brillante. | Ajoutez la maïzena et le vinaigre en mélangeant délicatement, puis étalez en disque épais sur la plaque, avec un creux au centre. | Faites cuire au four doux jusqu’à ce que la meringue soit sèche dehors, puis laissez-la refroidir dans le four éteint. {90} | Garnissez de crème fouettée et de fraises et de kiwis en tranches, juste avant de servir.
 
 Toast à la crème de cacahuète et banane d’Australie | AM | pd | 5 | 2 | pl | Australie | banana toast
 pain-complet 4 p, beurre-cacahuete 40 g, banane 1 p, miel 10 g
-Faites griller le pain. | Tartinez de beurre de cacahuète. | Ajoutez la banane. | Arrosez de miel.
+Préparation : épluchez la banane et coupez-la en rondelles fines, en biais. | Faites griller le pain complet au grille-pain ou à la poêle à feu moyen, jusqu’à ce qu’il soit croustillant. {3} | Tartinez les toasts chauds de beurre de cacahuète : il fond un peu sur la chaleur. | Ajoutez les rondelles de banane et arrosez de miel : un petit-déjeuner rapide et rassasiant.
 
 Bol de quinoa et légumes rôtis | AM | dj,di | 40 | 4 | ca,fo | Australie | quinoa bowl
 quinoa 250 g, patate-douce 2 p, brocoli 1 p, pois-chiche 300 g, tahini 40 g, citron 1 p, huile-olive 30 ml
-Faites rôtir patates douces, brocoli et pois chiches. {25} | Faites cuire le quinoa. {15} | Mélangez tahini, citron et eau. | Montez les bols et nappez de sauce.
+Préparation : préchauffez le four à 210 °C. Épluchez les patates douces et coupez-les en cubes, détaillez le brocoli. Rincez les pois chiches et le quinoa. | Faites dorer au four les patates douces, le brocoli et les pois chiches mélangés à l’huile d’olive et au sel, jusqu’à ce qu’ils soient grillés. {25} | Faites cuire le quinoa dans deux fois son volume d’eau salée à feu doux, à couvert, jusqu’à ce qu’il ait tout absorbé. {15} | Mélangez le tahini, le jus du citron et de l’eau jusqu’à une sauce lisse. | Montez les bols avec le quinoa, les légumes rôtis, et nappez de sauce au tahini.
 
 Pie au poulet et champignons | AM | dj,di | 60 | 6 | po,fo | Royaume-Uni | chicken pie
 pate-feuilletee 1 p, poulet 500 g, champignon 250 g, oignon 1 p, creme 150 g, farine 20 g, oeuf 1 p
-Faites revenir poulet, oignon et champignons. {10} | Ajoutez farine et crème. {4} | Versez dans un plat et couvrez de pâte dorée à l’œuf. | Faites cuire au four à 200 °C. {30}
+Préparation : préchauffez le four à 200 °C. Coupez le poulet en cubes, émincez l’oignon et les champignons. Battez l’œuf. | Faites revenir le poulet, l’oignon et les champignons dans un filet d’huile à feu moyen, jusqu’à ce que le poulet soit doré. {10} | Saupoudrez de farine, remuez, puis ajoutez la crème et laissez épaissir à feu doux. {4} | Versez dans un plat, couvrez de pâte feuilletée, soudez les bords et badigeonnez d’œuf battu. | Faites cuire au four jusqu’à ce que la pâte soit gonflée et bien dorée. {30}
 
 Salade de patates douces et feta | AM | dj,di | 35 | 4 | fo | Nouvelle-Zélande | sweet potato feta salad
 patate-douce 3 p, roquette 100 g, feta 120 g, pignon 30 g, huile-olive 30 ml, vinaigre 15 ml
-Faites rôtir les patates douces en cubes. {25} | Disposez sur la roquette. | Ajoutez feta et pignons. | Assaisonnez.
+Préparation : préchauffez le four à 210 °C. Épluchez les patates douces et coupez-les en cubes. Lavez la roquette. | Faites dorer les patates douces au four avec la moitié de l’huile d’olive et du sel, jusqu’à ce qu’elles soient caramélisées. {25} | Faites griller les pignons à sec dans une poêle à feu moyen, en remuant, jusqu’à ce qu’ils soient blonds. {2} | Disposez la roquette, puis les patates douces tièdes, la feta émiettée et les pignons. | Assaisonnez avec le reste d’huile d’olive, le vinaigre, du sel et du poivre, et servez tiède.
 
 Kedgeree | AM | pd,dj | 35 | 4 | pl,ca | Royaume-Uni | kedgeree
 riz 300 g, poisson-blanc 400 g, oeuf 4 p, oignon 1 p, curry-poudre 5 g, beurre 30 g, persil 15 g
-Faites pocher le poisson et cuire les œufs durs. {10} | Faites revenir l’oignon avec le curry. {5} | Ajoutez le riz cuit et le poisson émietté. {4} | Ajoutez les œufs et le persil.
+Préparation : rincez le riz. Émincez l’oignon, hachez le persil. Mettez les œufs dans de l’eau froide. | Faites pocher le poisson blanc dans l’eau frissonnante à feu doux, et faites cuire les œufs durs à part, puis cuisez le riz dans l’eau bouillante salée. {10} | Faites revenir l’oignon avec le curry en poudre dans le beurre à feu moyen, jusqu’à ce qu’il soit tendre. {5} | Ajoutez le riz cuit et le poisson émietté, et faites sauter à feu moyen pour bien mélanger. {4} | Ajoutez les œufs en quartiers et le persil : un plat de riz au poisson venu de l’Inde coloniale.
 
 Crumble aux pommes | AM | pd | 50 | 6 | fo | Royaume-Uni | apple crumble
 pomme 6 p, farine 150 g, beurre 100 g, sucre 100 g, cannelle 2 g, avoine 40 g
-Coupez les pommes dans un plat avec la cannelle. | Sablez farine, sucre, beurre et avoine. | Couvrez les pommes. | Faites cuire au four à 180 °C. {35}
+Préparation : préchauffez le four à 180 °C. Épluchez les pommes, coupez-les en morceaux et mettez-les dans un plat avec la cannelle. | Sablez du bout des doigts la farine, le sucre, le beurre froid et les flocons d’avoine, jusqu’à obtenir de grosses miettes. | Couvrez les pommes de cette pâte émiettée, sans tasser, pour qu’elle reste croustillante. | Faites cuire au four jusqu’à ce que le dessus soit doré et que le jus des pommes bouillonne sur les bords. {35} | Servez tiède, avec un yaourt ou de la crème : le dessert du dimanche en Angleterre.
 
 Haricots blancs à la tomate sur toast | AM | pd,dj | 15 | 2 | pl,ca | Royaume-Uni | beans on toast
 haricots-blancs 300 g, tomate-concassee 200 g, sucre 5 g, pain-complet 4 p, beurre 10 g
-Faites mijoter haricots et tomate avec le sucre. {10} | Faites griller le pain. | Beurrez. | Versez les haricots dessus.
+Préparation : rincez les haricots blancs cuits à l’eau froide et égouttez-les bien. | Faites mijoter les haricots avec la tomate concassée, le sucre et du sel à feu doux, jusqu’à une sauce épaisse. {10} | Faites griller le pain complet au grille-pain ou à la poêle à feu moyen. {3} | Beurrez les toasts chauds et versez les haricots dessus : le repas rapide préféré des étudiants anglais.
 
 Bunny chow au curry de haricots | AM | dj,di | 40 | 4 | pl,ca | Afrique du Sud | bunny chow
 baguette 1 p, haricots-rouges 400 g, pomme-de-terre 2 p, tomate 2 p, oignon 1 p, curry-poudre 8 g, huile-tournesol 30 ml
-Préparez un curry de haricots et pommes de terre. {25} | Coupez le pain en tronçons et évidez-les. | Remplissez de curry. | Servez chaud.
+Préparation : épluchez les pommes de terre et coupez-les en dés. Hachez l’oignon, coupez les tomates en dés. Rincez les haricots rouges. | Faites revenir l’oignon avec le curry en poudre dans l’huile de tournesol à feu moyen, ajoutez les tomates, les pommes de terre, les haricots et un verre d’eau, et laissez mijoter à feu doux. {25} | Coupez la baguette en 4 tronçons et évidez-les en gardant le fond, comme des petits bols de pain. | Remplissez les tronçons de curry chaud et posez la mie retirée dessus comme un chapeau. | Servez chaud et mangez avec les mains, en trempant la mie : c’est le plat de rue de Durban.
 
 Soupe de courge et carotte au gingembre | AM | dj,di | 35 | 4 | pl,ca,mx | Australie | pumpkin carrot soup
 potiron 800 g, carotte 3 p, oignon 1 p, gingembre 15 g, lait-coco 200 ml
-Faites revenir oignon et gingembre. {4} | Ajoutez potiron, carottes et eau. {25} | Mixez. | Ajoutez le lait de coco.
+Préparation : épluchez le potiron et les carottes et coupez-les en morceaux. Hachez l’oignon, râpez le gingembre. | Faites revenir l’oignon et le gingembre dans un filet d’huile à feu moyen, jusqu’à ce qu’ils sentent bon. {4} | Ajoutez le potiron, les carottes et 1 litre d’eau, salez et laissez cuire à feu doux jusqu’à ce qu’ils soient tendres. {25} | Mixez la soupe au mixeur plongeant jusqu’à ce qu’elle soit parfaitement lisse. | Ajoutez le lait de coco, réchauffez sans bouillir et servez : une soupe orange, douce et parfumée.
 
 Fish pie | AM | dj,di | 60 | 6 | pl,ca,fo | Royaume-Uni | fish pie
 poisson-blanc 400 g, saumon 200 g, lait 500 ml, beurre 50 g, farine 40 g, pomme-de-terre 8 p, petits-pois 150 g
-Faites pocher le poisson dans le lait. {8} | Préparez une sauce avec ce lait. {8} | Mélangez poisson et petits pois, couvrez de purée. | Faites dorer au four. {25}
+Préparation : préchauffez le four à 200 °C. Épluchez les pommes de terre. Coupez le poisson blanc et le saumon en gros morceaux. | Faites pocher le poisson dans le lait à feu doux, sans bouillir, puis retirez-le et gardez le lait. Faites cuire les pommes de terre à part et écrasez-les. {8} | Préparez une sauce : faites fondre le beurre à feu doux, ajoutez la farine, puis le lait de cuisson en fouettant, jusqu’à ce qu’elle épaississe. {8} | Mélangez le poisson, les petits pois et la sauce dans un plat, puis couvrez de purée. | Faites dorer au four jusqu’à ce que le dessus soit doré et que la sauce bouillonne. {25}
