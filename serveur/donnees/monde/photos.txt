@@ -5,6 +5,7 @@
 Accras de poisson | File:Accras et sauce chili.jpg
 Ají de gallina | File:Ají de gallina.jpg
 Alloco | File:Aloko.jpg
+Assiette de merguez grillées, œufs et frites au four | ingrédient
 Attiéké au poisson | File:Breakfast of Attieke and fried fish (33403482835).jpg
 Avoine au cacao à la mexicaine | ingrédient
 Bacalhau à brás simplifié | File:Bacalhau a Bras.jpg
@@ -16,11 +17,13 @@ Bissara aux pois cassés | File:Thamarakt, purée de pois cassés à servir avec
 Bol de patates douces et œuf | ingrédient
 Bol d’avoine aux dattes et amandes | File:Oatmeal 4.jpg
 Boulettes de saucisse au fromage | ingrédient
+Boulettes de viande à la tunisienne | ingrédient
 Boulgour au poulet et aux amandes | ingrédient
 Bouza aux noisettes | ingrédient
 Brinjal moju | File:Sri Lankan cuisine - Achcharu, Brinjal moju, Fish embul thiyal.jpg
 Bsissa | File:Bsissa 08.JPG
 Burritos aux haricots et riz | File:Burrito chihuahuense de chile verde.jpg
+Butter chicken | File:CreamyButterChicken.jpg
 Byrek aux poireaux | ingrédient
 Bœuf sauté mongol | File:Mongolian beef.jpg
 Calabacitas | ingrédient
@@ -29,9 +32,11 @@ Calamars à la romaine | ingrédient
 Cappeletti au bouillon | ingrédient
 Carbonnade au bœuf sans bière | File:Carbonade flamande 1.jpg
 Carré à la noix de coco et ananas | ingrédient
+Casse-croûte du matin à l’œuf et au thon | ingrédient
 Ceviche de poisson | File:Ceviche del Perú.jpg
 Chai et tartines | File:Masala Chai.JPG
 Chakalaka | File:Chakalaka.jpg
+Chakchouka aux pommes de terre et aux œufs | File:DSCF2629 take 3.jpg
 Chakhchoukha | File:Algerian Chakhchoukha.jpg
 Champurrado | ingrédient
 Chana masala | File:Chana Masala in Paulínia, 2023-10-16.jpg
@@ -41,12 +46,14 @@ Chili végétarien aux haricots | File:Two-Bean Vegetarian Chili.jpg
 Chorba de poisson | ingrédient
 Clafoutis aux fruits | File:Clafoutis cerises.jpg
 Colcannon | File:Colcannon (4438873634) (2).jpg
-Colombo de poulet | ingrédient
+Colombo de poulet | File:Colombo 002.JPG
 Compote de rhubarbe aux agrumes | ingrédient
 Congee sucré aux dattes | File:Rice Porridge in Texas.jpg
+Couscous au fenouil et aux anchois | ingrédient
 Couscous au merguez | File:Couscous merguez, kedid, Tunisie 2021.jpg
 Couscous au poisson | File:Kosksi bel Hout.jpg
 Couscous berbère aux légumes et lben | ingrédient
+Couscous tunisien aux légumes | File:Liat Portal for Foodie Disorder - Algerian Couscous with Vegetables.jpg
 Crabe à la crème de coco et parmesan | ingrédient
 Crumpets simplifiés au miel | File:Crumpets, hot.jpg
 Crêpes au lait de coco et à l’œuf | ingrédient
@@ -55,11 +62,12 @@ Curry d’œufs | File:Spicy Anda Curry.jpg
 Curry vert de poulet | File:Thai green chicken curry and roti.jpg
 Doigts de Fatma au thon | ingrédient
 Donburi au poulet et aux œufs | File:Oyakodon Kyo no Tsukuneya.jpg
+Escalope grillée et riz jaune à la tunisienne | ingrédient
 Faten wake (bouillie de haricots) | ingrédient
 Fava, purée de pois cassés | File:Fava Schinoussa.jpg
 Felfel mahchi | File:Quinoa stuffed peppers.jpg
 Fenouil gratiné au parmesan | ingrédient
-Fettuccine aux champignons et à la crème | ingrédient
+Fettuccine aux champignons et à la crème | File:Fettuccine ai funghi porcini.jpg
 Filfel Chuma – sauce tomate épicée | ingrédient
 Focaccia au romarin et tomates | File:Focaccia 1.jpg
 Foie de volaille à la tunisienne | ingrédient
@@ -71,7 +79,7 @@ Gaufres maison | File:Waffle with strawberries and confectioner's sugar.jpg
 Gnaouia, marqa de gombos à l’agneau | File:Du bamia avec du riz en février 2022.jpg
 Goulash | File:Hungarian Goulash Recipe.png
 Goulash de pois chiches | ingrédient
-Gyoza aux légumes | ingrédient
+Gyoza aux légumes | File:Gyoza (52769973678).jpg
 Gâteau de riz aux œufs à la vapeur | File:Unagi Chawanmushi (steamed egg custard with Unagi, dashi and shark fin at the bottom).jpg
 Hachis aux lentilles et légumes | ingrédient
 Hachis de poisson à la provençale | ingrédient
@@ -87,10 +95,12 @@ Kefta tajine aux œufs | ingrédient
 Kitchari aux légumes | ingrédient
 Kousksi bil hout | File:Couskous au poisson "Dorade".JPG
 Lablabi | File:Lablebi Tunisian dish.jpg
+Langues d’oiseau au poulet | ingrédient
 Lasagnes aux légumes | File:Eggplant Lasagna (Vegitarian) (1 of 6).jpg
-Lassi à la mangue | ingrédient
+Lassi à la mangue | File:Lassi de mango.JPG
 Lentilles et blettes au citron | ingrédient
 Lentilles vertes aux carottes | ingrédient
+Lentilles à la tunisienne aux merguez | File:Linseneintopf mit Blutwurst 1.JPG
 Lomo saltado | File:Lomo-saltado-perudelights.jpg
 Loubia tunisienne à la viande | File:Etli kuru fasulye.jpg
 Madeleines | File:Madeleines de Commercy.jpg
@@ -101,8 +111,8 @@ Marqa d’épinards aux haricots blancs | File:Spinach & plums.jpg
 Marqa jelbana aux artichauts | ingrédient
 Masfouf aux petits pois | File:Mesfouf مسفوف بالرمان والحلوى الشامية.jpg
 Masgouf au poisson | ingrédient
-Matar paneer au halloumi | ingrédient
-Matoke aux bananes | ingrédient
+Matar paneer au halloumi | File:Matar Paneer 2.jpg
+Matoke aux bananes | File:Matoke and Chicken.jpg
 Mechoui d’épaule d’agneau au four | File:Mechoui-01.jpg
 Mechouia de poivrons et œuf | File:Salade Mechouwya, Tunisie, juin 2021.jpg
 Minestrone | File:Minestrone soup.jpg
@@ -120,14 +130,14 @@ Pain frit amérindien | ingrédient
 Pain perdu à l’italienne | File:2024-06-16 10 26 07 Cooked slices of Italian bread on a pan after being soaked in the contents of two chicken eggs which were whisked in a bowl in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg
 Palourdes en papillote | ingrédient
 Panzanella | File:Sunday Supper Aug 2019 - Stierch 04.jpg
-Pap et sauce tomate | ingrédient
+Pap et sauce tomate | File:Pap with sheba, wors and mutton chop.jpg
 Parmentier de patate douce aux lentilles | File:Thanksgiving 2020 New Orleans - Sweet potato pie with whipped cream 01.jpg
 Pastilla au poulet | File:Pastilla au poulet.jpg
 Patates douces rôties et haricots noirs | ingrédient
 Phở au bœuf | File:Món ăn Đông Hà, Tết 2022 (phở Lý Quốc sư ở công viên Cọ Dầu) (2).jpg
 Piadina au fromage et roquette | File:Piadina bresaola, rucola, mozzarella e scaglie di grana.jpg
 Pico de gallo et œufs brouillés | File:EggTomatoTacoDF.JPG
-Pilav au boulgour | ingrédient
+Pilav au boulgour | File:Bulgur on plate.jpg
 Pisto manchego | File:Pisto manchego.jpg
 Pizza blanche aux pommes de terre | ingrédient
 Plantains frits à la libérienne avec haricots | ingrédient
@@ -135,25 +145,28 @@ Ploughman’s lunch | File:An Elsecar Ploughman's Lunch.jpg
 Poha | File:Indian breakfast- Poha.jpg
 Pois chiches aux blettes | ingrédient
 Pois chiches aux épinards à la sévillane | ingrédient
+Poisson au four aux légumes | ingrédient
 Poisson caramélisé vietnamien | ingrédient
 Poivrons farcis au quinoa | File:Quinoa stuffed peppers.jpg
-Pommes Anna | ingrédient
+Pommes Anna | File:Pommes Anna (32311397556).jpg
 Pommes de terre sarladaises | File:Pommes de terre sarladaises 02.jpg
 Porridge aux pommes et aux noix | File:Apple oatmeal 5.jpg
 Porridge salé aux œufs et épinards | ingrédient
 Poulet basquaise | File:Poulet basquaise 02.jpg
-Poulet jerk | ingrédient
+Poulet jerk | File:Jerk Chicken Plate - 4239908274.jpg
 Poulet mariné haïtien | File:Poul an Sòs.jpg
 Poulet mhammar | ingrédient
 Poulet poché à la poêle | ingrédient
+Poulet rôti à la harissa et aux pommes de terre | File:Pollastre al forn.jpg
 Poutine | File:Poutine from Windsor, ON.jpg
 Provoleta au halloumi | File:Provoleta argentina.jpg
 Pudding au rhubarbe et à la crème pâtissière | ingrédient
-Pulao kashmiri | ingrédient
-Pupusas au fromage | ingrédient
+Pulao kashmiri | File:Kashmiri pulao (cropped).JPG
+Pupusas au fromage | File:Pupusas (1).jpg
 Pâtes au thon et citron | ingrédient
 Pão de queijo | File:Cheesebread.jpg
 Quiche au thon et tomates | ingrédient
+Ragoût de pois chiches et blettes à la tunisienne | ingrédient
 Rajma | File:Rajma Chawal by Rama Bhave.jpg
 Rakott krumpli | ingrédient
 Rendang de bœuf | File:Beef Rendang..JPG
@@ -161,19 +174,19 @@ Rfissa | File:Rfissa marocaine.jpg
 Ribollita | File:Minestra di pane.jpg
 Riz au citron | ingrédient
 Riz au poisson de Sfax | ingrédient
-Riz au vermicelle libanais | ingrédient
+Riz au vermicelle libanais | File:Bulgur pilavı (tel sehriyeli).jpg
 Riz aux légumes et au parmesan | ingrédient
 Riz djerbien | File:Riz jerbi.JPG
 Riz et pois rouges jamaïcain | File:Jamaican rice and peas 1.jpg
 Riz noir aux calamars sans encre | ingrédient
-Riz sauté au poulet et légumes | ingrédient
+Riz sauté au poulet et légumes | File:Chicken fried rice - Stir Fry by CK 2023-12-02.jpg
 Riz à la grecque aux épinards | File:Σπανακόρυζο Spanakorizo (Las Siete Orillas project) (1).jpg
 Rösti | File:Rösti auf blauem Teller.jpg
 Saag aux pommes de terre | ingrédient
 Sabaayad (pain plat somalien) | ingrédient
 Sabzi de haricots verts | ingrédient
 Salade de chou | ingrédient
-Salade de concombre à la thaïe | ingrédient
+Salade de concombre à la thaïe | File:Cucumber salad.jpg
 Salade de patates douces et feta | ingrédient
 Salade de pommes de terre allemande | File:German potato salad.jpg
 Salade de pâtes au poulet | File:Plum Pasta Salad.jpg
@@ -184,6 +197,7 @@ Saltimbocca de poulet à la tomate | File:Fried Chicken Leg with Tomato Spagetti
 Sancocho au poulet | File:Barranquilla - Sancocho de mondongo.jpg
 Sandwich tunisien | File:Sandwich Kafteji - casse-croûte Kafteji - كسكروة كفتاجي.jpg
 Sardines farcies à la chermoula | ingrédient
+Sardines grillées à la tunisienne | File:Sardinade.jpg
 Sarma au chou | File:Crimean Tatar sarma Stage 8.jpg
 Sauce gombo | File:Okro soup.jpg
 Sauté de légumes zambiens | ingrédient
@@ -219,10 +233,12 @@ Tzatziki et crudités | ingrédient
 Velouté de champignons | File:Cream Mushroom soup 2.jpg
 Welsh rarebit | File:Welsh rarebit.JPG
 Wraps de dinde et crudités | File:2019-11-12 02 45 26 An opened container holding a Wawa Turkey, Apple & Cranberry Wrap (Turkey breast with cranberry dill spread) in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg
-Yakisoba | ingrédient
+Yakisoba | File:Paris-repas-kamchi-yakisoba 02.JPG
+Yaourt aux dattes, amandes et sésame | ingrédient
 Yaourt aux figues et au miel | File:Exotic Yogurt (124838292).jpg
 Yaourt grec au miel et aux noix | File:Flickr - cyclonebill - Græsk yoghurt med honning og valnødder.jpg
 Yo-yo tunisiens | ingrédient
 Zuppa di lenticchie | File:20221217 lentil soup Katowice Panewniki.jpg
 Œuf à la poêle cuit à la vapeur | File:ChineseSteamedEgg.jpg
+Œufs brouillés à la tomate et au cumin | File:Hunan cuisine, stir-fried tomato with eggs.jpg
 Œufs à la méditerranéenne | ingrédient
