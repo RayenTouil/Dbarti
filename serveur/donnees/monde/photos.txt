@@ -13,6 +13,7 @@ Baghrir | File:Baghrir 1.jpg
 Bambalouni | File:Bambalouni 05.JPG
 Batata harra | ingrédient
 Bibimbap | File:Korean.food-Bibimbap-02.jpg
+Bissara | ingrédient
 Bissara aux pois cassés | File:Thamarakt, purée de pois cassés à servir avec un bon filet d'huile d'olive..jpg
 Bol de patates douces et œuf | ingrédient
 Bol d’avoine aux dattes et amandes | File:Oatmeal 4.jpg
@@ -43,8 +44,10 @@ Chana masala | File:Chana Masala in Paulínia, 2023-10-16.jpg
 Chapati kényan | File:Chapati-1.jpg
 Chapati tunisien | File:Tunisia239.jpg
 Chili végétarien aux haricots | File:Two-Bean Vegetarian Chili.jpg
+Chorba beïda | ingrédient
 Chorba de poisson | ingrédient
 Clafoutis aux fruits | File:Clafoutis cerises.jpg
+Clam chowder aux moules | ingrédient
 Colcannon | File:Colcannon (4438873634) (2).jpg
 Colombo de poulet | File:Colombo 002.JPG
 Compote de rhubarbe aux agrumes | ingrédient
@@ -57,6 +60,7 @@ Couscous tunisien aux légumes | File:Liat Portal for Foodie Disorder - Algerian
 Crabe à la crème de coco et parmesan | ingrédient
 Crumpets simplifiés au miel | File:Crumpets, hot.jpg
 Crêpes au lait de coco et à l’œuf | ingrédient
+Crêpes salées complètes | ingrédient
 Curry de lentilles à la patate douce | ingrédient
 Curry d’œufs | File:Spicy Anda Curry.jpg
 Curry vert de poulet | File:Thai green chicken curry and roti.jpg
@@ -71,12 +75,14 @@ Fettuccine aux champignons et à la crème | File:Fettuccine ai funghi porcini.j
 Filfel Chuma – sauce tomate épicée | ingrédient
 Focaccia au romarin et tomates | File:Focaccia 1.jpg
 Foie de volaille à la tunisienne | ingrédient
+Foul medames | ingrédient
 Frijoles charros | File:Frijoles charros.jpg
 Ftira maltaise | File:Ftira Eggs and Bacon.jpg
 Galettes coréennes aux légumes | File:Pajeon (spring onion pancake) - Kogi, Brighton.jpg
 Gaspacho | File:Gazpacho Cazuela Barro.jpg
 Gaufres maison | File:Waffle with strawberries and confectioner's sugar.jpg
 Gnaouia, marqa de gombos à l’agneau | File:Du bamia avec du riz en février 2022.jpg
+Gnocchis à la sauce aux épinards | ingrédient
 Goulash | File:Hungarian Goulash Recipe.png
 Goulash de pois chiches | ingrédient
 Gyoza aux légumes | File:Gyoza (52769973678).jpg
@@ -91,8 +97,11 @@ Jacket potato au thon | File:Jacket Potato (Chicken Mayo Crispy Bacon) - Dyke Ro
 Kaak warka simplifié aux amandes | File:Almond cookies in shop window. Rome, Italy.jpg
 Kafta au four et pommes de terre | ingrédient
 Kammounia | File:كمونية.JPG
+Kedjenou de poulet | ingrédient
 Kefta tajine aux œufs | ingrédient
+Khichdi | ingrédient
 Kitchari aux légumes | ingrédient
+Korma de légumes | ingrédient
 Kousksi bil hout | File:Couskous au poisson "Dorade".JPG
 Lablabi | File:Lablebi Tunisian dish.jpg
 Langues d’oiseau au poulet | ingrédient
@@ -109,6 +118,7 @@ Mahshi de courgettes à l’égyptienne | File:Iraqi Dolma-Mosul 02.jpg
 Marqa de pommes de terre au bœuf | File:Beef stew with potatoes, carrots, celery, mushrooms, and peas - Massachusetts.jpg
 Marqa d’épinards aux haricots blancs | File:Spinach & plums.jpg
 Marqa jelbana aux artichauts | ingrédient
+Masala dosa simplifiée | ingrédient
 Masfouf aux petits pois | File:Mesfouf مسفوف بالرمان والحلوى الشامية.jpg
 Masgouf au poisson | ingrédient
 Matar paneer au halloumi | File:Matar Paneer 2.jpg
@@ -121,6 +131,7 @@ Moules marinières sans vin | File:Moules marinières 02.jpg
 Moussaka | File:Moussaka in Jerusalem, Israel.png
 Mousse au chocolat | File:Chocolate mousse - stonesoup.jpg
 Muffins aux fraises | ingrédient
+Muffuletta | ingrédient
 Muhammara | File:Tanoreen muhammara.jpg
 Nasi lemak | File:Nasi Lemak dengan Chili Nasi Lemak dan Sotong Pedas, di Penang Summer Restaurant.jpg
 Orzo aux légumes | File:Minestra con orzo perlato e verdure.jpg
@@ -131,8 +142,10 @@ Pain perdu à l’italienne | File:2024-06-16 10 26 07 Cooked slices of Italian 
 Palourdes en papillote | ingrédient
 Panzanella | File:Sunday Supper Aug 2019 - Stierch 04.jpg
 Pap et sauce tomate | File:Pap with sheba, wors and mutton chop.jpg
+Papillotes de saumon aux légumes | ingrédient
 Parmentier de patate douce aux lentilles | File:Thanksgiving 2020 New Orleans - Sweet potato pie with whipped cream 01.jpg
 Pastilla au poulet | File:Pastilla au poulet.jpg
+Patates douces glacées | ingrédient
 Patates douces rôties et haricots noirs | ingrédient
 Phở au bœuf | File:Món ăn Đông Hà, Tết 2022 (phở Lý Quốc sư ở công viên Cọ Dầu) (2).jpg
 Piadina au fromage et roquette | File:Piadina bresaola, rucola, mozzarella e scaglie di grana.jpg
@@ -151,7 +164,9 @@ Poivrons farcis au quinoa | File:Quinoa stuffed peppers.jpg
 Pommes Anna | File:Pommes Anna (32311397556).jpg
 Pommes de terre sarladaises | File:Pommes de terre sarladaises 02.jpg
 Porridge aux pommes et aux noix | File:Apple oatmeal 5.jpg
+Porridge de riz au lait de coco et banane | ingrédient
 Porridge salé aux œufs et épinards | ingrédient
+Poulet aux noix de cajou | ingrédient
 Poulet basquaise | File:Poulet basquaise 02.jpg
 Poulet jerk | File:Jerk Chicken Plate - 4239908274.jpg
 Poulet mariné haïtien | File:Poul an Sòs.jpg
@@ -163,6 +178,7 @@ Provoleta au halloumi | File:Provoleta argentina.jpg
 Pudding au rhubarbe et à la crème pâtissière | ingrédient
 Pulao kashmiri | File:Kashmiri pulao (cropped).JPG
 Pupusas au fromage | File:Pupusas (1).jpg
+Pâtes au pesto | ingrédient
 Pâtes au thon et citron | ingrédient
 Pão de queijo | File:Cheesebread.jpg
 Quiche au thon et tomates | ingrédient
@@ -173,6 +189,8 @@ Rendang de bœuf | File:Beef Rendang..JPG
 Rfissa | File:Rfissa marocaine.jpg
 Ribollita | File:Minestra di pane.jpg
 Riz au citron | ingrédient
+Riz au lait de coco | ingrédient
+Riz au lait de coco et mangue | ingrédient
 Riz au poisson de Sfax | ingrédient
 Riz au vermicelle libanais | File:Bulgur pilavı (tel sehriyeli).jpg
 Riz aux légumes et au parmesan | ingrédient
@@ -193,6 +211,7 @@ Salade de pâtes au poulet | File:Plum Pasta Salad.jpg
 Salade de quinoa à l’avocat | File:Quinoa Salad (140491457).jpeg
 Salade d’hiver tunisienne | File:Warm winter salad (5171666531).jpg
 Salade méchouia aux œufs et thon | ingrédient
+Salmorejo | ingrédient
 Saltimbocca de poulet à la tomate | File:Fried Chicken Leg with Tomato Spagetti.jpg
 Sancocho au poulet | File:Barranquilla - Sancocho de mondongo.jpg
 Sandwich tunisien | File:Sandwich Kafteji - casse-croûte Kafteji - كسكروة كفتاجي.jpg
@@ -210,19 +229,24 @@ Shorba libyenne | ingrédient
 Smoothie à l’avocat et lait de coco | ingrédient
 Soba froides | File:Ebioroshi soba, in Toyokawa, Aichi (2015.03.13).jpg
 Soupe au poulet et citron vert | ingrédient
+Soupe aux pois du Québec | ingrédient
 Soupe de courge et carotte au gingembre | File:Butternut squash orange soup (3868271491).jpg
 Soupe de lentilles éthiopienne au berbéré | File:Ethiopian dish.jpg
 Soupe de nouilles au poulet thaïe | File:Chiang Mai - Khao Soi Khun Yai - ข้าวซอยคุณยาย เชียงใหม่ (2026) - IMG 04.jpg
+Soupe de pois cassés finlandaise | ingrédient
 Soupe de pois jaunes à l'épaule de porc fumée | ingrédient
 Soupe de poisson nordique | ingrédient
 Spaghetti aux fruits de mer à la tunisienne | File:Spaghetti ai frutti di mare.jpg
 Stoemp aux carottes | ingrédient
 Sukuma et haricots | ingrédient
+Tajine aux épinards | File:Tajine tunisien, 2019.jpg
 Tajine de poulet tunisien au fromage | ingrédient
 Tajine d’agneau aux pruneaux et amandes | File:Moroccan lamb with prunes and apricots.jpg
 Tajine maadnous au persil | File:Tajine tunisien.JPG
+Tajine malsouka | File:Tajine tunisien au poulet, novembre 2022.jpg
 Taktouka | ingrédient
 Tarte aux pommes | File:Apple pie 7.jpg
+Tartine beurre confiture et chocolat chaud | ingrédient
 Tartine de ricotta et fraises | ingrédient
 Tartine houmous et légumes | ingrédient
 Tartines à la ricotta, au miel et aux amandes | ingrédient
@@ -240,5 +264,6 @@ Yaourt grec au miel et aux noix | File:Flickr - cyclonebill - Græsk yoghurt med
 Yo-yo tunisiens | ingrédient
 Zuppa di lenticchie | File:20221217 lentil soup Katowice Panewniki.jpg
 Œuf à la poêle cuit à la vapeur | File:ChineseSteamedEgg.jpg
+Œufs aux tomates à la chinoise | ingrédient
 Œufs brouillés à la tomate et au cumin | File:Hunan cuisine, stir-fried tomato with eggs.jpg
 Œufs à la méditerranéenne | ingrédient
