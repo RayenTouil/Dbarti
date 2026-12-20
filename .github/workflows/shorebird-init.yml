@@ -1,0 +1,39 @@
+# Une seule fois : crée l'app Dbarti chez Shorebird et affiche son identifiant (public).
+name: Shorebird, mise en route
+
+on:
+  push:
+    branches: [shorebird]
+    paths: ['.github/workflows/shorebird-init.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  init:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: shorebirdtech/setup-shorebird@v1
+        with:
+          cache: true
+      - name: Créer l'app, ou retrouver celle qui existe
+        working-directory: mobile
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+        run: |
+          if [ -z "$SHOREBIRD_TOKEN" ]; then echo "::error::Le secret SHOREBIRD_TOKEN est absent ou porte un autre nom."; exit 1; fi
+          if ! shorebird apps list --json > apps.json 2> liste.txt; then
+            echo "::error::Liste des apps refusée : $(tail -c 600 apps.json liste.txt | tr '\n' ' ')"; exit 1
+          fi
+          echo "::notice::Apps existantes : $(tail -n 1 apps.json | jq -c '[.. | objects | select(has("app_id") or has("id")) | {id: (.app_id // .id), nom: (.display_name // .name)}]')"
+          if grep -qi '"dbarti"' apps.json; then echo "::notice::Dbarti existe déjà, rien à créer."; exit 0; fi
+          if ! shorebird init --display-name Dbarti > init.txt 2>&1; then
+            echo "::error::Création refusée : $(tail -c 800 init.txt | tr '\n' ' ')"; exit 1
+          fi
+          echo "::notice::$(grep '^app_id' shorebird.yaml)"
