@@ -2,7 +2,7 @@ name: Analyse, tests et APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, shorebird]
   pull_request:
   workflow_dispatch:
 
@@ -38,19 +38,10 @@ jobs:
       - name: Tests
         run: flutter test
 
-      # Aucune clé dans l'APK : l'agent IA tourne sur le serveur (fonction composerSemaine).
-      - name: APK (release, signature de debug)
+      # Sur main, l'APK est fait par Shorebird (tâche « publier ») : lui seul reçoit les mises à jour.
+      - name: L'APK se compile (demande de fusion)
+        if: github.event_name == 'pull_request'
         run: flutter build apk --release
-
-      - name: Renommer l'APK
-        run: cp build/app/outputs/flutter-apk/app-release.apk Dbarti.apk
-
-      - name: Publier l'APK en artefact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Dbarti-apk
-          path: mobile/Dbarti.apk
-          if-no-files-found: error
 
   serveur:
     runs-on: ubuntu-latest
@@ -68,3 +59,88 @@ jobs:
       - run: npm ci
       - name: Types et tests du serveur
         run: npm run verifier
+
+  # Nouvelle version dans pubspec.yaml : un nouvel APK à installer.
+  # Même version : une mise à jour que les téléphones reçoivent seuls.
+  publier:
+    needs: [apk, serveur]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    concurrency:
+      group: shorebird
+      cancel-in-progress: false
+    env:
+      SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: shorebirdtech/setup-shorebird@v1
+        with:
+          cache: true
+          flutter-version: '3.47.9'
+
+      - name: Nouvel APK, mise à jour, ou rien
+        id: choix
+        working-directory: mobile
+        env:
+          AVANT: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version: *//p' pubspec.yaml | tr -d '\r ')
+          shorebird releases list --json > versions.json
+          existe=$(tail -n 1 versions.json | jq -r --arg v "$version" '[.data.releases[] | select(.version == $v and .platform_statuses.android == "active")] | length')
+          rm versions.json
+          if [ "$existe" = 0 ]; then action=apk
+          elif [ -n "$AVANT" ] && git cat-file -e "$AVANT^{commit}" 2>/dev/null && git diff --quiet "$AVANT" HEAD -- lib assets android pubspec.yaml pubspec.lock shorebird.yaml; then action=rien
+          else action=maj; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+          echo "::notice::Version $version : $action"
+
+      # Les icônes restent toutes dans l'APK : une mise à jour ne peut pas en ajouter.
+      - name: APK officiel
+        if: steps.choix.outputs.action == 'apk'
+        uses: shorebirdtech/shorebird-release@v1
+        with:
+          platform: android
+          flutter-version: '3.47.9'
+          working-directory: mobile
+          args: --artifact apk -- --no-tree-shake-icons
+
+      - name: Renommer l'APK
+        if: steps.choix.outputs.action == 'apk'
+        run: cp mobile/build/app/outputs/flutter-apk/app-release.apk Dbarti.apk
+
+      - name: Publier l'APK en artefact
+        if: steps.choix.outputs.action == 'apk'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dbarti-apk
+          path: Dbarti.apk
+          if-no-files-found: error
+
+      - name: Mise à jour des téléphones
+        id: maj
+        if: steps.choix.outputs.action == 'maj'
+        uses: shorebirdtech/shorebird-patch@v1
+        with:
+          platform: android
+          release-version: ${{ steps.choix.outputs.version }}
+          track: stable
+          working-directory: mobile
+          args: -- --no-tree-shake-icons
+
+      - name: Expliquer un refus
+        if: failure() && steps.maj.outcome == 'failure'
+        run: echo "::error::Si une image, une donnée embarquée ou un module Android a changé, augmentez « version » dans mobile/pubspec.yaml pour faire un nouvel APK."

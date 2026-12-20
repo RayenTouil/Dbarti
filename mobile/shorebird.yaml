@@ -1,0 +1,6 @@
+# Mises à jour sans réinstaller l'APK (https://shorebird.dev).
+# L'identifiant est public ; la clé, elle, reste dans le secret GitHub SHOREBIRD_TOKEN.
+app_id: 89f682af-0673-4206-8946-69551a7157e8
+
+# À l'ouverture, l'app télécharge la mise à jour en arrière-plan ; elle s'applique au lancement suivant.
+auto_update: true

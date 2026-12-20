@@ -65,11 +65,13 @@ Le style **Glaçure** vient de la poterie émaillée de Nabeul : un émail qui c
 
 ## Installer l'APK
 
-1. Dernière version : onglet [Actions](../../actions/workflows/build-apk.yml), dernière exécution verte de « Analyse, tests et APK », artefact **Dbarti-apk** (un fichier zip qui contient `Dbarti.apk`). Les versions publiées sont aussi sur la page [Releases](../../releases).
+1. Onglet [Actions](../../actions/workflows/build-apk.yml), dernière exécution qui a un artefact **Dbarti-apk** (un fichier zip qui contient `Dbarti.apk`). Une exécution sans artefact a envoyé une mise à jour aux téléphones : il n'y a rien à installer.
 2. Sur le téléphone Android (7.0 ou plus récent), ouvrez `Dbarti.apk` et autorisez l'installation depuis cette source si Android le demande.
 3. Lancez **Dbarti** : l'introduction s'ouvre, puis « Créer un compte ».
 
-L'APK est signé avec la clé de debug : il convient pour une démonstration, pas pour une publication sur un store.
+**Une seule installation suffit.** Ensuite, [Shorebird](https://shorebird.dev) (offre gratuite) apporte les nouveautés : à l'ouverture, l'application télécharge la mise à jour en arrière-plan, et elle s'applique au lancement suivant. Un nouvel APK reste nécessaire quand une image ou une donnée embarquée, un module Android ou Flutter change : on augmente alors `version` dans `mobile/pubspec.yaml`.
+
+L'APK est signé avec la clé de debug : il convient pour une démonstration, pas pour une publication sur un store. Cette clé change à chaque APK : désinstallez l'ancienne version avant d'en installer une nouvelle.
 
 ## Lancer et tester
 
@@ -191,7 +193,7 @@ Les choix et les points ambigus sont détaillés dans [PLAN.md](PLAN.md).
 - `authentification_test.dart` : mot de passe haché et salé, connexion, formats, suppression du compte ;
 - `parcours_test.dart` (widgets) : introduction → inscription → questionnaire → analyse → profil → planning, puis liste de courses.
 
-La CI (`.github/workflows/build-apk.yml`) lance `flutter analyze`, `flutter test` et `flutter build apk --release`, puis publie l'APK en artefact.
+La CI (`.github/workflows/build-apk.yml`) lance `flutter analyze`, `flutter test` et les tests du serveur. Sur `main`, si tout est vert, Shorebird publie un APK (nouvelle `version`) ou une mise à jour (même `version`) ; si l'application n'a pas changé, rien n'est envoyé. La clé est dans le secret GitHub `SHOREBIRD_TOKEN`.
 
 ## Crédits
 
