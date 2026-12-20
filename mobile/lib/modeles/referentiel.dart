@@ -13,6 +13,9 @@ abstract class Referentiel {
   Enseigne enseigne(String id);
   Equipement equipement(TypeEquipement type);
   List<Recette> get recettes;
+
+  /// Repas où la recette se sert (petit-déjeuner, déjeuner, dîner).
+  List<TypeRepas> typesDe(Recette r);
   List<Enseigne> get enseignes;
   List<Ingredient> get ingredients;
 }

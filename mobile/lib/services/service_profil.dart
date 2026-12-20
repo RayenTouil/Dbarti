@@ -39,7 +39,9 @@ class ServiceProfil extends ChangeNotifier {
     if (reponses['passer'] == true && etape == 4) {
       p
         ..cuisinesPreferees = const []
-        ..tempsMaxMinutes = ProfilNutritionnel.tempsMaxParDefaut;
+        ..tempsMaxMinutes = ProfilNutritionnel.tempsMaxParDefaut
+        ..pays = ProfilNutritionnel.paysParDefaut
+        ..partPays = ProfilNutritionnel.partPaysParDefaut;
     }
     for (final MapEntry(:key, :value) in reponses.entries) {
       switch (key) {
@@ -65,6 +67,10 @@ class ServiceProfil extends ChangeNotifier {
           p.cuisinesPreferees = value as List<String>;
         case 'tempsMaxMinutes':
           p.tempsMaxMinutes = value as int;
+        case 'pays':
+          p.pays = value as String;
+        case 'partPays':
+          p.partPays = value as int;
         case 'nbPersonnes':
           p.nbPersonnes = value as int;
         case 'budgetHebdoDT':

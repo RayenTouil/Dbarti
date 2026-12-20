@@ -15,7 +15,14 @@ export function telechargerJson(
   return async (url) => {
     for (let essai = 0; ; essai++) {
       const r = await envoyer(url, { headers: { 'User-Agent': `DbartiBot/1.0 (${contact})` } });
-      if (r.ok) return r.json();
+      if (r.ok) {
+        const j = (await r.json()) as { error?: { code?: string } } | null;
+        // Commons répond parfois 200 avec « recherche trop occupée » : ce n'est pas « aucun résultat ».
+        if (!j?.error) return j;
+        if (!/busy|maxlag|ratelimited/.test(j.error.code ?? '') || essai >= 5) throw new Error(`${new URL(url).host} : ${j.error.code}`);
+        await attendre(5_000 * (essai + 1));
+        continue;
+      }
       if ((r.status === 429 || r.status === 503) && essai < 5) {
         const s = Number(r.headers.get('retry-after'));
         await attendre(Number.isFinite(s) && s > 0 ? s * 1000 : 30_000 * 2 ** essai);
@@ -106,21 +113,26 @@ export function ressemblance(recherche: string, fichier: string): number {
  * Le nom du fichier doit contenir les mots cherchés (au moins la moitié) : le premier résultat
  * de Commons est souvent une autre chose (« chickpeas » → des petits pois).
  */
-export async function photoCommons(
-  telecharger: Telecharger,
-  plat: string,
-): Promise<{ url: string; auteur: string; licence: string; page: string } | null> {
+export async function photoCommons(telecharger: Telecharger, plat: string): Promise<PhotoCommons | null> {
+  return (await photosCommons(telecharger, plat))[0] ?? null;
+}
+
+export interface PhotoCommons {
+  url: string;
+  auteur: string;
+  licence: string;
+  page: string;
+}
+
+/** Toutes les photos libres qui portent le nom du plat, la plus ressemblante d'abord. */
+export async function photosCommons(telecharger: Telecharger, plat: string): Promise<PhotoCommons[]> {
   const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=${encodeURIComponent(`${plat} food filetype:bitmap`)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640`;
   const r = (await telecharger(url)) as ImagesCommons;
   const candidates = Object.values(r.query?.pages ?? {})
     .map((p) => ({ p, score: ressemblance(plat, p.title ?? '') }))
     .filter((c) => c.score >= 0.5)
     .sort((a, b) => b.score - a.score || (a.p.index ?? 99) - (b.p.index ?? 99));
-  for (const { p } of candidates) {
-    const photo = photoLibre(p.imageinfo?.[0]);
-    if (photo) return photo;
-  }
-  return null;
+  return candidates.flatMap(({ p }) => photoLibre(p.imageinfo?.[0]) ?? []);
 }
 
 type InfoImage = NonNullable<NonNullable<NonNullable<ImagesCommons['query']>['pages']>[string]['imageinfo']>[number];

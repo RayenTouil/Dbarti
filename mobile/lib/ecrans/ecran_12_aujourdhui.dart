@@ -93,6 +93,7 @@ class _EcranAujourdhuiState extends State<EcranAujourdhui> {
                   action: Lien(libelle: 'Préparer la suivante', onPressed: () => _ouvrir(const EcranGeneration())),
                   child: const Text('Cette semaine est terminée.'),
                 ),
+              _journee(p, repas.first.jour),
               _courses(p),
               if (depassement != null) _alerteBudget(depassement),
             ],
@@ -175,11 +176,16 @@ class _EcranAujourdhuiState extends State<EcranAujourdhui> {
           Lien(
             key: const Key('accompagnement'),
             libelle: '+ ${a.titre}',
-            onPressed: () => _ouvrir(EcranRecette(recette: a, portions: r.portions)),
+            onPressed: () => _ouvrir(EcranRecette(recette: a, portions: r.portions, part: r.part)),
           ),
         const SizedBox(height: 4),
         Text(
-          '${r.recette.tempsPreparationMin} min · ${r.portions} pers. · ${r.kcal} kcal',
+          [
+            '${r.recette.tempsPreparationMin} min',
+            '${r.portions} pers.',
+            '${r.kcal} kcal',
+            ?r.assiette,
+          ].join(' · '),
           textAlign: TextAlign.center,
           style: Textes.texte(16, couleur: Couleurs.doux),
         ),
@@ -245,6 +251,40 @@ class _EcranAujourdhuiState extends State<EcranAujourdhui> {
           ),
         ),
       );
+
+  /// Ce que la journée apporte, face aux besoins du profil.
+  Widget _journee(PlanningSemaine p, DateTime jour) {
+    final profil = context.read<ServiceAuthentification>().utilisateurCourant?.profil;
+    if (profil == null) return const SizedBox.shrink();
+    Widget ligne(String nom, int valeur, int cible, String unite, Teinte teinte) => Column(
+          spacing: 4,
+          children: [
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 8,
+                children: [
+                  Text(nom, style: Textes.corpsFort),
+                  Text('${formaterEntier(valeur)} / ${formaterEntier(cible)} $unite', style: Textes.doux),
+                ],
+              ),
+            ),
+            Jauge(part: cible == 0 ? 0 : valeur / cible, teinte: teinte),
+          ],
+        );
+    return Bloc(
+      key: const Key('bilan-jour'),
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
+      child: Column(
+        spacing: 10,
+        children: [
+          ligne('Énergie du jour', p.kcalDuJour(jour), profil.besoinKcal, 'kcal', Teinte.miel),
+          ligne('Protéines', p.nutrimentsDuJour(jour).proteines.round(), profil.proteinesG, 'g', Teinte.vert),
+        ],
+      ),
+    );
+  }
 
   Widget _courses(PlanningSemaine p) {
     final cout = p.coutEstime();

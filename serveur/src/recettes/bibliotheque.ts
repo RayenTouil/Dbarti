@@ -2,6 +2,7 @@
 import { identifiant } from '../commun/regles.js';
 import type { Stockage } from '../commun/stockage.js';
 import type { Ingredient, Recette } from '../commun/types.js';
+import { doublonDe } from './doublons.js';
 import { construireRecette, type Extracteur } from './extraction.js';
 import { photoCommons, type Telecharger } from './sources.js';
 
@@ -14,6 +15,7 @@ export class Bibliotheque {
     private readonly ids: Set<string>,
     private readonly sources: Set<string>,
     private readonly titres: Set<string>,
+    private readonly plats: Pick<Recette, 'titre' | 'lignes'>[],
   ) {}
 
   static async ouvrir(stockage: Stockage): Promise<Bibliotheque> {
@@ -25,6 +27,7 @@ export class Bibliotheque {
       new Set(recettes.map((r) => r.id)),
       new Set(recettes.flatMap((r) => (r.source ? [r.source.url] : []))),
       new Set(recettes.map((r) => identifiant(r.titre))),
+      recettes.filter((r) => r.titre && r.lignes),
     );
   }
 
@@ -54,6 +57,8 @@ export class Bibliotheque {
     this.sources.add(source.url);
     if (!r) return 'pas-une-recette';
     if (this.ids.has(r.recette.id) || this.titres.has(identifiant(r.recette.titre))) return 'deja-connue';
+    const tous = new Map([...this.ingredients, ...r.nouveaux.map((i) => [i.id, i] as const)]);
+    if (doublonDe(r.recette, this.plats, tous)) return 'deja-connue'; // le même plat sous un autre nom
     const photo = telecharger && extrait ? await photoCommons(telecharger, extrait.nomPourPhoto).catch(() => null) : null;
     if (photo) {
       r.recette.photoUrl = photo.url;
@@ -64,6 +69,7 @@ export class Bibliotheque {
     await this.stockage.ecrire('recettes', [[r.recette.id, { ...r.recette }]]);
     this.ids.add(r.recette.id);
     this.titres.add(identifiant(r.recette.titre));
+    this.plats.push(r.recette);
     return 'ajoutee';
   }
 }

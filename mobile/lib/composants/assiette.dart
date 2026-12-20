@@ -39,18 +39,52 @@ class Plat extends StatelessWidget {
     final url = recette.photoUrl;
     final base = url.replaceFirst('_t.webp', '');
     final enLigne = url.startsWith('http');
+    final ingredients = recette.sansPhotoDuPlat ? _ingredients() : const <String>[];
     final ronde = enLigne || _photosRondes.contains(base.split('/').last);
     return Semantics(
       image: true,
       label: recette.titre,
       excludeSemantics: true,
-      child: Assiette(teinte: teinte, taille: taille, child: url.isEmpty ? null : (ronde ? _ronde(enLigne ? url : '${base}_r.webp') : _detouree(base))),
+      child: Assiette(teinte: teinte, taille: taille, child: switch (ingredients.length) {
+        >= 2 => _composition(ingredients),
+        _ when url.isEmpty => null,
+        _ => ronde ? _ronde(enLigne ? url : '${base}_r.webp') : _detouree(base),
+      }),
     );
   }
 
-  Widget _ronde(String image) => Container(
-        width: taille * .68,
-        height: taille * .68,
+  /// Photos des ingrédients les plus présents, un par rayon d'abord.
+  List<String> _ingredients() {
+    final lignes = [for (final l in recette.lignes) if (l.ingredient.photoUrl?.isNotEmpty ?? false) l]
+      ..sort((a, b) => b.ingredient.grammes(b.quantite, b.unite).compareTo(a.ingredient.grammes(a.quantite, a.unite)));
+    return {for (final l in lignes) l.ingredient.photoUrl!}.take(4).toList();
+  }
+
+  /// Sans photo du plat : ses ingrédients dressés dans l'assiette, plutôt qu'une photo qui montre autre chose.
+  Widget _composition(List<String> photos) {
+    final rond = taille * (photos.length == 2 ? .40 : .36);
+    return SizedBox.square(
+      dimension: taille * .74,
+      child: Stack(
+        children: [
+          for (final (i, photo) in photos.indexed)
+            Align(
+              alignment: Alignment(
+                math.cos(math.pi * (2 * i / photos.length - .75)) * (photos.length == 2 ? .9 : 1),
+                math.sin(math.pi * (2 * i / photos.length - .75)) * (photos.length == 2 ? .9 : 1),
+              ),
+              child: _pastille(photo, rond),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _ronde(String image) => _pastille(image, taille * .68);
+
+  Widget _pastille(String image, double cote) => Container(
+        width: cote,
+        height: cote,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(color: Colors.white54, width: taille * .012),

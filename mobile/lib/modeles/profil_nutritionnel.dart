@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'enseigne.dart';
 import 'enumerations.dart';
 import 'equipement.dart';
@@ -25,6 +27,9 @@ class ProfilNutritionnel {
   // Étape 4 — préférences (facultative : valeurs par défaut)
   List<String> _cuisinesPreferees = [];
   int _tempsMaxMinutes = tempsMaxParDefaut;
+  String _pays = paysParDefaut;
+  int _partPays = partPaysParDefaut;
+  Map<String, int> _gouts = {};
   // Étape 5 — foyer et budget
   int _nbPersonnes = 1;
   double? _budgetHebdoDT;
@@ -40,16 +45,22 @@ class ProfilNutritionnel {
   Map<String, String> _erreurs = {};
 
   static const tempsMaxParDefaut = 30;
+  static const paysParDefaut = 'Tunisie';
+  static const partPaysParDefaut = 60;
   static const etapes = ['Votre corps', 'Objectif', 'Contraintes', 'Préférences', 'Foyer et budget', 'Équipement'];
 
   /// Répartition protéines / glucides / lipides (en % des kcal) selon l'objectif.
-  /// EQUILIBRE vient de l'écran 11 ; les trois autres sont des valeurs de démonstration.
-  static const repartitionMacros = {
+  static const _repartition = {
     Objectif.equilibre: (18, 52, 30),
     Objectif.perteDePoids: (25, 45, 30),
     Objectif.priseDeMuscle: (25, 50, 25),
     Objectif.glycemie: (20, 45, 35),
   };
+
+  /// Muscle et perte de poids : les protéines suivent le poids du corps, pas les calories.
+  /// Au-delà de 1,6 g par kg et par jour, les études ne montrent plus de gain de muscle
+  /// (méta-analyse de 49 essais, pubmed.ncbi.nlm.nih.gov/28698222) : 1,8 laisse une marge.
+  static const proteinesParKg = {Objectif.priseDeMuscle: 1.8, Objectif.perteDePoids: 1.6};
 
   int? get age => _age;
   Sexe? get sexe => _sexe;
@@ -62,6 +73,13 @@ class ProfilNutritionnel {
   List<Ingredient> get exclus => List.unmodifiable(_exclus);
   List<String> get cuisinesPreferees => List.unmodifiable(_cuisinesPreferees);
   int get tempsMaxMinutes => _tempsMaxMinutes;
+
+  /// Le pays dont la cuisine fait la base de la semaine, et sa part des repas (en %).
+  String get pays => _pays;
+  int get partPays => _partPays;
+
+  /// Ce que l'utilisateur a montré aimer (1) ou éviter (−1), par recette : cœur et plats remplacés.
+  Map<String, int> get gouts => Map.unmodifiable(_gouts);
   int get nbPersonnes => _nbPersonnes;
   double? get budgetHebdoDT => _budgetHebdoDT;
   Enseigne? get enseigne => _enseigne;
@@ -85,6 +103,11 @@ class ProfilNutritionnel {
   set exclus(List<Ingredient> v) => _exclus = List.of(v);
   set cuisinesPreferees(List<String> v) => _cuisinesPreferees = List.of(v);
   set tempsMaxMinutes(int v) => _tempsMaxMinutes = v;
+  set pays(String v) => _pays = v;
+  set partPays(int v) => _partPays = v.clamp(0, 100);
+
+  /// Retient un goût ; 0 l'oublie.
+  void noterGout(String recette, int gout) => gout == 0 ? _gouts.remove(recette) : _gouts[recette] = gout.sign;
   set nbPersonnes(int v) => _nbPersonnes = v;
   set budgetHebdoDT(double? v) => _budgetHebdoDT = v;
   set enseigne(Enseigne? v) => _enseigne = v;
@@ -127,7 +150,7 @@ class ProfilNutritionnel {
   }
 
   /// Formule de Mifflin-St Jeor × facteur d'activité, arrondie à 10 kcal.
-  /// Objectif « perte de poids » : −400 kcal par jour (écran 05).
+  /// Objectif « perte de poids » : −400 kcal par jour ; « prendre du muscle » : +250 (écran 05).
   /// Yasmine (F, 21 ans, 165 cm, 58 kg, modérément active) → 2 090 kcal.
   int calculerBesoin() => _besoinKcal = _besoin();
 
@@ -138,16 +161,34 @@ class ProfilNutritionnel {
     final base = 10 * _poidsKg! + 6.25 * _tailleCm! - 5 * _age! + (_sexe == Sexe.homme ? 5 : -161);
     var besoin = base * _activite!.facteur;
     if (_objectif == Objectif.perteDePoids) besoin -= 400;
+    if (_objectif == Objectif.priseDeMuscle) besoin += 250; // construire du muscle demande un léger surplus
     return (besoin / 10).round() * 10;
   }
 
   /// Protéines et glucides : 4 kcal par gramme ; lipides : 9 kcal par gramme.
   void calculerMacros() {
-    final (p, g, l) = repartitionMacros[_objectif]!;
-    _proteinesG = (_besoinKcal * p / 100 / 4).round();
-    _glucidesG = (_besoinKcal * g / 100 / 4).round();
-    _lipidesG = (_besoinKcal * l / 100 / 9).round();
+    final (p, g, l) = _repartition[_objectif]!;
+    final parKg = proteinesParKg[_objectif];
+    var proteines = _besoinKcal * p / 100 / 4;
+    if (parKg != null) {
+      // Poids compté jusqu'à un IMC de 27, et jamais plus de 35 % de l'énergie en protéines.
+      final poids = math.min(_poidsKg!, 27 * _tailleCm! * _tailleCm! / 10000);
+      proteines = math.min(poids * parKg, _besoinKcal * .35 / 4);
+    }
+    final lipides = _besoinKcal * l / 100 / 9;
+    _proteinesG = proteines.round();
+    _lipidesG = lipides.round();
+    _glucidesG = parKg == null
+        ? (_besoinKcal * g / 100 / 4).round()
+        : ((_besoinKcal - 4 * proteines - 9 * lipides) / 4).round();
   }
+
+  /// Part de chaque macronutriment dans les calories du jour, en % (écran 11).
+  (int, int, int) get partsMacros => (
+        (_proteinesG * 400 / _besoinKcal).round(),
+        (_glucidesG * 400 / _besoinKcal).round(),
+        (_lipidesG * 900 / _besoinKcal).round(),
+      );
 
   /// Vrai si les 6 étapes sont valides et le besoin calculé.
   bool estComplet() =>
@@ -169,6 +210,9 @@ class ProfilNutritionnel {
       .._exclus = [for (final i in j['exclus'] as List) r.ingredient(i as String)]
       .._cuisinesPreferees = List<String>.from(j['cuisinesPreferees'] as List)
       .._tempsMaxMinutes = j['tempsMaxMinutes'] as int
+      .._pays = j['pays'] as String? ?? paysParDefaut
+      .._partPays = j['partPays'] as int? ?? partPaysParDefaut
+      .._gouts = {for (final e in ((j['gouts'] as Map?) ?? const {}).entries) e.key as String: e.value as int}
       .._nbPersonnes = j['nbPersonnes'] as int
       .._budgetHebdoDT = (j['budgetHebdoDT'] as num?)?.toDouble()
       .._enseigne = j['enseigne'] == null ? null : r.enseigne(j['enseigne'] as String)
@@ -179,6 +223,12 @@ class ProfilNutritionnel {
       .._proteinesG = j['proteinesG'] as int? ?? 0
       .._glucidesG = j['glucidesG'] as int? ?? 0
       .._lipidesG = j['lipidesG'] as int? ?? 0;
+    // Profil enregistré avant un changement de formule : les besoins suivent la formule du jour.
+    if (p.estComplet()) {
+      p
+        ..calculerBesoin()
+        ..calculerMacros();
+    }
     return p;
   }
 
@@ -194,6 +244,9 @@ class ProfilNutritionnel {
         'exclus': [for (final i in _exclus) i.id],
         'cuisinesPreferees': _cuisinesPreferees,
         'tempsMaxMinutes': _tempsMaxMinutes,
+        'pays': _pays,
+        'partPays': _partPays,
+        'gouts': _gouts,
         'nbPersonnes': _nbPersonnes,
         'budgetHebdoDT': _budgetHebdoDT,
         'enseigne': _enseigne?.id,

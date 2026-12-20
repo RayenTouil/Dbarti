@@ -7,7 +7,7 @@ import 'aide.dart';
 void main() {
   group('Profil modifié après la génération : la semaine est revérifiée', () {
     test('allergie au gluten ajoutée : aucun plat avec gluten ne reste', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final u = await inscrireYasmine(d);
       await d.planning.genererSemaine(u);
       expect(d.planning.planning!.repas.any((r) => r.recette.contientAllergene([Allergene.gluten])), isTrue);
@@ -23,7 +23,7 @@ void main() {
     });
 
     test('la liste de courses ne garde ni lait ni yaourt après une allergie au lactose', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final u = await inscrireYasmine(d);
       await d.courses.genererListe(await d.planning.genererSemaine(u));
       expect(d.courses.liste!.articles.map((a) => a.ingredient.id), containsAll(['lait', 'yaourt']));

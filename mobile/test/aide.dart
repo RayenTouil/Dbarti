@@ -1,20 +1,42 @@
 import 'package:dbarti/demarrage.dart';
 import 'package:dbarti/donnees/base_de_donnees.dart';
+import 'package:dbarti/donnees/depot_donnees.dart';
 import 'package:dbarti/externes/agent_ia.dart';
+import 'package:dbarti/externes/agent_ia_local.dart';
 import 'package:dbarti/externes/identite.dart';
 import 'package:dbarti/modeles/enumerations.dart';
+import 'package:dbarti/modeles/profil_nutritionnel.dart';
+import 'package:dbarti/modeles/recette.dart';
+import 'package:dbarti/modeles/repas.dart';
 import 'package:dbarti/modeles/utilisateur.dart';
 import 'package:dbarti/outils/horloge.dart';
+import 'package:dbarti/services/nutritionniste.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Mardi 24 novembre 2026 : la semaine des tests va du lundi 23 au dimanche 29.
 final aujourdhuiDesTests = DateTime(2026, 11, 24, 9);
 
+/// Une semaine toujours identique, pour vérifier les prix et les quantités au millime près.
+class AgentFixe extends AgentIALocal {
+  AgentFixe(super.depot);
+
+  static const _plats = [
+    'r-porridge', 'r-curry', 'r-penne-thon', 'r-yaourt-avoine', 'r-wrap-poulet', 'r-riz-pois-chiches', 'r-omelette', //
+    'r-poulet-saute', 'r-penne-tomate', 'r-fruits-avoine', 'r-curry', 'r-ojja', 'r-yaourt-avoine', 'r-ojja', 'r-poulet-saute',
+    'r-porridge', 'r-riz-pois-chiches', 'r-penne-thon', 'r-omelette', 'r-penne-tomate', 'r-dorade',
+  ];
+
+  @override
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) async =>
+      enRepas(p, [for (final id in _plats) Menu(depot.recette(id))]);
+}
+
 /// Prépare l'application avec une base en mémoire et l'horloge fixée.
-Future<Dependances> preparer({AgentIA? agent, bool collecter = false, BaseDeDonnees? base, Identite? identite}) async {
+Future<Dependances> preparer({bool semaineFixe = false, AgentIA? agent, bool collecter = false, BaseDeDonnees? base, Identite? identite}) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   maintenant = () => aujourdhuiDesTests;
-  return Dependances.creer(base: base ?? BaseDeDonneesMemoire(), agent: agent, collecter: collecter, identite: identite);
+  final choisi = agent ?? (semaineFixe ? AgentFixe(await DepotDonnees.charger()) : null);
+  return Dependances.creer(base: base ?? BaseDeDonneesMemoire(), agent: choisi, collecter: collecter, identite: identite);
 }
 
 /// Crée le compte de Yasmine et remplit les 6 étapes du questionnaire (persona de la semaine 2).

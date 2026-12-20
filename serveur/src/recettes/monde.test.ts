@@ -61,7 +61,7 @@ describe('les fichiers de l’équipe', () => {
 
   it('identifiants d’ingrédients uniques ; toutes les cuisines et tous les repas sont couverts', () => {
     assert.equal(new Set(ingredients.map((i) => i.id)).size, ingredients.length);
-    for (const c of ['Italienne', 'Française', 'Méditerranéenne', 'Orientale', 'Indienne', 'Asiatique', 'Mexicaine', 'Américaine']) {
+    for (const c of ['Tunisienne', 'Italienne', 'Française', 'Méditerranéenne', 'Orientale', 'Indienne', 'Asiatique', 'Mexicaine', 'Américaine']) {
       assert.ok(toutes.filter((r) => r.cuisine === c).length >= 20, `${c} : trop peu de recettes`);
     }
     assert.ok(toutes.filter((r) => r.typesRepas.includes('petitDejeuner')).length >= 60);
@@ -78,7 +78,7 @@ describe('les fichiers de l’équipe', () => {
 
 describe('étapes détaillées', () => {
   // Les fichiers déjà réécrits en étapes détaillées ; les autres suivent, par lots.
-  const DETAILLES = ['recettes-01-tunisie.txt', 'recettes-02-maghreb.txt', 'recettes-21-tunisie-suite.txt', 'recettes-22-maghreb-orient.txt', 'recettes-23-afrique-mediterranee.txt', 'recettes-24-europe.txt', 'recettes-25-inde-suite.txt', 'recettes-26-asie-suite.txt', 'recettes-27-ameriques-suite.txt', 'recettes-28-matin-et-americaines.txt', 'recettes-03-moyen-orient.txt', 'recettes-04-afrique.txt', 'recettes-05-mediterranee.txt', 'recettes-06-italie.txt', 'recettes-07-italie-suite.txt', 'recettes-08-france.txt', 'recettes-09-france-europe.txt', 'recettes-10-inde.txt', 'recettes-11-asie-sud.txt', 'recettes-12-chine.txt', 'recettes-13-japon-coree.txt', 'recettes-14-asie-sud-est.txt', 'recettes-15-mexique.txt', 'recettes-16-amerique-latine.txt', 'recettes-17-amerique-nord.txt', 'recettes-18-anglophones.txt', 'recettes-19-mediterranee-suite.txt', 'recettes-20-petits-dejeuners-vegetal.txt'];
+  const DETAILLES = ['recettes-01-tunisie.txt', 'recettes-02-maghreb.txt', 'recettes-21-tunisie-suite.txt', 'recettes-22-maghreb-orient.txt', 'recettes-23-afrique-mediterranee.txt', 'recettes-24-europe.txt', 'recettes-25-inde-suite.txt', 'recettes-26-asie-suite.txt', 'recettes-27-ameriques-suite.txt', 'recettes-28-matin-et-americaines.txt', 'recettes-03-moyen-orient.txt', 'recettes-04-afrique.txt', 'recettes-05-mediterranee.txt', 'recettes-06-italie.txt', 'recettes-07-italie-suite.txt', 'recettes-08-france.txt', 'recettes-09-france-europe.txt', 'recettes-10-inde.txt', 'recettes-11-asie-sud.txt', 'recettes-12-chine.txt', 'recettes-13-japon-coree.txt', 'recettes-14-asie-sud-est.txt', 'recettes-15-mexique.txt', 'recettes-16-amerique-latine.txt', 'recettes-17-amerique-nord.txt', 'recettes-18-anglophones.txt', 'recettes-19-mediterranee-suite.txt', 'recettes-20-petits-dejeuners-vegetal.txt', 'recettes-29-tunisie-quotidien.txt'];
 
   it('une étape courte, une cuisson sans feu ni minuteur et un ingrédient oublié sont signalés', async () => {
     const { defautsDesEtapes } = await import('../commun/etapes.js');

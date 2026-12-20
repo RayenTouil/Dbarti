@@ -25,3 +25,81 @@ Salade méchouia à l’aubergine | entree
 Salade grecque et pain complet | entree
 Salade de pois chiches au cumin | entree
 Riz pilaf aux oignons et au cumin | accompagnement
+
+# Légumes, féculents et galettes : trop peu de protéines pour être un repas, très bons à côté d'un plat.
+Alloco | accompagnement
+Asperges au sésame et sauce soja | accompagnement
+Aubergines à l’ail | accompagnement
+Avial | accompagnement
+Baingan bharta | accompagnement
+Bananes plantain frites | accompagnement
+Batata harra | accompagnement
+Bhindi masala | accompagnement
+Brinjal moju | accompagnement
+Calabacitas | accompagnement
+Chakalaka | accompagnement
+Chou sauté au vinaigre | accompagnement
+Colcannon | accompagnement
+Eba (boule de manioc) | accompagnement
+Elote, maïs grillé à la mexicaine | accompagnement
+Fasolia à la tomate | accompagnement
+Fenouil gratiné au parmesan | accompagnement
+Focaccia au romarin et tomates | accompagnement
+Kelewele | accompagnement
+Matoke aux bananes | accompagnement
+Patatas bravas | accompagnement
+Pilav au boulgour | accompagnement
+Pommes Anna | accompagnement
+Pulao aux pois | accompagnement
+Ratatouille | accompagnement
+Riz basmati aux raisins et noix de cajou | accompagnement
+Roti jala | accompagnement
+Saag aux pommes de terre | accompagnement
+Sabzi de haricots verts | accompagnement
+Sauté de légumes zambiens | accompagnement
+Thoran au chou | accompagnement
+Tian provençal | accompagnement
+
+# Petites choses qui ouvrent le repas.
+Briouates au fromage | entree
+Caponata sicilienne | entree
+Caprese | entree
+Champignons farcis au fromage frais | entree
+Croûtons d’œufs mimosa | entree
+Fattouche | entree
+Gougères au fromage | entree
+Gyoza aux légumes | entree
+Muhammara | entree
+Pakoras aux légumes | entree
+Panzanella | entree
+Salade de chou | entree
+Salata blankit | entree
+Samoussas aux légumes | entree
+Shopska | entree
+Taktouka | entree
+Tempura de légumes | entree
+
+# Soupes dont le nom ne le dit pas.
+Ash reshteh | soupe
+Avgolemono | soupe
+Bortsch | soupe
+Caldo verde | soupe
+Cappeletti au bouillon | soupe
+Ezogelin çorbası | soupe
+Gaspacho | soupe
+Pozole vert aux haricots | soupe
+Ribollita | soupe
+Salmorejo | soupe
+Sopa de tortilla | soupe
+Tom yam aux crevettes | soupe
+
+# Desserts collectés la nuit et pris pour des plats.
+Carré à la noix de coco et ananas | dessert
+Casserole de patates douces au sucre brun | dessert
+Double ka Meetha | dessert
+Éclairs à la crème et glaçage chocolat | dessert
+Klepon indonésien | dessert
+Pâtisseries à la crème | dessert
+Pudding au rhubarbe et à la crème pâtissière | dessert
+Tarte au Brie et Mascarpone | dessert
+Akara - beignets de haricots noirs africains | entree

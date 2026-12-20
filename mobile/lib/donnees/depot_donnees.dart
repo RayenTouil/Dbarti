@@ -6,6 +6,7 @@ import '../modeles/enumerations.dart';
 import '../modeles/equipement.dart';
 import '../modeles/ingredient.dart';
 import '../modeles/produit.dart';
+import '../modeles/profil_nutritionnel.dart';
 import '../modeles/recette.dart';
 import '../modeles/referentiel.dart';
 import 'source_donnees.dart';
@@ -103,6 +104,12 @@ class DepotDonnees implements Referentiel {
   List<Recette> get recettes => List.unmodifiable(_recettes.values);
 
   @override
+  List<TypeRepas> typesDe(Recette r) => [
+        for (final t in (_connaissancesAgent['typesDeRepas'] as Map<String, dynamic>)[r.id] as List? ?? const [])
+          enumDepuisNom(TypeRepas.values, t as String),
+      ];
+
+  @override
   List<Enseigne> get enseignes => List.unmodifiable(_enseignes.values);
 
   @override
@@ -112,8 +119,18 @@ class DepotDonnees implements Referentiel {
   List<Ingredient> get ingredientsTries =>
       [..._ingredients.values]..sort((a, b) => a.nom.toLowerCase().compareTo(b.nom.toLowerCase()));
 
-  /// Cuisines présentes dans les recettes, dans l'ordre de l'écran 07.
+  /// Pays qui ont assez de recettes pour faire la base d'une semaine, du plus fourni au moins fourni.
+  late final List<String> pays = () {
+    final n = <String, int>{};
+    for (final r in _recettes.values) {
+      if (r.pays.isNotEmpty) n[r.pays] = (n[r.pays] ?? 0) + 1;
+    }
+    return [for (final p in n.keys) if (n[p]! >= 8 || p == ProfilNutritionnel.paysParDefaut) p]
+      ..sort((a, b) => n[b]!.compareTo(n[a]!));
+  }();
+
+  /// Cuisines proposées, dans l'ordre de l'écran 07.
   static const cuisines = [
-    'Italienne', 'Indienne', 'Mexicaine', 'Méditerranéenne', 'Asiatique', 'Orientale', 'Américaine', 'Française',
+    'Tunisienne', 'Italienne', 'Indienne', 'Mexicaine', 'Méditerranéenne', 'Asiatique', 'Orientale', 'Américaine', 'Française',
   ];
 }

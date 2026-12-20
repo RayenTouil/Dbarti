@@ -132,6 +132,7 @@ paprika | 30 | kg | Estimation-12-2026
 curcuma | 30 | kg | Estimation-12-2026
 cannelle | 40 | kg | Estimation-12-2026
 carvi | 30 | kg | Estimation-12-2026
+coriandre-moulue | 25 | kg | Estimation-12-2026
 ras-el-hanout | 40 | kg | Estimation-12-2026
 garam-masala | 60 | kg | Estimation-12-2026
 curry-poudre | 45 | kg | Estimation-12-2026

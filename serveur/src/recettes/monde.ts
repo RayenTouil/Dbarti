@@ -24,6 +24,9 @@ const APPAREILS: Record<string, Equipement> = {
 const ORIGINES: Record<string, Categorie> = { vg: 'vegetal', vi: 'viande', po: 'poisson', fm: 'fruitsDeMer', oe: 'oeuf', la: 'laitier', mi: 'miel' };
 const UNITES: Record<string, Unite> = { g: 'g', ml: 'ml', p: 'pièce', pot: 'pot' };
 
+/** La cuisine tunisienne a sa propre catégorie ; les autres pays gardent leur grande famille. */
+export const cuisineDe = (pays: string | undefined, cuisine: string) => (pays === 'Tunisie' ? 'Tunisienne' : cuisine);
+
 const champs = (ligne: string) => ligne.split('|').map((x) => x.trim());
 
 export function lireIngredients(texte: string): Ingredient[] {
@@ -99,7 +102,7 @@ function lireRecette(bloc: string, ingredients: ReadonlyMap<string, Ingredient>,
   const id = `m-${identifiant(titre)}`;
   return {
     id, titre, photoUrl: '', tempsPreparationMin: Number(minutes), portions: n, kcalParPortion: kcal,
-    regimesCompatibles: regimesCompatibles(lignes, ingredients), cuisine: CUISINES[cuisine]!,
+    regimesCompatibles: regimesCompatibles(lignes, ingredients), cuisine: cuisineDe(pays, CUISINES[cuisine]!),
     typesRepas: types as TypeRepas[], lignes, etapes, equipements: equipements as Equipement[],
     source: { nom: 'Équipe Dbarti, recettes du monde', url: `dbarti:monde:${id}` },
     statut: lignes.some((l) => ingredients.get(l.ingredient)!.aVerifier) ? 'a_verifier' : 'verifiee',

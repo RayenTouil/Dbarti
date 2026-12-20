@@ -17,6 +17,8 @@ const shakshuka = (autre: Partial<Extrait> = {}): Extrait => ({
   estUneRecette: true,
   titre: 'Chakchouka aux œufs',
   cuisine: 'Orientale',
+  pays: 'Tunisie',
+  nature: 'plat',
   typesRepas: ['petitDejeuner', 'diner'],
   tempsPreparationMin: 25,
   portions: 2,
@@ -26,7 +28,7 @@ const shakshuka = (autre: Partial<Extrait> = {}): Extrait => ({
     { ingredientConnu: 'tomate', nouveau: null, quantite: 400, unite: 'g' },
     {
       ingredientConnu: null,
-      nouveau: { nom: 'Pain au sésame', rayon: 'Boulangerie', kcalPour100g: 270, allergenes: [], categorie: 'vegetal', grammesParPiece: 60 },
+      nouveau: { nom: 'Pain au sésame', rayon: 'Boulangerie', kcalPour100g: 270, allergenes: [], categorie: 'vegetal', grammesParPiece: 60, nutriments: { proteines: 9, glucides: 48, lipides: 4, fibres: 3 } },
       quantite: 1,
       unite: 'pièce',
     },
@@ -47,11 +49,14 @@ describe('construction d’une recette', () => {
     assert.equal(r.recette.statut, 'a_verifier');
     assert.equal(r.recette.kcalParPortion, 280); // (4×55×1,45 + 400×0,18 + 60×2,7) / 2 = 276,5 → 280
     assert.deepEqual(r.recette.regimesCompatibles, ['vegetarien']);
+    assert.equal(r.recette.cuisine, 'Tunisienne');
+    assert.equal(r.nouveaux[0]!.nutriments!.proteines, 9);
     assert.deepEqual(r.recette.etapes[0], { ordre: 1, instruction: 'Faites cuire les tomates.', dureeMinuteur: 10 });
   });
 
   it('refuse ce qui n’est pas une recette, ou des calories impossibles', () => {
     assert.equal(construireRecette(shakshuka({ estUneRecette: false }), source, connus, 'w'), null);
+    assert.equal(construireRecette(shakshuka({ nature: 'autre' }), source, connus, 'w'), null); // une sauce
     const enorme = shakshuka({ lignes: [{ ingredientConnu: 'tomate', nouveau: null, quantite: 100000, unite: 'g' }] });
     assert.equal(construireRecette(enorme, source, connus, 'w'), null);
   });
@@ -118,6 +123,11 @@ describe('sources', () => {
     const t = telechargerJson('test', envoyer, async (ms) => { attentes.push(ms); });
     assert.deepEqual(await t('https://commons.wikimedia.org/x'), { ok: true });
     assert.deepEqual(attentes, [7000, 60000]);
+    // « Trop occupé » n'est pas « aucune photo » : on réessaie, puis c'est une erreur.
+    const reponses = ['{"error":{"code":"cirrussearch-too-busy-error"}}', '{"query":{}}'];
+    const occupe = telechargerJson('test', (async () => new Response(reponses.shift() ?? '{"error":{"code":"badtoken"}}')) as typeof fetch, async () => {});
+    assert.deepEqual(await occupe('https://exemple.invalid'), { query: {} });
+    await assert.rejects(occupe('https://exemple.invalid'), /badtoken/);
     const jamais = telechargerJson('test', (async () => new Response('', { status: 404 })) as typeof fetch, async () => {});
     await assert.rejects(jamais('https://commons.wikimedia.org/x'), /404/);
   });
@@ -138,7 +148,10 @@ describe('sources', () => {
       url.includes('categorymembers')
         ? { query: { categorymembers: ['A', 'B', 'C'].map((x) => ({ title: `Cookbook:${x}` })) } }
         : { query: { pages: { 1: { title: 'x', revisions: [{ slots: { main: { '*': 'texte '.repeat(60) } } }] } } } };
-    const extraire = async () => shakshuka({ titre: `Plat ${++n}` });
+    // Trois plats vraiment différents : un même plat sous un autre titre serait refusé.
+    const lignes = shakshuka().lignes;
+    const plats = [[lignes[0]!], [{ ...lignes[1]!, quantite: 2000 }], lignes];
+    const extraire = async () => shakshuka({ titre: `Plat ${++n}`, lignes: plats[n - 1]! });
     assert.deepEqual(await ajouterDepuisWikibooks(b, extraire, t, { max: 2, pauseMs: 0 }), { ajoutee: 2, 'deja-connue': 0, 'pas-une-recette': 0, erreur: 0 });
     assert.equal((await ajouterDepuisWikibooks(b, extraire, t, { max: 5, pauseMs: 0 })).ajoutee, 1);
   });

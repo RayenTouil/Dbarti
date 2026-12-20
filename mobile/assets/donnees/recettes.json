@@ -34,7 +34,7 @@
   {
     "id": "r-omelette", "titre": "Omelette aux poivrons", "role": "petitDejeuner", "photoUrl": "assets/images/plats/omelette_t.webp",
     "tempsPreparationMin": 15, "portions": 1, "kcalParPortion": 420,
-    "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Française", "equipements": ["plaque", "poele"],
+    "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Française", "pays": "France", "equipements": ["plaque", "poele"],
     "lignes": [
       {"ingredient": "oeuf", "quantite": 2, "unite": "pièce"},
       {"ingredient": "poivron", "quantite": 60, "unite": "g"},
@@ -52,7 +52,7 @@
   {
     "id": "r-tartine-cacahuete", "titre": "Tartine au beurre de cacahuète et banane", "role": "petitDejeuner", "photoUrl": "assets/images/plats/tartine_t.webp",
     "tempsPreparationMin": 5, "portions": 1, "kcalParPortion": 450,
-    "regimesCompatibles": ["vegetarien", "vegane"], "cuisine": "Américaine", "equipements": [],
+    "regimesCompatibles": ["vegetarien", "vegane"], "cuisine": "Américaine", "pays": "États-Unis", "equipements": [],
     "lignes": [
       {"ingredient": "pain-complet", "quantite": 80, "unite": "g"},
       {"ingredient": "beurre-cacahuete", "quantite": 30, "unite": "g"},
@@ -85,7 +85,7 @@
   {
     "id": "r-curry", "titre": "Curry de pois chiches et riz", "role": "plat", "photoUrl": "assets/images/plats/curry_t.webp",
     "tempsPreparationMin": 30, "portions": 1, "kcalParPortion": 780,
-    "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Indienne",
+    "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Indienne", "pays": "Inde",
     "equipements": ["plaque", "casserole", "poele", "mixeur"],
     "lignes": [
       {"ingredient": "pois-chiche", "quantite": 200, "unite": "g"},
@@ -110,7 +110,7 @@
   {
     "id": "r-penne-thon", "titre": "Penne au thon et tomates", "role": "plat", "photoUrl": "assets/images/plats/penne_t.webp",
     "tempsPreparationMin": 20, "portions": 1, "kcalParPortion": 720,
-    "regimesCompatibles": [], "cuisine": "Italienne", "equipements": ["plaque", "casserole", "poele"],
+    "regimesCompatibles": [], "cuisine": "Italienne", "pays": "Italie", "equipements": ["plaque", "casserole", "poele"],
     "lignes": [
       {"ingredient": "penne", "quantite": 125, "unite": "g"},
       {"ingredient": "thon", "quantite": 160, "unite": "g"},
@@ -130,7 +130,7 @@
   {
     "id": "r-wrap-poulet", "titre": "Wrap au poulet et crudités", "role": "plat", "photoUrl": "assets/images/plats/wrap_t.webp",
     "tempsPreparationMin": 20, "portions": 1, "kcalParPortion": 690,
-    "regimesCompatibles": [], "cuisine": "Mexicaine", "equipements": ["plaque", "poele"],
+    "regimesCompatibles": [], "cuisine": "Mexicaine", "pays": "Mexique", "equipements": ["plaque", "poele"],
     "lignes": [
       {"ingredient": "tortilla", "quantite": 2, "unite": "pièce"},
       {"ingredient": "poulet", "quantite": 150, "unite": "g"},
@@ -169,7 +169,7 @@
   {
     "id": "r-poulet-saute", "titre": "Poulet sauté aux poivrons et riz", "role": "plat", "photoUrl": "assets/images/plats/sautee_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 720,
-    "regimesCompatibles": ["sansGluten"], "cuisine": "Asiatique", "equipements": ["plaque", "casserole", "poele"],
+    "regimesCompatibles": ["sansGluten"], "cuisine": "Asiatique", "pays": "Chine", "equipements": ["plaque", "casserole", "poele"],
     "lignes": [
       {"ingredient": "poulet", "quantite": 150, "unite": "g"},
       {"ingredient": "poivron", "quantite": 150, "unite": "g"},
@@ -189,7 +189,7 @@
   {
     "id": "r-ojja", "titre": "Ojja aux poivrons", "role": "plat", "photoUrl": "assets/images/plats/ojja_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 640,
-    "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Orientale", "equipements": ["plaque", "poele"],
+    "regimesCompatibles": ["vegetarien", "sansGluten"], "cuisine": "Tunisienne", "pays": "Tunisie", "equipements": ["plaque", "poele"],
     "lignes": [
       {"ingredient": "tomate", "quantite": 150, "unite": "g"},
       {"ingredient": "poivron", "quantite": 100, "unite": "g"},
@@ -283,7 +283,7 @@
   {
     "id": "r-pizza-thon", "titre": "Pizza express au thon", "role": "plat", "photoUrl": "assets/images/plats/pizza_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 650,
-    "regimesCompatibles": [], "cuisine": "Italienne", "equipements": ["four"],
+    "regimesCompatibles": [], "cuisine": "Italienne", "pays": "Italie", "equipements": ["four"],
     "lignes": [
       {"ingredient": "pate-pizza", "quantite": 1, "unite": "pièce"},
       {"ingredient": "thon", "quantite": 80, "unite": "g"},
@@ -301,7 +301,7 @@
   {
     "id": "r-nouilles-cacahuete", "titre": "Nouilles sautées sauce cacahuète", "role": "plat", "photoUrl": "assets/images/plats/nouilles_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 660,
-    "regimesCompatibles": ["vegetarien", "vegane"], "cuisine": "Asiatique", "equipements": ["plaque", "casserole", "poele"],
+    "regimesCompatibles": ["vegetarien", "vegane"], "cuisine": "Asiatique", "pays": "Chine", "equipements": ["plaque", "casserole", "poele"],
     "lignes": [
       {"ingredient": "nouilles", "quantite": 100, "unite": "g"},
       {"ingredient": "beurre-cacahuete", "quantite": 30, "unite": "g"},
@@ -320,7 +320,7 @@
   {
     "id": "r-mechouia", "titre": "Salade méchouia à l’aubergine", "role": "entree", "photoUrl": "assets/images/plats/mechouia_t.webp",
     "tempsPreparationMin": 25, "portions": 1, "kcalParPortion": 680,
-    "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Orientale", "equipements": ["plaque", "poele"],
+    "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Tunisienne", "pays": "Tunisie", "equipements": ["plaque", "poele"],
     "lignes": [
       {"ingredient": "aubergine", "quantite": 200, "unite": "g"},
       {"ingredient": "poivron", "quantite": 100, "unite": "g"},
@@ -358,7 +358,7 @@
   {
     "id": "r-grecque", "titre": "Salade grecque et pain complet", "role": "entree", "photoUrl": "assets/images/plats/grecque_t.webp",
     "tempsPreparationMin": 15, "portions": 1, "kcalParPortion": 610,
-    "regimesCompatibles": ["vegetarien"], "cuisine": "Méditerranéenne", "equipements": [],
+    "regimesCompatibles": ["vegetarien"], "cuisine": "Méditerranéenne", "pays": "Grèce", "equipements": [],
     "lignes": [
       {"ingredient": "tomate", "quantite": 150, "unite": "g"},
       {"ingredient": "concombre", "quantite": 1, "unite": "pièce"},
@@ -378,7 +378,7 @@
   {
     "id": "r-chili", "titre": "Chili sin carne", "role": "plat", "photoUrl": "assets/images/plats/chili_t.webp",
     "tempsPreparationMin": 40, "portions": 1, "kcalParPortion": 640,
-    "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Mexicaine", "equipements": ["plaque", "casserole"],
+    "regimesCompatibles": ["vegetarien", "vegane", "sansGluten"], "cuisine": "Mexicaine", "pays": "Mexique", "equipements": ["plaque", "casserole"],
     "lignes": [
       {"ingredient": "haricots-rouges", "quantite": 200, "unite": "g"},
       {"ingredient": "tomate", "quantite": 120, "unite": "g"},

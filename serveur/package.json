@@ -12,7 +12,8 @@
     "recettes:initiales": "tsx src/taches/recettes-initiales.ts",
     "recettes:du-jour": "tsx src/taches/recettes-du-jour.ts",
     "photos": "tsx src/taches/photos.ts",
-    "roles": "tsx src/taches/roles.ts"
+    "roles": "tsx src/taches/roles.ts",
+    "menage": "tsx src/taches/menage.ts"
   },
   "type": "module",
   "dependencies": {

@@ -10,6 +10,7 @@ import 'package:dbarti/modeles/equipement.dart';
 import 'package:dbarti/modeles/profil_nutritionnel.dart';
 import 'package:dbarti/modeles/recette.dart';
 import 'package:dbarti/modeles/repas.dart';
+import 'package:dbarti/outils/format.dart';
 import 'package:dbarti/outils/horloge.dart';
 import 'package:flutter/material.dart' hide Adaptation;
 import 'package:flutter_test/flutter_test.dart';
@@ -34,7 +35,7 @@ Future<void> _appuyer(WidgetTester t, Finder f) async {
 }
 
 Future<Dependances> _yasmine(WidgetTester t) async => (await t.runAsync(() async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       await d.planning.genererSemaine(await inscrireYasmine(d));
       return d;
     }))!;
@@ -137,7 +138,8 @@ void main() {
 
     // Accueil : le plat du moment (mardi 9 h), sans calendrier
     expect(find.text('Bonjour Yasmine'), findsOneWidget);
-    expect(find.text(_n('85,400 DT')), findsOneWidget);
+    await t.scrollUntilVisible(find.byKey(const Key('carte-panier')), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text(_n(formaterDT(d.planning.planning!.coutEstime()))), findsOneWidget);
     expect(d.planning.planning!.repas, hasLength(21));
     expect(d.auth.utilisateurCourant!.plannings, hasLength(1));
     await _appuyer(t, find.byKey(const Key('voir-7-jours')));
@@ -299,12 +301,9 @@ class _AgentEnPanne implements AgentIA {
   bool get secours => false;
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0}) async =>
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) async =>
       panne ? throw ErreurAgentIA('L’IA ne répond pas.') : local.composerMenus(p, variante: variante);
 
   @override
   Future<List<Adaptation>> adapterRecette(Recette r, List<Equipement> manquants) => local.adapterRecette(r, manquants);
-
-  @override
-  Future<List<Recette>> proposerRecettes(Repas repas, int n) => local.proposerRecettes(repas, n);
 }

@@ -7,9 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'aide.dart';
 
-String _semaine(String Function(int jour, TypeRepas t) plat) => jsonEncode({
+String _semaine(String Function(int jour, TypeRepas t) plat, {String avec = ''}) => jsonEncode({
       'jours': [
-        for (var j = 0; j < 7; j++) {for (final t in TypeRepas.values) t.name: plat(j, t)},
+        for (var j = 0; j < 7; j++) {for (final t in TypeRepas.values) t.name: {'plat': plat(j, t), 'avec': avec}},
       ],
     });
 
@@ -18,19 +18,23 @@ void main() {
     final d = await preparer();
     final u = await inscrireYasmine(d);
     final consignes = <String>[];
+    final proposee = [for (final r in await AgentFixe(d.depot).composerMenus(u.profil!)) r.recette.id];
     final agent = AgentIAGemini(d.depot, (consigne, _) async {
       consignes.add(consigne);
-      return _semaine((j, t) => t == TypeRepas.petitDejeuner ? 'r-omelette' : (t == TypeRepas.dejeuner ? 'r-curry' : 'r-lentilles'));
+      return _semaine((j, t) => proposee[3 * j + t.index]);
     });
     final menus = await agent.composerMenus(u.profil!, variante: 2);
     expect(menus, hasLength(21));
-    expect(menus.first.recette.id, 'r-omelette');
+    final gardes = [for (var i = 0; i < 21; i++) if (menus[i].recette.id == proposee[i]) i];
+    expect(gardes.length, greaterThanOrEqualTo(12), reason: 'le code ne change que ce qui s’éloigne des besoins');
     expect(agent.secours, isFalse);
     final c = consignes.single;
     expect(c, isNot(contains('Yasmine')));
     expect(c, isNot(contains('arachide')));
     expect(c, isNot(contains('r-nouilles-cacahuete')));
     expect(c, contains('Version 3'));
+    expect(c, contains('Au moins 60 % des repas viennent de ce pays : Tunisie'));
+    expect(c, contains('${u.profil!.proteinesG} g de protéines'));
   });
 
   test('plat interdit, inventé ou servi au mauvais repas : remplacé par le choix du code', () async {

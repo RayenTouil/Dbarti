@@ -10,7 +10,7 @@ export const CATEGORIES = ['viande', 'poisson', 'fruitsDeMer', 'oeuf', 'laitier'
 export type Categorie = (typeof CATEGORIES)[number];
 
 export const CUISINES = [
-  'Italienne', 'Indienne', 'Mexicaine', 'Méditerranéenne', 'Asiatique', 'Orientale', 'Américaine', 'Française',
+  'Tunisienne', 'Italienne', 'Indienne', 'Mexicaine', 'Méditerranéenne', 'Asiatique', 'Orientale', 'Américaine', 'Française',
 ] as const;
 
 export const EQUIPEMENTS = [
@@ -26,11 +26,20 @@ export type Unite = (typeof UNITES)[number];
 
 export type Regime = 'vegetarien' | 'vegane' | 'sansGluten';
 
+/** Pour 100 g d'ingrédient, en grammes. */
+export interface Nutriments {
+  proteines: number;
+  glucides: number;
+  lipides: number;
+  fibres: number;
+}
+
 export interface Ingredient {
   id: string;
   nom: string;
   rayon: string;
   kcalPour100g: number;
+  nutriments?: Nutriments;
   allergenes?: Allergene[];
   categorie?: Categorie;
   /** Poids moyen d'une pièce, pour calculer les calories (œuf : 55 g). */
@@ -73,6 +82,10 @@ export interface Recette {
   kcalParPortion: number;
   regimesCompatibles: Regime[];
   cuisine: string;
+  /** Pays d'origine du plat : le planning sert surtout la cuisine du pays de l'utilisateur. */
+  pays?: string;
+  /** Jour d'arrivée d'une recette collectée (AAAA-MM-JJ), pour le filtre « Nouvelles ». */
+  ajouteeLe?: string;
   typesRepas: TypeRepas[];
   lignes: Ligne[];
   etapes: Etape[];
@@ -81,9 +94,11 @@ export interface Recette {
   ingredientLocal?: string;
   source?: { nom: string; url: string; licence?: string };
   photo?: { auteur?: string; licence: string; page: string };
-  statut: 'verifiee' | 'a_verifier';
+  statut: 'verifiee' | 'a_verifier' | 'retiree';
   /** Place dans un repas : un déjeuner ou un dîner a toujours un `plat`. */
   role?: import('./role.js').RoleRecette;
+  /** Rôle lu par l'IA dans la recette d'origine ; les exceptions de l'équipe passent avant. */
+  roleLu?: import('./role.js').RoleRecette;
 }
 
 /** Produit d'une enseigne, tel que collecté. */

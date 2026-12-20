@@ -69,7 +69,7 @@ class EcranProfilNutritionnel extends StatelessWidget {
   }
 
   Widget _bocaux(ProfilNutritionnel p) {
-    final (partP, partG, partL) = ProfilNutritionnel.repartitionMacros[p.objectif]!;
+    final (partP, partG, partL) = p.partsMacros;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

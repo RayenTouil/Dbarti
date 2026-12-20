@@ -3,6 +3,7 @@ import 'equipement.dart';
 import 'etape_recette.dart';
 import 'ingredient.dart';
 import 'ligne_ingredient.dart';
+import 'nutriments.dart';
 import 'referentiel.dart';
 
 /// Recette (diagramme : recettes et planning).
@@ -18,6 +19,8 @@ class Recette {
     required int kcalParPortion,
     required List<Regime> regimesCompatibles,
     required String cuisine,
+    this.pays = '',
+    this.ajouteeLe,
     required List<LigneIngredient> lignes,
     required List<EtapeRecette> etapes,
     List<Equipement> equipements = const [],
@@ -46,6 +49,12 @@ class Recette {
   final int _kcalParPortion;
   final List<Regime> _regimesCompatibles;
   final String _cuisine;
+
+  /// Pays d'origine (« Tunisie »), vide s'il n'est pas connu.
+  final String pays;
+
+  /// Jour d'arrivée d'une recette trouvée la nuit, pour le filtre « Nouvelles ».
+  final DateTime? ajouteeLe;
   final List<LigneIngredient> _lignes;
   final List<EtapeRecette> _etapes;
   final List<Equipement> _equipements;
@@ -65,12 +74,22 @@ class Recette {
   List<Equipement> get equipements => _equipements;
   RoleRecette get role => _role;
 
+  /// Protéines, glucides, lipides et fibres par portion, calculés depuis les ingrédients.
+  late final Nutriments nutriments = _lignes.fold(
+      Nutriments.zero, (s, l) => s + l.ingredient.nutriments * (l.ingredient.grammes(l.quantite, l.unite) / 100 / _portions));
+
   /// Soupe assez nourrissante pour être le repas (chorba, harira, lablabi…).
   static const kcalSoupeRepas = 450;
 
   /// Peut être le plat d'un déjeuner ou d'un dîner (une salade ou un riz seul, non).
   bool get estPlatPrincipal =>
       _role == RoleRecette.plat || (_role == RoleRecette.soupe && _kcalParPortion >= kcalSoupeRepas);
+
+  /// Arrivée ces 7 derniers jours.
+  bool estNouvelle(DateTime jour) => ajouteeLe != null && jour.difference(ajouteeLe!).inDays < 7;
+
+  /// Vrai si la photo montre un ingrédient et pas le plat : on dessine alors une assiette d'ingrédients.
+  bool get sansPhotoDuPlat => _photoUrl.isEmpty || (_origine['photoDe'] as String? ?? '').isNotEmpty;
 
   /// D'où vient la recette et sa photo : `source` {nom, url, licence}, `photo` {auteur, licence, page},
   /// `statut` (« verifiee » ou « a_verifier » quand un ingrédient attend la vérification de ses allergènes).
@@ -99,6 +118,13 @@ class Recette {
     _portions = n;
   }
 
+  /// Pour une portion plus copieuse ou plus légère (Repas.part), sans changer le nombre de portions.
+  void multiplierQuantites(double facteur) {
+    for (final l in _lignes) {
+      l.quantite = l.quantite * facteur;
+    }
+  }
+
   /// Vrai si la recette convient au régime (AUCUN : toutes les recettes conviennent).
   bool convientAuRegime(Regime regime) =>
       regime == Regime.aucun || _regimesCompatibles.contains(regime);
@@ -116,7 +142,9 @@ class Recette {
         regimesCompatibles: [
           for (final x in j['regimesCompatibles'] as List) enumDepuisNom(Regime.values, x as String),
         ],
-        cuisine: j['cuisine'] as String,
+        cuisine: j['pays'] == 'Tunisie' ? 'Tunisienne' : j['cuisine'] as String,
+        pays: j['pays'] as String? ?? '',
+        ajouteeLe: DateTime.tryParse(j['ajouteeLe'] as String? ?? ''),
         lignes: [
           for (final l in j['lignes'] as List) LigneIngredient.depuisJson(l as Map<String, dynamic>, r),
         ],
@@ -128,7 +156,7 @@ class Recette {
             r.equipement(enumDepuisNom(TypeEquipement.values, t as String)),
         ],
         origine: {
-          for (final k in const ['source', 'photo', 'statut'])
+          for (final k in const ['source', 'photo', 'statut', 'photoDe'])
             if (j[k] != null) k: j[k],
         },
         // Sans rôle (recette d'avant les rôles) : un plat, comme avant.
@@ -144,6 +172,8 @@ class Recette {
         'kcalParPortion': _kcalParPortion,
         'regimesCompatibles': [for (final x in _regimesCompatibles) x.name],
         'cuisine': _cuisine,
+        if (pays.isNotEmpty) 'pays': pays,
+        if (ajouteeLe != null) 'ajouteeLe': ajouteeLe!.toIso8601String(),
         'lignes': [for (final l in _lignes) l.versJson()],
         'etapes': [for (final e in _etapes) e.versJson()],
         'equipements': [for (final e in _equipements) e.type.name],

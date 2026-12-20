@@ -1,5 +1,6 @@
 import 'adaptation.dart';
 import 'enumerations.dart';
+import 'nutriments.dart';
 import 'recette.dart';
 import 'referentiel.dart';
 
@@ -13,6 +14,7 @@ class Repas {
     required int portions,
     required Recette recette,
     Recette? accompagnement,
+    this.part = 1,
     List<Adaptation> adaptations = const [],
   })  : _jour = jour,
         _type = type,
@@ -28,6 +30,9 @@ class Repas {
   Recette? _accompagnement;
   final List<Adaptation> _adaptations;
 
+  /// Taille de l'assiette : 1 = la portion de la recette, 1,25 = un quart de plus (sportif), 0,75 = plus léger.
+  double part;
+
   DateTime get jour => _jour;
   TypeRepas get type => _type;
   int get portions => _portions;
@@ -42,7 +47,15 @@ class Repas {
   List<Recette> get recettes => [_recette, ?_accompagnement];
 
   /// Calories par personne : le plat et son accompagnement.
-  int get kcal => _recette.kcalParPortion + (_accompagnement?.kcalParPortion ?? 0);
+  int get kcal => ((_recette.kcalParPortion + (_accompagnement?.kcalParPortion ?? 0)) * part).round();
+
+  /// « grande assiette (×1,5) » quand ce n'est pas la portion de la recette.
+  String? get assiette => part == 1
+      ? null
+      : '${part > 1 ? 'grande' : 'petite'} assiette (×${part.toString().replaceFirst('.0', '').replaceFirst('.', ',')})';
+
+  /// Protéines, glucides, lipides et fibres par personne.
+  Nutriments get nutriments => (_recette.nutriments + (_accompagnement?.nutriments ?? Nutriments.zero)) * part;
 
   /// « Dorade grillée + Riz pilaf ».
   String get titre => [for (final r in recettes) r.titre].join(' + ');
@@ -53,6 +66,7 @@ class Repas {
   void changerRecette(Recette recette) {
     _recette = recette;
     _accompagnement = null;
+    part = 1;
     _adaptations.clear();
   }
 
@@ -72,6 +86,7 @@ class Repas {
           final String id => r.recette(id),
           _ => null,
         },
+        part: (j['part'] as num?)?.toDouble() ?? 1,
         adaptations: [
           for (final a in (j['adaptations'] as List? ?? const []))
             Adaptation.depuisJson(a as Map<String, dynamic>),
@@ -83,6 +98,7 @@ class Repas {
         'type': _type.name,
         'portions': _portions,
         'kcal': kcal,
+        if (part != 1) 'part': part,
         'recette': _recette.id,
         if (_accompagnement != null) 'accompagnement': _accompagnement!.id,
         'adaptations': [for (final a in _adaptations) a.versJson()],

@@ -5,17 +5,18 @@ Pas de serveur à payer : Firebase reste en formule **Spark**, les tâches tourn
 
 | Quoi | Commande | Quand |
 |---|---|---|
-| Envoyer les ingrédients et les 741 recettes (22 de départ + 719 du monde) | `npm run semer` | une fois, puis après chaque modification des fichiers |
+| Envoyer les ingrédients et les recettes (22 de départ + celles du monde) | `npm run semer` | une fois, puis après chaque modification des fichiers |
 | Donner une photo libre à chaque ingrédient et à chaque recette | `npm run photos -- --max=2000` | une fois, puis 80 recherches par nuit |
 | Lire les prix de carrefour.tn | `npm run prix` | chaque nuit à 3 h |
 | Ajouter 5 recettes du monde (Wikibooks) | `npm run recettes:du-jour` | chaque nuit, après les prix |
 | Écrire le rôle de chaque recette (plat, accompagnement, entrée, soupe, dessert, petit-déjeuner) | `npm run roles` | chaque nuit, après les recettes |
+| Nutriments, pays d'origine, retrait des doublons et des recettes qui ne sont pas un repas (`retirees.txt`) | `npm run menage` | chaque nuit, avant les rôles |
 | Remplir la base au début (Wikibooks) | `npm run recettes:initiales -- --max=300` | à la main, autant de fois qu'on veut |
 
-## Les 719 recettes du monde (`donnees/monde/`)
+## Les recettes du monde (`donnees/monde/`)
 
 Écrites par l'équipe dans un format court, lisible et modifiable sans programmer (voir l'en-tête de
-`src/recettes/monde.ts`) : 8 cuisines, plus de 70 pays, 171 petits-déjeuners, 176 végétaliennes,
+`src/recettes/monde.ts`) : 9 cuisines (dont la tunisienne), plus de 70 pays, 171 petits-déjeuners, 176 végétaliennes,
 331 sans gluten. Les calories, les régimes et les allergènes sont calculés par le code depuis
 `ingredients.txt`. Les tests vérifient chaque fichier (ingrédient inconnu, calories impossibles, doublon).
 
@@ -103,4 +104,6 @@ npm run verifier    # types TypeScript + tests (aucun appel réseau, aucune clé
 - **Photos des plats et des ingrédients** : Wikimedia Commons, seulement sous licence libre, avec l'auteur,
   affichés dans l'application. Chaque ingrédient a un nom anglais (dernière colonne de `ingredients.txt`)
   pour la recherche. Un plat sans photo trouvée prend celle de son ingrédient principal (le plus lourd,
-  les épices en dernier) ; sa vraie photo est encore cherchée la nuit suivante.
+  les épices en dernier) : l'application dresse alors une assiette avec ses ingrédients. Avec une clé Groq, une IA
+  regarde chaque photo trouvée automatiquement et refuse un mauvais plat ou une photo laide ; `photos.txt` garde
+  les choix de l'équipe.

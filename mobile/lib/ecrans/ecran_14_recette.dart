@@ -25,12 +25,15 @@ import 'ecran_02_inscription.dart';
 import 'ecran_15_mode_cuisine.dart';
 
 class EcranRecette extends StatefulWidget {
-  const EcranRecette({super.key, required this.recette, this.portions, this.visiteur = false});
+  const EcranRecette({super.key, required this.recette, this.portions, this.part = 1, this.visiteur = false});
 
-  EcranRecette.duRepas(Repas r, {Key? key}) : this(key: key, recette: r.recette, portions: r.portions);
+  EcranRecette.duRepas(Repas r, {Key? key}) : this(key: key, recette: r.recette, portions: r.portions, part: r.part);
 
   final Recette recette;
   final int? portions;
+
+  /// Taille de l'assiette dans la semaine (Repas.part) : les quantités la suivent.
+  final double part;
   final bool visiteur;
 
   @override
@@ -50,7 +53,9 @@ class _EcranRecetteState extends State<EcranRecette> {
     final profil = widget.visiteur ? null : context.read<ServiceAuthentification>().utilisateurCourant?.profil;
     _recette = widget.recette.copie(context.read<DepotDonnees>());
     _portions = widget.portions ?? profil?.nbPersonnes ?? _recette.portions;
-    _recette.ajusterPortions(_portions);
+    _recette
+      ..ajusterPortions(_portions)
+      ..multiplierQuantites(widget.part);
     _verifier();
   }
 
@@ -102,9 +107,12 @@ class _EcranRecetteState extends State<EcranRecette> {
       depasse: taille * .45,
       child: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(10, 10, 10, 0),
-            child: Align(alignment: Alignment.centerLeft, child: BoutonRetour(sur: Teinte.cobalt)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [const BoutonRetour(sur: Teinte.cobalt), _coeur()],
+            ),
           ),
           Roule(child: Plat(recette: widget.recette, teinte: Teinte.miel, taille: taille)),
           const SizedBox(height: 22),
@@ -113,13 +121,50 @@ class _EcranRecetteState extends State<EcranRecette> {
     );
   }
 
+  /// « J'aime » : la recette revient plus souvent dans les prochaines semaines.
+  Widget _coeur() {
+    final profil = context.watch<ServiceAuthentification>().utilisateurCourant?.profil;
+    if (widget.visiteur || profil == null) return const SizedBox.shrink();
+    context.watch<ServicePlanning>();
+    final aimee = profil.gouts[widget.recette.id] == 1;
+    return IconButton(
+      key: const Key('aimer'),
+      tooltip: aimee ? 'Ne plus aimer' : 'J’aime cette recette',
+      isSelected: aimee,
+      style: IconButton.styleFrom(
+        backgroundColor: aimee ? Couleurs.blanc : Colors.white.withValues(alpha: .24),
+        foregroundColor: aimee ? Couleurs.erreur : Colors.white,
+        fixedSize: const Size.square(48),
+      ),
+      onPressed: () => context.read<ServicePlanning>().aimer(widget.recette, aimee: !aimee),
+      icon: Icon(aimee ? Icons.favorite : LucideIcons.heart, size: 22),
+    );
+  }
+
+  Widget _nutriments() {
+    final n = widget.recette.nutriments * widget.part;
+    return Row(
+      key: const Key('nutriments'),
+      children: [
+        for (final (nom, g) in [('protéines', n.proteines), ('glucides', n.glucides), ('lipides', n.lipides), ('fibres', n.fibres)])
+          Expanded(
+            child: Column(children: [
+              Text('${g.round()} g', style: Textes.corpsFort),
+              FittedBox(fit: BoxFit.scaleDown, child: Text(nom, style: Textes.aide)),
+            ]),
+          ),
+      ],
+    );
+  }
+
   List<Widget> _contenu() => [
         Text(widget.recette.titre, textAlign: TextAlign.center, style: Textes.titre(30)),
         Text(
-          '${_recette.tempsPreparationMin} min · ${_recette.kcalParPortion} kcal par personne',
+          '${_recette.tempsPreparationMin} min · ${(_recette.kcalParPortion * widget.part).round()} kcal par personne',
           textAlign: TextAlign.center,
           style: Textes.texte(16, couleur: Couleurs.doux),
         ),
+        _nutriments(),
         if (_refus != null)
           Info(
             key: const Key('recette-refusee'),
@@ -146,7 +191,7 @@ class _EcranRecetteState extends State<EcranRecette> {
     final p = o['photo'] as Map<String, dynamic>?;
     final parties = [
       if (s != null) 'Recette : ${s['nom']}${s['licence'] == null ? '' : ' (${s['licence']})'}.',
-      if (p != null) 'Photo : ${p['auteur'] ?? 'auteur inconnu'}, ${p['licence'] ?? ''}.',
+      if (p != null && !widget.recette.sansPhotoDuPlat) 'Photo : ${p['auteur'] ?? 'auteur inconnu'}, ${p['licence'] ?? ''}.',
       if (!_etapes && _creditsIngredients().isNotEmpty) 'Photos des ingrédients (Wikimedia Commons) : ${_creditsIngredients().join(' ; ')}.',
     ];
     return parties.isEmpty ? null : parties.join(' ');

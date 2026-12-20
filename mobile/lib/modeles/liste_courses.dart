@@ -47,7 +47,7 @@ class ListeCourses {
     final recettes = <Ingredient, int>{};
     for (final repas in planning.repas) {
       for (final recette in repas.recettes) { // le plat et son accompagnement
-        final facteur = repas.portions / recette.portions;
+        final facteur = repas.portions * repas.part / recette.portions;
         for (final ligne in recette.lignes) {
           final ing = ligne.ingredient;
           quantites[ing] = (quantites[ing] ?? 0) + ligne.quantite * facteur;

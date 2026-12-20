@@ -2,6 +2,7 @@ import '../outils/horloge.dart';
 import '../outils/securite.dart';
 import 'catalogue.dart';
 import 'enumerations.dart';
+import 'nutriments.dart';
 import 'liste_courses.dart';
 import 'recette.dart';
 import 'referentiel.dart';
@@ -55,6 +56,13 @@ class PlanningSemaine {
 
   /// Calories du jour (somme des 3 repas, par portion).
   int kcalDuJour(DateTime jour) => repasDuJour(jour).fold(0, (s, r) => s + r.kcal);
+
+  /// Protéines, glucides, lipides et fibres du jour, par personne.
+  Nutriments nutrimentsDuJour(DateTime jour) =>
+      repasDuJour(jour).fold(Nutriments.zero, (s, r) => s + r.nutriments);
+
+  /// Combien des 21 repas viennent de ce pays.
+  int repasDuPays(String pays) => _repas.where((r) => r.recette.pays == pays).length;
 
   /// Change la recette d'un repas du planning (séquence 4, message 10).
   void remplacerRepas(Repas repas, Recette recette) {

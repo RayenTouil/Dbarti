@@ -19,14 +19,15 @@ Future<void> main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   final local = await BaseDeDonneesHive.ouvrir();
   final db = FirebaseFirestore.instance;
-  final dependances = await Dependances.creer(
+  final identite = IdentiteFirebase();
+  Future<Dependances> charger() => Dependances.creer(
     base: BaseFirestore(db, local),
-    identite: IdentiteFirebase(),
+    identite: identite,
     source: SourceSynchronisee(fichiers: SourceFichiers(), copie: local, enLigne: lecteurFirestore(db)),
     ia: demanderGemini,
     collecter: false, // les prix sont collectés chaque nuit par le serveur, plus sur le téléphone
   );
-  runApp(AppDbarti(dependances: dependances));
+  runApp(RacineDbarti(initiales: await charger(), charger: charger));
 }
 
 /// Modèle Gemini de l'offre gratuite (liste : firebase.google.com/docs/ai-logic/models).

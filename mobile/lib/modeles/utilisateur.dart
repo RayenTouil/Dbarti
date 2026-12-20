@@ -37,10 +37,10 @@ class Utilisateur {
   /// Le planning le plus récent, ou null.
   PlanningSemaine? get planningCourant => _plannings.isEmpty ? null : _plannings.last;
 
-  /// Ajoute un planning généré. On garde les deux derniers : le nouveau et le précédent.
+  /// Ajoute un planning généré. On garde les quatre derniers : la nouvelle semaine évite leurs plats.
   void ajouterPlanning(PlanningSemaine p) {
     _plannings.add(p);
-    while (_plannings.length > 2) {
+    while (_plannings.length > 4) {
       _plannings.removeAt(0);
     }
   }

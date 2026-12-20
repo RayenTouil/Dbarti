@@ -1,0 +1,32 @@
+# Recettes retirées de l'application : « Titre exact | raison ».
+# Appliqué chaque nuit par « npm run menage ». Effacer une ligne puis relancer la remet en ligne.
+
+# Doublons : le même plat, sous un autre nom ou une autre écriture.
+Shakshouka aux merguez | même plat que Ojja aux merguez
+Toast à la crème de cacahuète et banane d’Australie | même plat que Tartine au beurre de cacahuète et banane
+Baingan Bartha | même plat que Baingan bharta
+Tortilla de pommes de terre | même plat que Tortilla espagnole
+Ngoundja - Bananes plantains frites | même plat que Bananes plantain frites
+Mejadra (lentilles et riz) | même plat que Koshari de lentilles et riz rapide
+Riz aux lentilles et oignons à l’égyptienne | même plat que Koshari de lentilles et riz rapide
+Riz au lait de coco et mangue | même plat que Riz gluant à la mangue
+Porridge écossais aux pommes | même plat que Porridge aux pommes et aux noix
+Salade israélienne | même plat que Salade marocaine
+Paratha aux pommes de terre | même plat que Aloo paratha au yaourt et pickles
+Ful aux tomates et cumin | même plat que Foul medames
+Soupe de lentilles éthiopienne au berbéré | même plat que Misir wat
+Riz au poulet portugais | même plat que Poulet basquaise
+Pain perdu à l’italienne | même plat que Pain perdu
+Gâteau aux pommes et crumble | même plat que Crumble aux pommes
+
+# Ni un plat, ni un petit-déjeuner : sauces, confitures, crèmes à garnir.
+Vinaigrette déesse au tahini | sauce
+Sauce au fromage | sauce
+Sauce au fromage bleu épicée | sauce
+Sauce crémeuse aux noix de cajou | sauce
+Filfel Chuma – sauce tomate épicée | sauce
+Confiture de carottes | confiture
+Crème Saint‑Honoré | crème à garnir
+Coco Pops à la nigériane | céréales du commerce
+Œuf à la poêle cuit à la vapeur | trop peu pour un repas
+Papri Chaat | quantités impossibles (1 530 kcal par personne)

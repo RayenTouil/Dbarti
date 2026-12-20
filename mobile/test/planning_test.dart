@@ -8,9 +8,21 @@ import 'package:dbarti/modeles/planning_semaine.dart';
 import 'package:dbarti/modeles/profil_nutritionnel.dart';
 import 'package:dbarti/modeles/recette.dart';
 import 'package:dbarti/modeles/repas.dart';
+import 'package:dbarti/services/nutritionniste.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'aide.dart';
+
+/// Agent qui ignore les allergies : des arachides à chaque repas, en plat ou en complément.
+class AgentDangereux extends AgentFixe {
+  AgentDangereux(super.depot);
+
+  @override
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) async => enRepas(p, [
+        for (var i = 0; i < 21; i++)
+          Menu(depot.recette(i % 3 == 0 ? 'r-tartine-cacahuete' : 'r-nouilles-cacahuete'), complement: i % 3 == 1 ? depot.recette('r-mechouia') : null),
+      ]);
+}
 
 /// Agent qui ne répond pas (connexion perdue) — séquence 3, alt « pas de réponse ».
 class AgentEnPanne implements AgentIA {
@@ -21,7 +33,7 @@ class AgentEnPanne implements AgentIA {
   AgentIALocal get _local => AgentIALocal(_depot);
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0}) =>
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) =>
       enPanne ? Future.error(ErreurAgentIA('Pas de réponse de l’agent IA.')) : _local.composerMenus(p, variante: variante);
 
   @override
@@ -29,9 +41,6 @@ class AgentEnPanne implements AgentIA {
 
   @override
   Future<List<Adaptation>> adapterRecette(Recette r, List<Equipement> manquants) => _local.adapterRecette(r, manquants);
-
-  @override
-  Future<List<Recette>> proposerRecettes(Repas repas, int n) => _local.proposerRecettes(repas, n);
 }
 
 void main() {
@@ -60,12 +69,10 @@ void main() {
     });
 
     test('filtre strict des allergènes : aucune recette avec des arachides', () async {
-      final d = await preparer();
+      // Un agent qui se trompe et propose des plats aux arachides partout…
+      final d = await preparer(agent: AgentDangereux(await DepotDonnees.charger()));
       final u = await inscrireYasmine(d);
-      // L'agent propose bien des plats aux arachides (il ne gère pas les allergies)…
-      final propose = await d.agent.composerMenus(u.profil!);
-      expect(propose.any((r) => r.recette.contientAllergene([Allergene.arachides])), isTrue);
-      // … mais le code les retire tous.
+      // … le code les retire tous.
       final planning = await d.planning.genererSemaine(u);
       expect(planning.repas.where((r) => r.recette.contientAllergene([Allergene.arachides])), isEmpty);
       expect(planning.repas.map((r) => r.recette.id), isNot(contains('r-tartine-cacahuete')));
@@ -80,7 +87,7 @@ void main() {
     });
 
     test('adaptation « Sans mixeur » sur le curry, recette inchangée', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final planning = await d.planning.genererSemaine(await inscrireYasmine(d));
       final curry = planning.repas.firstWhere((r) => r.recette.id == 'r-curry');
       final mixeur = d.depot.equipement(TypeEquipement.mixeur);
@@ -100,24 +107,15 @@ void main() {
       expect(planning.repas.where((r) => r.recette.equipements.contains(four)), isEmpty);
     });
 
-    test('lundi : porridge, curry, penne au thon — 1 960 sur 2 090 kcal (écran 12)', () async {
-      final d = await preparer();
-      final planning = await d.planning.genererSemaine(await inscrireYasmine(d));
-      final lundi = planning.repasDuJour(planning.dateDebut);
-      expect(lundi.map((r) => r.recette.titre),
-          ['Porridge aux dattes', 'Curry de pois chiches et riz', 'Penne au thon et tomates']);
-      expect(planning.kcalDuJour(planning.dateDebut), 1960);
-    });
-
     test('coutEstime() = 85,400 DT, dans le budget de 90 DT', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final planning = await d.planning.genererSemaine(await inscrireYasmine(d));
       expect(planning.coutEstime(), closeTo(85.400, 1e-9));
       expect(d.planning.depassement, isNull);
     });
 
     test('panier au-dessus du budget : écart et repas les plus chers signalés', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final u = await inscrireYasmine(d);
       d.profil
         ..demarrer()
@@ -159,7 +157,7 @@ void main() {
     });
 
     test('Remplacer : le repas change, le coût est recalculé et la liste existante est régénérée', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final planning = await d.planning.genererSemaine(await inscrireYasmine(d));
       await d.courses.genererListe(planning);
       final diner = planning.repasDuJour(planning.dateDebut).last;

@@ -1,4 +1,5 @@
 import 'enumerations.dart';
+import 'nutriments.dart';
 
 /// Ingredient (diagramme : recettes et planning).
 class Ingredient {
@@ -11,6 +12,9 @@ class Ingredient {
     bool estLocal = true,
     this.photoUrl,
     this.creditPhoto,
+    this.categorie,
+    this.grammesParPiece,
+    Nutriments? nutriments,
     Map<String, double> prixParUnite = const {},
   })  : _prixParUnite = Map.unmodifiable(prixParUnite),
         _id = id,
@@ -18,7 +22,8 @@ class Ingredient {
         _rayon = rayon,
         _kcalPour100g = kcalPour100g,
         _allergenes = List.unmodifiable(allergenes),
-        _estLocal = estLocal;
+        _estLocal = estLocal,
+        nutriments = nutriments ?? Nutriments.moyens(kcalPour100g);
 
   final String _id;
   final String _nom;
@@ -30,6 +35,22 @@ class Ingredient {
   /// Photo libre (Wikimedia Commons) et son crédit « auteur, licence », si elle existe.
   final String? photoUrl;
   final String? creditPhoto;
+
+  /// Origine : viande, poisson, fruitsDeMer, oeuf, laitier, miel ou vegetal.
+  final String? categorie;
+
+  /// Poids moyen d'une pièce (œuf : 55 g).
+  final double? grammesParPiece;
+
+  /// Pour 100 g.
+  final Nutriments nutriments;
+
+  /// Grammes de [quantite] dans l'[unite] des recettes (g, ml, pièce, pot de 125 g).
+  double grammes(double quantite, String unite) => switch (unite) {
+        'pièce' => quantite * (grammesParPiece ?? 100),
+        'pot' => quantite * 125,
+        _ => quantite,
+      };
 
   /// Prix de référence en dinars pour 1 g, 1 ml, 1 pièce ou 1 pot (serveur/donnees/monde/prix.txt) :
   /// il chiffre l'ingrédient quand le catalogue de l'enseigne ne le vend pas.
@@ -56,6 +77,9 @@ class Ingredient {
             enumDepuisNom(Allergene.values, a as String),
         ],
         estLocal: j['estLocal'] as bool? ?? true,
+        categorie: j['categorie'] as String?,
+        grammesParPiece: (j['grammesParPiece'] as num?)?.toDouble(),
+        nutriments: Nutriments.depuisJson(j['nutriments']),
         photoUrl: j['photoUrl'] as String?,
         creditPhoto: switch (j['photo']) {
           {'licence': final String licence} && final Map p => '${p['auteur'] ?? 'auteur inconnu'}, $licence',

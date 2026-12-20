@@ -8,6 +8,7 @@ import '../composants/ecran_glacure.dart';
 import '../modeles/planning_semaine.dart';
 import '../modeles/repas.dart';
 import '../outils/format.dart';
+import '../services/service_authentification.dart';
 import '../services/service_planning.dart';
 import '../theme/couleurs.dart';
 import '../theme/typographie.dart';
@@ -21,11 +22,14 @@ class EcranSemaine extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.watch<ServicePlanning>().planning;
     if (p == null) return const Scaffold();
+    final profil = context.read<ServiceAuthentification>().utilisateurCourant?.profil;
     return Scaffold(
       body: EcranGlacure(
         teinte: Teinte.vert,
         titre: 'Ma semaine',
-        sousTitre: Text(formaterSemaine(p.dateDebut)),
+        sousTitre: Text(profil == null || profil.partPays == 0
+            ? formaterSemaine(p.dateDebut)
+            : '${formaterSemaine(p.dateDebut)}\n${p.repasDuPays(profil.pays)} repas sur ${p.repas.length} : ${profil.pays}'),
         retour: true,
         finEntete: Align(
           alignment: Alignment.centerRight,
@@ -51,16 +55,19 @@ class EcranSemaine extends StatelessWidget {
     return Column(
       spacing: 6,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Semantics(
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Wrap(
+            spacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Semantics(
                 header: true,
                 child: Text('${nom[0].toUpperCase()}${nom.substring(1)} ${j.day}', style: Textes.titre(21)),
               ),
-            ),
-            Text('${formaterEntier(p.kcalDuJour(j))} kcal', style: Textes.doux),
-          ],
+              Text('${formaterEntier(p.kcalDuJour(j))} kcal · ${p.nutrimentsDuJour(j).proteines.round()} g prot.', style: Textes.doux),
+            ],
+          ),
         ),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,

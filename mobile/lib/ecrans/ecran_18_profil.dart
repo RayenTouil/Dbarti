@@ -116,7 +116,7 @@ class EcranProfil extends StatelessWidget {
       ('Corps', '${p.age} ans, ${p.tailleCm} cm, ${_kg(p.poidsKg!)} kg', 1),
       ('Objectif', p.objectif.libelle, 2),
       ('On ne mange pas', resumeExclus(p), 3),
-      ('Goûts', '${p.tempsMaxMinutes} min au plus', 4),
+      ('Goûts', '${p.pays} ${p.partPays} % · ${p.tempsMaxMinutes} min', 4),
       ('Table', '${p.nbPersonnes} pers. · ${formaterEntier((p.budgetHebdoDT ?? 0).round())} DT · ${p.enseigne?.nom ?? ''}', 5),
       ('Cuisine', '${p.equipements.length} appareil${p.equipements.length > 1 ? 's' : ''}', 6),
     ];

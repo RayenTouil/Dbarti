@@ -26,8 +26,8 @@ enum NiveauActivite {
 /// «énumération» Objectif
 enum Objectif {
   equilibre('Manger équilibré', 'Couvrir mes besoins, sans régime'),
-  perteDePoids('Perdre du poids', 'Déficit modéré de 400 kcal par jour'),
-  priseDeMuscle('Prendre du muscle', 'Plus de protéines à chaque repas'),
+  perteDePoids('Perdre du poids', '−400 kcal par jour, assez de protéines'),
+  priseDeMuscle('Prendre du muscle', '1,8 g de protéines par kg, +250 kcal par jour'),
   glycemie('Équilibrer ma glycémie', 'Repas pauvres en sucres rapides');
 
   const Objectif(this.libelle, this.description);

@@ -11,7 +11,7 @@ import 'aide.dart';
 void main() {
   group('Liste de courses chiffrée (séquence 5)', () {
     test('agrégation des quantités sur les 21 repas', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
       final parIngredient = {for (final a in liste.articles) a.ingredient.id: a};
       // Tomates de 10 plats (curry, penne, ojja, wrap, dorade…) = 1 130 g → 2 sachets de 1 kg
@@ -29,7 +29,7 @@ void main() {
     });
 
     test('ingrédient absent du catalogue : « au marché », au prix de référence, compté dans le total', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
       final marche = liste.articles.where((a) => a.auMarche).toList();
       expect(marche.map((a) => a.ingredient.id), ['huile-olive']);
@@ -43,7 +43,7 @@ void main() {
     });
 
     test('total 85,400 DT et reste du budget 4,600 DT', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
       expect(liste.calculerTotal(), closeTo(85.400, 1e-9));
       expect(liste.resteBudget(90), closeTo(4.600, 1e-9));
@@ -53,14 +53,14 @@ void main() {
     });
 
     test('articles par rayon, dans l’ordre du parcours en magasin', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
       expect(liste.articlesParRayon().keys, ['Fruits et légumes', 'Épicerie', 'Crèmerie, viande']);
       expect(liste.articlesParRayon()['Fruits et légumes'], hasLength(7));
     });
 
     test('« déjà à la maison » : article barré et retiré du total, réversible', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
       final dattes = liste.articles.firstWhere((a) => a.ingredient.id == 'datte');
       await d.courses.marquerArticle(dattes);
@@ -73,7 +73,7 @@ void main() {
     });
 
     test('« déjà à la maison » reste coché quand la liste est régénérée', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final planning = await d.planning.genererSemaine(await inscrireYasmine(d));
       final liste = await d.courses.genererListe(planning);
       await d.courses.marquerArticle(liste.articles.firstWhere((a) => a.ingredient.id == 'lait'));
@@ -83,7 +83,7 @@ void main() {
     });
 
     test('catalogue de plus de 7 jours : prix « indicatifs »', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final carrefour = d.depot.enseigne('carrefour').catalogue; // mis à jour le 20 novembre
       final monoprix = d.depot.enseigne('monoprix').catalogue; // mis à jour le 1er novembre
       expect(carrefour.estAJour(), isTrue);
@@ -103,7 +103,7 @@ void main() {
 
   group('Mettre à jour le catalogue (séquence 7)', () {
     test('Carrefour collecté (nouvelle date et nouveaux prix), Monoprix inaccessible (ancien gardé)', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final carrefour = d.depot.enseigne('carrefour');
       final monoprix = d.depot.enseigne('monoprix');
       final feta = d.depot.ingredient('feta');
@@ -125,7 +125,7 @@ void main() {
 
   group('Faire ses courses (séquence 6)', () {
     test('LIVRAISON : achat créé, liste copiée, lien vers le site de l’enseigne', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       String? pressePapiers;
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform,
           (appel) async {
@@ -142,7 +142,7 @@ void main() {
     });
 
     test('MAGASIN : lien d’itinéraire vers l’enseigne', () async {
-      final d = await preparer();
+      final d = await preparer(semaineFixe: true);
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
       final achat = await d.courses.acheter(liste, ModeAchat.magasin);
       expect(achat.ouvrirEnseigne(), contains('google.com/maps'));

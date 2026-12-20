@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-import 'accompagnement.dart';
 import '../externes/agent_ia.dart';
 import '../modeles/adaptation.dart';
 import '../modeles/catalogue.dart';
@@ -12,6 +11,7 @@ import '../modeles/referentiel.dart';
 import '../modeles/repas.dart';
 import '../modeles/utilisateur.dart';
 import '../outils/horloge.dart';
+import 'nutritionniste.dart';
 import 'service_authentification.dart';
 import 'service_courses.dart';
 
@@ -66,15 +66,16 @@ class ServicePlanning extends ChangeNotifier {
     _erreur = null;
     notifyListeners();
     try {
-      final menus = await _agent.composerMenus(p, variante: _variante++); // 5 : composerMenus(profil)
+      final menus = await _agent.composerMenus( // 5 : composerMenus(profil)
+        p,
+        variante: u.plannings.length + _variante++,
+        historique: [for (final s in u.plannings) {for (final r in s.repas) r.recette}],
+      );
       if (menus.length != PlanningSemaine.nombreDeRepas) {
         throw ErreurAgentIA('L’agent IA n’a pas proposé 21 repas.');
       }
       _remplacements = {};
-      for (final repas in menus) {
-        await _rendreSur(repas, p, menus); // 10 à 17 : filtre strict et équipement
-      }
-      await _completer(menus, p); // un plat léger reçoit son accompagnement
+      await _rendreSurs(menus, p); // 10 à 17 : filtre strict et équipement
       final planning = PlanningSemaine( // 18 : créer(dateDebut, cibleKcal, 21 repas)
         dateDebut: lundiDe(maintenant()),
         cibleKcalJour: p.besoinKcal,
@@ -108,13 +109,17 @@ class ServicePlanning extends ChangeNotifier {
     _platsRemplaces = 0;
     if (u == null || p == null || ancien == null) return notifyListeners();
     final repas = [
-      for (final r in ancien.repas) Repas(jour: r.jour, type: r.type, portions: p.nbPersonnes, recette: r.recette),
+      for (final r in ancien.repas)
+        Repas(jour: r.jour, type: r.type, portions: p.nbPersonnes, recette: r.recette, accompagnement: r.accompagnement, part: r.part),
     ];
     try {
-      for (final r in repas) {
-        await _rendreSur(r, p, repas);
+      final n = await _rendreSurs(repas, p);
+      if (ancien.cibleKcalJour != p.besoinKcal) {
+        // Nouvel objectif : mêmes plats, mais les assiettes et ce qui les complète suivent les besoins.
+        for (var i = 0; i < repas.length; i++) {
+          _appliquer(n.ajuster(i, _menus(repas)), repas[i]);
+        }
       }
-      await _completer(repas, p);
       for (var i = 0; i < repas.length; i++) {
         if (repas[i].recette != ancien.repas[i].recette) _platsRemplaces++;
       }
@@ -141,70 +146,46 @@ class ServicePlanning extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Vérifie un repas proposé par l'agent ; le remplace tant qu'il n'est pas sûr.
-  Future<void> _rendreSur(Repas repas, ProfilNutritionnel p, List<Repas> menus) async {
-    final essayees = <Recette>{};
-    while (true) {
-      final r = repas.recette;
-      essayees.add(r);
-      final raison = await raisonDuRefus(r, p); // 10 à 17 : allergènes, exclusions, régime, appareils
-      if (raison == null) {
-        repas.ajouterAdaptations(await adaptationsPour(r, p));
-        return;
+  /// Vérifie les 21 repas. Un plat refusé est remplacé par le plat sûr qui va le mieux à cette place ;
+  /// un complément refusé est changé aussi. Renvoie le nutritionniste, qui ne connaît que des recettes sûres.
+  Future<Nutritionniste> _rendreSurs(List<Repas> repas, ProfilNutritionnel p) async {
+    final n = await _preparer(p);
+    for (final (i, r) in repas.indexed) {
+      final raison = await raisonDuRefus(r.recette, p); // 10 à 17 : allergènes, exclusions, régime, appareils
+      final complement = r.accompagnement;
+      if (raison != null) {
+        _remplacements.putIfAbsent(r, () => raison);
+        final choix = n.remplacants(i, _menus(repas), 1).firstOrNull; // 12-13
+        if (choix == null) {
+          throw ErreurPlanning('Aucune recette compatible pour le ${r.type.libelle.toLowerCase()}. '
+              'Assouplissez vos contraintes dans le profil.');
+        }
+        r.changerRecette(choix);
+        _appliquer(n.ajuster(i, _menus(repas)), r);
+      } else if (complement != null && await raisonDuRefus(complement, p) != null) {
+        r.changerAccompagnement(null);
+        _appliquer(n.ajuster(i, _menus(repas)), r);
       }
-      _remplacements.putIfAbsent(repas, () => raison);
-      final memeJour = {
-        for (final x in menus)
-          if (!identical(x, repas) && memeJourQue(x, repas)) x.recette,
-      };
-      // D'abord un plat pas encore servi deux fois cette semaine, sinon n'importe lequel de sûr.
-      final fois = <Recette, int>{};
-      for (final x in menus) {
-        if (!identical(x, repas)) fois[x.recette] = (fois[x.recette] ?? 0) + 1;
-      }
-      final tropVus = {for (final e in fois.entries) if (e.value >= 2) e.key};
-      final remplacante = await _premiereCompatible(repas, p, {...essayees, ...memeJour, ...tropVus}) ??
-          await _premiereCompatible(repas, p, {...essayees, ...memeJour}); // 12-13
-      if (remplacante == null) {
-        throw ErreurPlanning('Aucune recette compatible pour le ${repas.type.libelle.toLowerCase()}. '
-            'Assouplissez vos contraintes dans le profil.');
-      }
-      repas.changerRecette(remplacante);
+      r.ajouterAdaptations(await adaptationsPour(r.recette, p));
     }
+    return n;
   }
 
-  /// Accompagnements et entrées que ce profil peut manger et cuisiner sans adaptation.
-  Future<List<Recette>> _accompagnementsSurs(ProfilNutritionnel p) async => _accompagnements = [
-        for (final r in _referentiel.recettes)
-          if ((r.role == RoleRecette.accompagnement || r.role == RoleRecette.entree) &&
-              r.equipementsManquants(p.equipements).isEmpty &&
-              await _verifierRecette(r, p))
-            r,
-      ];
-  List<Recette> _accompagnements = const [];
+  Nutritionniste? _nutritionniste;
 
-  /// Ajoute un accompagnement aux plats qui ne suffisent pas pour le repas, en variant dans la semaine.
-  Future<void> _completer(List<Repas> menus, ProfilNutritionnel p) async {
-    final surs = await _accompagnementsSurs(p);
-    final pris = <Recette>{};
-    for (final r in menus) {
-      final a = choisirAccompagnement(r.recette, r.type, p.besoinKcal, surs, dejaPris: pris);
-      r.changerAccompagnement(a);
-      if (a != null) pris.add(a);
-    }
-  }
+  Future<Nutritionniste> _preparer(ProfilNutritionnel p) async => _nutritionniste = Nutritionniste(
+        p,
+        await recettesSures(p),
+        servie: (r, t) => _referentiel.typesDe(r).contains(t),
+        catalogue: p.enseigne?.catalogue,
+      );
 
-  /// Demande des recettes à l'agent (1, puis 5, puis 25) et garde la première qui est sûre.
-  Future<Recette?> _premiereCompatible(Repas repas, ProfilNutritionnel p, Set<Recette> exclues) async {
-    for (final n in [1, 5, 25]) {
-      for (final r in await _agent.proposerRecettes(repas, n)) {
-        if (exclues.contains(r)) continue;
-        if (await _verifierRecette(r, p)) return r;
-        exclues.add(r);
-      }
-    }
-    return null;
-  }
+  static List<Menu> _menus(List<Repas> repas) =>
+      [for (final r in repas) Menu(r.recette, complement: r.accompagnement, part: r.part)];
+
+  static void _appliquer(Menu m, Repas r) => r
+    ..changerAccompagnement(m.complement)
+    ..part = m.part;
 
   /// Recettes que ce profil peut manger et cuisiner (filtre « Sûres pour nous », compteur du questionnaire).
   Future<List<Recette>> recettesSures(ProfilNutritionnel p) async => [
@@ -237,23 +218,21 @@ class ServicePlanning extends ChangeNotifier {
   Future<List<Adaptation>> adaptationsPour(Recette r, ProfilNutritionnel p) =>
       _agent.adapterRecette(r, r.equipementsManquants(p.equipements));
 
-  /// Séquence 4, messages 2 à 6 : l'agent propose 5 recettes, le service en garde 3 compatibles
-  /// (et différentes des autres repas du même jour).
+  /// Séquence 4, messages 2 à 6 : les 3 plats sûrs qui vont le mieux à cette place de la semaine
+  /// (besoins du jour, pays, variété), différents des autres repas du même jour.
   Future<List<Recette>> proposerRemplacements(Repas repas) async {
     final p = _auth.utilisateurCourant!.profil!;
     final planning = this.planning!;
+    final n = await _preparer(p);
     final memeJour = {for (final x in planning.repasDuJour(repas.jour)) x.recette};
-    final gardees = <Recette>[];
-    final vues = <Recette>{...memeJour};
-    for (final n in [5, 25]) {
-      for (final r in await _agent.proposerRecettes(repas, n)) { // 3-4
-        if (gardees.length == 3) break;
-        if (!vues.add(r)) continue;
-        if (await _verifierRecette(r, p)) gardees.add(r); // 5 : verifierRecette(recette, profil)
-      }
-      if (gardees.length == 3) break;
-    }
-    return gardees; // 6 : 3 recettes compatibles
+    final proposes = n.remplacants(planning.repas.indexOf(repas), _menus(planning.repas), 6);
+    return [for (final r in proposes) if (!memeJour.contains(r)) r].take(3).toList(); // 6 : 3 recettes compatibles
+  }
+
+  /// Le repas tel qu'il serait avec [recette] : son complément et la taille de l'assiette.
+  Menu _menuAvec(Nutritionniste n, PlanningSemaine planning, Repas repas, Recette recette) {
+    final i = planning.repas.indexOf(repas);
+    return n.ajuster(i, _menus(planning.repas)..[i] = Menu(recette));
   }
 
   /// Écart de prix du panier de la semaine si [recette] remplace le repas.
@@ -262,8 +241,7 @@ class ServicePlanning extends ChangeNotifier {
     final copie = PlanningSemaine.depuisJson(planning.versJson(), _referentiel, catalogue: planning.catalogue);
     final r = copie.repasDe(repas.jour, repas.type);
     copie.remplacerRepas(r, recette);
-    final p = _auth.utilisateurCourant?.profil;
-    if (p != null) r.changerAccompagnement(choisirAccompagnement(recette, r.type, p.besoinKcal, _accompagnements));
+    if (_nutritionniste case final n?) _appliquer(_menuAvec(n, planning, repas, recette), r);
     return ((copie.coutEstime() - planning.coutEstime()) * 1000).round() / 1000;
   }
 
@@ -273,10 +251,12 @@ class ServicePlanning extends ChangeNotifier {
     final u = _auth.utilisateurCourant!;
     final p = u.profil!;
     final planning = this.planning!;
+    final menu = _menuAvec(_nutritionniste ?? await _preparer(p), planning, repas, choix);
+    // Le goût s'apprend : un plat écarté revient moins souvent, sauf s'il a un cœur.
+    if (p.gouts[repas.recette.id] != 1) p.noterGout(repas.recette.id, -1);
+    if (p.gouts[choix.id] == -1) p.noterGout(choix.id, 0);
     planning.remplacerRepas(repas, choix); // 10-11 : remplacerRepas → changerRecette
-    final pris = {for (final r in planning.repas) ?r.accompagnement};
-    repas.changerAccompagnement(
-        choisirAccompagnement(choix, repas.type, p.besoinKcal, await _accompagnementsSurs(p), dejaPris: pris));
+    _appliquer(menu, repas);
     repas.ajouterAdaptations(await _agent.adapterRecette(choix, choix.equipementsManquants(p.equipements)));
     _calculerDepassement(planning, p); // 12-13 : coutEstime()
     await _auth.enregistrer(u);
@@ -302,6 +282,14 @@ class ServicePlanning extends ChangeNotifier {
     _depassement = Depassement(ecart: ((cout - budget) * 1000).round() / 1000, plusChers: plusChers);
   }
 
+  /// Le cœur d'une recette : aimée, elle revient plus souvent dans les semaines suivantes.
+  Future<void> aimer(Recette r, {required bool aimee}) async {
+    final u = _auth.utilisateurCourant;
+    u?.profil?.noterGout(r.id, aimee ? 1 : 0);
+    if (u != null) await _auth.enregistrer(u);
+    notifyListeners();
+  }
+
   /// Recalcule l'écart au budget du planning courant (au démarrage, après un changement de profil).
   void actualiser() {
     final p = _auth.utilisateurCourant?.profil;
@@ -315,7 +303,7 @@ class ServicePlanning extends ChangeNotifier {
     if (catalogue == null) return 0;
     var total = 0.0;
     for (final recette in repas.recettes) {
-      final facteur = repas.portions / recette.portions;
+      final facteur = repas.portions * repas.part / recette.portions;
       for (final l in recette.lignes) {
         final produit = catalogue.rechercherProduit(l.ingredient);
         total += produit == null
@@ -326,8 +314,6 @@ class ServicePlanning extends ChangeNotifier {
     return total;
   }
 }
-
-bool memeJourQue(Repas a, Repas b) => memeJour(a.jour, b.jour);
 
 /// Le panier dépasse le budget : de combien, et quels repas coûtent le plus.
 class Depassement {

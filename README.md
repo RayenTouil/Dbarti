@@ -21,7 +21,7 @@ Dbarti est une application mobile Android, en français, qui prépare les repas 
 - une **introduction en 6 pages** au premier lancement, chacune dans son émail ;
 - un **questionnaire en 6 étapes** (corps, objectif, contraintes, préférences, foyer et budget, équipement) calcule le besoin en calories avec la formule de Mifflin-St Jeor ;
 - un **planning de 7 jours** (21 repas) est composé par un agent IA, puis **vérifié par le code** : aucune recette avec un allergène ou un aliment exclu, et une méthode adaptée quand un appareil manque (« Sans mixeur ») ;
-- à midi et le soir, **toujours un vrai plat** : une salade, une méchouia ou un riz seul ne font pas un repas. Quand le plat est léger (un poisson grillé…), un **accompagnement** sûr pour la famille le complète (« Dorade grillée + Riz pilaf ») ;
+- la semaine est faite **comme par un nutritionniste** : les calories et les protéines de l'objectif chaque jour, des repas qui rassasient, au moins 60 % de plats du pays choisi (réglable), et rien qui se répète. Un plat complet reste seul ; un plat léger reçoit une salade, une soupe ou un féculent ;
 - chaque **recette** a ses ingrédients, ses étapes, ses valeurs caloriques, des portions ajustables et un **mode cuisine** pas à pas avec minuteur ;
 - la **liste de courses** additionne les 21 repas, associe chaque ingrédient à un produit de l'enseigne et affiche le **total en dinars** (3 décimales) et le reste du budget ;
 - les courses se font **en magasin** (itinéraire) ou **en livraison** sur le site de l'enseigne : la liste est copiée, le paiement se fait hors de l'application.
@@ -108,7 +108,8 @@ Tout est gratuit : Firebase formule **Spark**, aucune Cloud Function, aucune cl�
   le code compose la semaine.
 - **Les recettes et les prix** : chaque nuit, GitHub Actions lit carrefour.tn, ajoute 5 recettes avec un modèle libre
   (Groq gratuit, ou Ollama sans compte), écrit le rôle de chaque recette (plat, accompagnement, entrée…) et cherche
-  les photos libres sur Wikimedia Commons. Voir [serveur/README.md](serveur/README.md).
+  les photos libres sur Wikimedia Commons, que l'IA regarde avant de les garder. Les doublons sont retirés.
+  L'application les relit à l'ouverture, sans réinstaller l'APK. Voir [serveur/README.md](serveur/README.md).
 
 ## Architecture
 
@@ -160,7 +161,7 @@ assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJo
 - **L'IA propose, le code vérifie.** L'agent compose les menus ; `ServicePlanning` retire toute recette qui contient un allergène, un aliment exclu ou qui ne respecte pas le régime, et la remplace. S'il manque un appareil sans méthode de remplacement, la recette est retirée.
 - **Mot de passe** : confié à Firebase Authentication, jamais enregistré avec le compte. Mot de passe oublié : lien par e-mail.
 - **Données** : les règles Firestore (`firestore.rules`) ne laissent lire un compte qu'à lui-même ; recettes et prix sont en lecture seule.
-- **Un vrai repas** : chaque recette a un rôle (plat, accompagnement, entrée, soupe, dessert, petit-déjeuner). Midi et soir, l'agent ne propose qu'un plat ; `ServicePlanning` ajoute un accompagnement seulement si le plat couvre moins de 80 % de la cible du repas, sans dépasser la cible, et jamais deux fois le même plat plus de deux fois dans la semaine.
+- **Un nutritionniste, pas une semaine type** (`services/nutritionniste.dart`) : chaque semaine possible reçoit une note (énergie et protéines du jour, satiété de chaque repas, fibres, part du pays, variété des plats, des viandes et des féculents, goûts, temps, budget) et la recherche garde la meilleure. La proposition de Gemini est le point de départ ; le code ne change que ce qui s'éloigne des besoins. « Prendre du muscle » : 1,8 g de protéines par kg et +250 kcal ; « perdre du poids » : 1,6 g par kg et −400 kcal. Le cœur d'une recette et les plats remplacés apprennent les goûts. Porc et alcool ne sont jamais mis d'office.
 - **Catalogue** : les prix de Carrefour sont lus chaque nuit sur carrefour.tn par le serveur et publiés dans Firestore ; l'application garde la dernière copie pour le mode hors ligne.
 - **Ergonomie** : les 8 critères de Bastien et Scapin (guidage, charge de travail, contrôle explicite, adaptabilité, gestion des erreurs, homogénéité, signifiance des codes, compatibilité), trois onglets fixes, un seul bouton principal par écran, cibles tactiles d'au moins 48 dp.
 
@@ -171,8 +172,8 @@ Les noms du diagramme sont tous conservés. Quelques membres ont été ajoutés 
 - `Adaptation` : trois attributs privés facultatifs (`_ordreEtape`, `_instruction`, `_conseil`) pour afficher la consigne adaptée dans le mode cuisine ;
 - `ArticleCourse._nbRecettes` : le nombre de repas qui utilisent l'ingrédient (« 1 kg · 9 recettes ») ;
 - `PlanningSemaine` et `ListeCourses` gardent une référence privée vers le catalogue de l'enseigne, pour chiffrer `coutEstime()` et `generer()` ;
-- les repas types (petit-déjeuner, déjeuner, dîner) sont dans la base de connaissances de l'agent ; `Recette` a en plus un `role` (plat, accompagnement…) ;
-- `Repas` peut porter un accompagnement (association 0..1 vers `Recette`), compté dans les calories, le coût et la liste de courses ;
+- les types de repas (petit-déjeuner, déjeuner, dîner) sont dans la base de connaissances de l'agent ; `Recette` a en plus un `role` (plat, accompagnement…), un `pays` et ses nutriments ;
+- `Repas` peut porter un accompagnement (association 0..1 vers `Recette`) et une taille d'assiette (`part`), comptés dans les calories, le coût et la liste de courses ;
 - méthodes de lecture et d'écriture JSON pour la persistance.
 
 Les choix et les points ambigus sont détaillés dans [PLAN.md](PLAN.md).
@@ -183,7 +184,7 @@ Les choix et les points ambigus sont détaillés dans [PLAN.md](PLAN.md).
 
 - `profil_test.dart` : `calculerBesoin()` (2 090 kcal pour le persona), facteurs d'activité, macros, limites du poids (30 à 250 kg), valeurs par défaut de l'étape Préférences ;
 - `planning_test.dart` : 21 repas exactement, filtre des allergènes (arachides) et des exclusions, adaptation « Sans mixeur », recette au four retirée, coût de 85,400 DT pour un budget de 90 DT, dépassement du budget, agent en panne (l'ancien planning reste), remplacement d'un repas ;
-- `accompagnement_test.dart` : un vrai plat midi et soir, accompagnement seulement pour un plat léger, féculent ou salade selon le plat, allergies respectées, pas plus de deux fois le même plat ;
+- `nutritionniste_test.dart` : calories et protéines de chaque jour selon l'objectif, 60 % de plats du pays, aucun plat principal deux fois, deux semaines différentes, goûts appris, proposition de l'IA gardée ou corrigée, taille des assiettes ;
 - `courses_test.dart` : agrégation des quantités, l'huile d'olive chiffrée au prix de référence (« au marché »), total de 85,400 DT et reste de 4,600 DT, « déjà à la maison », collecte, achat en livraison ou en magasin ;
 - `intro_test.dart` : les six pages, « Passer » et « Commencer », animations réduites et texte agrandi ;
 - `ton_test.dart` : aucun message qui doute (« prix estimé », « indicatif », « démonstration ») dans les écrans ;

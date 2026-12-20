@@ -11,6 +11,7 @@ import '../composants/elements.dart';
 import '../composants/formulaire.dart';
 import '../donnees/depot_donnees.dart';
 import '../modeles/recette.dart';
+import '../outils/horloge.dart';
 import '../outils/recherche.dart';
 import '../services/service_authentification.dart';
 import '../services/service_planning.dart';
@@ -30,6 +31,7 @@ class EcranRecettes extends StatefulWidget {
 class _EcranRecettesState extends State<EcranRecettes> {
   final _texte = TextEditingController();
   String? _cuisine;
+  bool _nouvelles = false;
   late bool _seulementSures = !widget.visiteur;
   Set<Recette>? _sures;
 
@@ -56,11 +58,10 @@ class _EcranRecettesState extends State<EcranRecettes> {
   }
 
   List<Recette> get _visibles {
-    final l = chercherRecettes(context.read<DepotDonnees>().recettes, texte: _texte.text, cuisine: _cuisine);
-    if (!_seulementSures) return l;
+    final jour = maintenant();
     return [
-      for (final r in l)
-        if (_sures?.contains(r) ?? false) r,
+      for (final r in chercherRecettes(context.read<DepotDonnees>().recettes, texte: _texte.text, cuisine: _cuisine))
+        if ((!_seulementSures || (_sures?.contains(r) ?? false)) && (!_nouvelles || r.estNouvelle(jour))) r,
     ];
   }
 
@@ -107,6 +108,16 @@ class _EcranRecettesState extends State<EcranRecettes> {
             selectionnee: _seulementSures,
             onTap: () => setState(() {
               _seulementSures = !_seulementSures;
+              _nombre = 40;
+            }),
+          ),
+        if (context.read<DepotDonnees>().recettes.any((r) => r.estNouvelle(maintenant())))
+          Puce(
+            key: const Key('filtre-nouvelles'),
+            libelle: 'Nouvelles',
+            selectionnee: _nouvelles,
+            onTap: () => setState(() {
+              _nouvelles = !_nouvelles;
               _nombre = 40;
             }),
           ),

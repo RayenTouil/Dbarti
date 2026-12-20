@@ -123,6 +123,7 @@ paprika | Paprika | Épicerie | 280 |  | vg |  | paprika
 curcuma | Curcuma | Épicerie | 312 |  | vg |  | turmeric powder
 cannelle | Cannelle | Épicerie | 247 |  | vg |  | cinnamon sticks
 carvi | Carvi | Épicerie | 333 |  | vg |  | caraway seeds
+coriandre-moulue | Coriandre moulue | Épicerie | 298 |  | vg |  | ground coriander
 ras-el-hanout | Ras el hanout | Épicerie | 300 |  | vg |  | ras el hanout
 garam-masala | Garam masala | Épicerie | 380 |  | vg |  | garam masala
 curry-poudre | Curry en poudre | Épicerie | 325 |  | vg |  | curry powder

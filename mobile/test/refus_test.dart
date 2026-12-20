@@ -20,7 +20,7 @@ void main() {
   });
 
   test('après la génération, chaque plat remplacé garde sa raison', () async {
-    final d = await preparer();
+    final d = await preparer(semaineFixe: true);
     final u = await inscrireYasmine(d);
     u.profil!.allergies = [Allergene.gluten];
     final p = await d.planning.genererSemaine(u);
