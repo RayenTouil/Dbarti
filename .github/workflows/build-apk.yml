@@ -2,7 +2,7 @@ name: Analyse, tests et APK
 
 on:
   push:
-    branches: [main, shorebird]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
