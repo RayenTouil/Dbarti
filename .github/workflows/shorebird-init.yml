@@ -22,6 +22,10 @@ jobs:
       - uses: shorebirdtech/setup-shorebird@v1
         with:
           cache: true
+          flutter-version: '3.47.9'
+      - name: Préparer Gradle
+        working-directory: mobile
+        run: flutter build apk --config-only
       - name: Créer l'app, ou retrouver celle qui existe
         working-directory: mobile
         env:
