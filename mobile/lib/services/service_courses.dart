@@ -11,11 +11,25 @@ import '../modeles/liste_courses.dart';
 import '../modeles/planning_semaine.dart';
 import '../modeles/referentiel.dart';
 import 'service_authentification.dart';
+import 'service_frigo.dart';
 
 /// «contrôleur» ServiceCourses — cas « Générer la liste de courses chiffrée » (séquence 5)
 /// et « Faire ses courses » (séquence 6).
 class ServiceCourses extends ChangeNotifier {
-  ServiceCourses(this._base, this._auth, this._livraison, this._referentiel);
+  ServiceCourses(this._base, this._auth, this._livraison, this._referentiel, {ServiceFrigo? frigo}) : _frigo = frigo {
+    // Le frigo change (ajout à la main, plat cuisiné) : la liste n'achète que ce qui manque.
+    _frigo?.addListener(_suivreLeFrigo);
+  }
+
+  final ServiceFrigo? _frigo;
+  bool _ecrit = false;
+
+  void _suivreLeFrigo() {
+    final l = _liste, f = _frigo;
+    if (l == null || f == null || _ecrit) return;
+    l.couvrir(f.frigo);
+    notifyListeners();
+  }
 
   final BaseDeDonnees _base;
   final ServiceAuthentification _auth;
@@ -46,7 +60,12 @@ class ServiceCourses extends ChangeNotifier {
     final ancienne = _planningDeLaListe == p.id ? _liste : null;
     final liste = ListeCourses(catalogue: catalogue); // 6 : créer()
     _prixIndicatifs = !catalogue.estAJour(); // 7-8 : estAJour()
-    if (ancienne != null) {
+    final frigo = _frigo;
+    if (frigo != null) {
+      // Ce qui attend à la maison n'est pas acheté : le frigo remplace « déjà à la maison ».
+      await frigo.pret;
+      liste.generer(p, frigo: frigo.frigo);
+    } else if (ancienne != null) {
       // Les articles « déjà à la maison » restent cochés quand la liste est recalculée.
       liste.generer(p);
       final aLaMaison = {for (final a in ancienne.articles) if (a.dejaALaMaison) a.ingredient};
@@ -95,8 +114,25 @@ class ServiceCourses extends ChangeNotifier {
   }
 
   /// « Déjà à la maison » (séquence 5, messages 19 à 22) : l'article est barré et retiré du total.
+  /// Avec « Mon frigo », cocher range ce qu'on rapporte (des paquets entiers) dans le frigo,
+  /// et décocher l'en retire : la liste suit le frigo.
   Future<void> marquerArticle(ArticleCourse a) async {
-    a.marquerDejaALaMaison();
+    final f = _frigo, l = _liste;
+    if (f != null && l != null) {
+      _ecrit = true;
+      try {
+        if (a.dejaALaMaison) {
+          await f.retirerTout(a.ingredient);
+        } else {
+          await f.rangerAchat(a, l);
+        }
+      } finally {
+        _ecrit = false;
+      }
+      l.couvrir(f.frigo);
+    } else {
+      a.marquerDejaALaMaison();
+    }
     _liste?.calculerTotal(); // 21 : calculerTotal()
     await _enregistrer();
     notifyListeners();
@@ -120,6 +156,29 @@ class ServiceCourses extends ChangeNotifier {
     }
     notifyListeners();
     return achat;
+  }
+
+  /// « J'ai tout acheté » : ce qui reste sur la liste entre dans le frigo. Renvoie le nombre d'articles rangés.
+  Future<int> toutRanger() async {
+    final f = _frigo, l = _liste;
+    if (f == null || l == null) return 0;
+    _ecrit = true;
+    final int n;
+    try {
+      n = await f.rangerListe(l);
+    } finally {
+      _ecrit = false;
+    }
+    l.couvrir(f.frigo);
+    await _enregistrer();
+    notifyListeners();
+    return n;
+  }
+
+  @override
+  void dispose() {
+    _frigo?.removeListener(_suivreLeFrigo);
+    super.dispose();
   }
 
   Future<void> _enregistrer() async {

@@ -13,6 +13,7 @@ import 'package:dbarti/modeles/repas.dart';
 import 'package:dbarti/outils/format.dart';
 import 'package:dbarti/outils/horloge.dart';
 import 'package:flutter/material.dart' hide Adaptation;
+import 'package:dbarti/services/nutritionniste.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'aide.dart';
@@ -172,7 +173,8 @@ void main() {
     expect(find.text(_n('85,400 DT')), findsOneWidget);
     expect(find.text('Il reste ${_n('4,600 DT')} sur 90'), findsOneWidget);
     await _appuyer(t, find.byKey(const Key('article-datte')));
-    expect(find.text('Déjà à la maison'), findsOneWidget);
+    expect(find.text('Dans votre frigo'), findsOneWidget); // cocher range les dattes au frigo
+    expect(d.frigo.frigo.articles.single.ingredient.id, 'datte');
     expect(d.courses.liste!.totalDT, closeTo(78.900, 1e-9));
     await t.scrollUntilVisible(find.byKey(const Key('article-huile-olive')), 200, scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('Au marché'), findsOneWidget);
@@ -301,7 +303,7 @@ class _AgentEnPanne implements AgentIA {
   bool get secours => false;
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) async =>
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const [], List<Reserve> reserve = const [], int premierJour = 0}) async =>
       panne ? throw ErreurAgentIA('L’IA ne répond pas.') : local.composerMenus(p, variante: variante);
 
   @override

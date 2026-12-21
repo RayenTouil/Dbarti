@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../modeles/catalogue.dart';
 import '../modeles/enumerations.dart';
+import '../modeles/frigo.dart';
 import '../modeles/ingredient.dart';
 import '../modeles/nutriments.dart';
 import '../modeles/profil_nutritionnel.dart';
@@ -15,6 +16,15 @@ class Menu {
   final double part;
 }
 
+/// Ce qui attend à la maison : [grammes] pour tout le foyer, à cuisiner au plus tard le jour
+/// [jourLimite] (0 = lundi de la semaine) ; null : se garde (riz, conserves, congélateur loin).
+class Reserve {
+  const Reserve(this.ingredient, this.grammes, {this.jourLimite});
+  final Ingredient ingredient;
+  final double grammes;
+  final int? jourLimite;
+}
+
 /// Compose la semaine comme un nutritionniste : il n'y a ni semaine type, ni règle « plat +
 /// accompagnement ». Chaque semaine possible reçoit une note ([cout]) selon ce qui compte pour
 /// la personne, et la recherche garde la meilleure :
@@ -22,7 +32,9 @@ class Menu {
 ///  2. la satiété à chaque repas : assez d'énergie et de protéines, des légumes ;
 ///  3. le pays : la part voulue des repas vient de la cuisine de l'utilisateur ;
 ///  4. le plaisir : ses goûts, ses cuisines, rien qui se répète (plat, viande, féculent, style) ;
-///  5. la vie réelle : le temps en semaine, le budget.
+///  5. la vie réelle : le temps en semaine, le budget ;
+///  6. rien ne se jette : ce qui attend dans le frigo est cuisiné avant sa date.
+/// [premierJour] : les jours avant (déjà passés) ne peuvent plus utiliser le frigo.
 /// Les recettes reçues sont déjà sûres (allergies, régime, appareils) : il ne décide jamais de ça.
 class Nutritionniste {
   Nutritionniste(
@@ -32,8 +44,19 @@ class Nutritionniste {
     List<Set<Recette>> historique = const [],
     Catalogue? catalogue,
     int graine = 0,
+    List<Reserve> reserve = const [],
+    int premierJour = 0,
   })  : _hasard = math.Random(graine),
-        _catalogue = catalogue {
+        _catalogue = catalogue,
+        reserve = List.unmodifiable(reserve),
+        _premierJour = premierJour {
+    for (final (k, r) in this.reserve.indexed) {
+      _lots.putIfAbsent(r.ingredient, () => []).add(k);
+      _valeurs.add(Frigo.valeurParGramme(r.ingredient, catalogue));
+    }
+    for (final l in _lots.values) {
+      l.sort((a, b) => (this.reserve[a].jourLimite ?? 1 << 20).compareTo(this.reserve[b].jourLimite ?? 1 << 20));
+    }
     final l = [for (final r in sures) if (!_horsMenu(r)) r]..sort((a, b) => a.id.compareTo(b.id));
     for (final r in l) {
       final f = _fiche(r, historique);
@@ -55,6 +78,12 @@ class Nutritionniste {
   final math.Random _hasard;
   final Catalogue? _catalogue;
   late final int _ciblePays;
+
+  /// Ce qui attend à la maison.
+  final List<Reserve> reserve;
+  final int _premierJour;
+  final _lots = <Ingredient, List<int>>{};
+  final _valeurs = <double>[];
 
   final plats = {for (final t in TypeRepas.values) t: <Fiche>[]};
   final complements = <Fiche>[];
@@ -83,6 +112,11 @@ class Nutritionniste {
         prix: _prix(r),
         duPays: profil.pays.isNotEmpty && r.pays == profil.pays,
         agrement: _agrement(r, historique),
+        usages: [
+          for (final l in r.lignes)
+            if (_lots.containsKey(l.ingredient)) (l.ingredient, l.ingredient.grammes(l.quantite, l.unite) / r.portions),
+        ],
+        presse: r.lignes.any((l) => _lots[l.ingredient]?.any((k) => (reserve[k].jourLimite ?? 99) <= _premierJour + 3) ?? false),
       );
 
   /// Le goût, en points : négatif = envie. Une part de hasard change la semaine à chaque fois.
@@ -200,6 +234,36 @@ class Nutritionniste {
     return c;
   }
 
+  /// Le frigo, repas par repas : chaque plat prend ce qu'il faut dans le lot le plus pressé encore bon.
+  /// Renvoie la note (un aliment jeté coûte cher, un aliment utilisé rapporte) et les dinars déjà payés.
+  (double, double) _frigo(List<_Choix> s) {
+    if (reserve.isEmpty) return (0, 0);
+    final reste = [for (final r in reserve) r.grammes];
+    var utilise = 0.0;
+    for (var i = _premierJour * 3; i < s.length; i++) {
+      final jour = i ~/ 3, m = s[i];
+      for (final f in [m.plat, ?m.complement]) {
+        for (final (ingredient, g) in f.usages) {
+          var besoin = g * m.part * profil.nbPersonnes;
+          for (final k in _lots[ingredient]!) {
+            if (besoin <= 0) break;
+            final limite = reserve[k].jourLimite;
+            if (limite != null && limite < jour) continue;
+            final pris = math.min(besoin, reste[k]);
+            reste[k] -= pris;
+            besoin -= pris;
+            utilise += pris * _valeurs[k];
+          }
+        }
+      }
+    }
+    var jete = 0.0;
+    for (var k = 0; k < reserve.length; k++) {
+      if (reserve[k].jourLimite case final l? when l <= 6) jete += reste[k] * _valeurs[k];
+    }
+    return (8 * jete - 1.5 * utilise, utilise);
+  }
+
   double _coutDeLaSemaine(List<_Choix> s) {
     var pays = 0, desserts = 0, prix = 0.0;
     final familles = <String, int>{};
@@ -220,15 +284,19 @@ class Nutritionniste {
     for (final n in familles.values) {
       if (n > 4) c += 5 * (n - 4);
     }
+    final (frigo, dejaPaye) = _frigo(s);
+    c += frigo;
     final budget = profil.budgetHebdoDT ?? 0;
-    if (budget > 0) c += 400 * _exces(prix * profil.nbPersonnes, budget * .92); // marge : on achète des paquets entiers
+    // Marge : on achète des paquets entiers. Ce qui est déjà à la maison n'est pas à payer.
+    if (budget > 0) c += 400 * _exces(prix * profil.nbPersonnes - dejaPaye, budget * .92);
     return c;
   }
 
   /// [n] recettes à montrer à l'IA : celles qui servent le mieux ce profil, en gardant la part du pays.
   List<Fiche> selection(Iterable<Fiche> fiches, int n) {
     final strict = ProfilNutritionnel.proteinesParKg.containsKey(profil.objectif);
-    double note(Fiche f) => f.agrement - (strict ? 60 * f.nutriments.proteines / math.max(200, f.kcal) : 0);
+    double note(Fiche f) =>
+        f.agrement - (strict ? 60 * f.nutriments.proteines / math.max(200, f.kcal) : 0) - (f.presse ? 8 : f.usages.length * .8);
     final tries = [...fiches]..sort((a, b) => note(a).compareTo(note(b)));
     final duPays = tries.where((f) => f.duPays).take(n * profil.partPays ~/ 100);
     return [...duPays, ...tries.where((f) => !f.duPays).take(n - duPays.length)];
@@ -344,7 +412,7 @@ class AucunPlat implements Exception {
 
 /// Ce que le nutritionniste regarde dans une recette, calculé une fois.
 class Fiche {
-  Fiche(this.recette, {required this.prix, required this.duPays, required this.agrement})
+  Fiche(this.recette, {required this.prix, required this.duPays, required this.agrement, this.usages = const [], this.presse = false})
       : kcal = recette.kcalParPortion.toDouble(),
         nutriments = recette.nutriments,
         legumes = _grammes(recette, (i) => i.rayon == 'Fruits et légumes' && !_pasUnLegume.hasMatch(i.id)),
@@ -356,6 +424,12 @@ class Fiche {
   final double prix;
   final bool duPays;
   final double agrement;
+
+  /// Les ingrédients de la recette qui attendent à la maison, en grammes par portion.
+  final List<(Ingredient, double)> usages;
+
+  /// Elle utilise un aliment à finir dans les trois jours.
+  final bool presse;
   final double kcal;
   final Nutriments nutriments;
 

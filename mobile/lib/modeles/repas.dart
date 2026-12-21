@@ -15,6 +15,7 @@ class Repas {
     required Recette recette,
     Recette? accompagnement,
     this.part = 1,
+    this.cuisine = false,
     List<Adaptation> adaptations = const [],
   })  : _jour = jour,
         _type = type,
@@ -32,6 +33,9 @@ class Repas {
 
   /// Taille de l'assiette : 1 = la portion de la recette, 1,25 = un quart de plus (sportif), 0,75 = plus léger.
   double part;
+
+  /// Déjà cuisiné : ses ingrédients sont sortis du frigo et ne sont plus à acheter.
+  bool cuisine;
 
   DateTime get jour => _jour;
   TypeRepas get type => _type;
@@ -67,6 +71,7 @@ class Repas {
     _recette = recette;
     _accompagnement = null;
     part = 1;
+    cuisine = false;
     _adaptations.clear();
   }
 
@@ -87,6 +92,7 @@ class Repas {
           _ => null,
         },
         part: (j['part'] as num?)?.toDouble() ?? 1,
+        cuisine: j['cuisine'] as bool? ?? false,
         adaptations: [
           for (final a in (j['adaptations'] as List? ?? const []))
             Adaptation.depuisJson(a as Map<String, dynamic>),
@@ -99,6 +105,7 @@ class Repas {
         'portions': _portions,
         'kcal': kcal,
         if (part != 1) 'part': part,
+        if (cuisine) 'cuisine': true,
         'recette': _recette.id,
         if (_accompagnement != null) 'accompagnement': _accompagnement!.id,
         'adaptations': [for (final a in _adaptations) a.versJson()],

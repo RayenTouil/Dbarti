@@ -8,6 +8,7 @@ enum Onglet {
   recettes('Recettes', LucideIcons.soup),
   semaine('Semaine', LucideIcons.layoutGrid),
   courses('Courses', LucideIcons.shoppingBasket),
+  frigo('Frigo', LucideIcons.refrigerator),
   profil('Profil', LucideIcons.user);
 
   const Onglet(this.libelle, this.icone);

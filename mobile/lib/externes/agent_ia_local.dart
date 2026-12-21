@@ -39,18 +39,23 @@ class AgentIALocal implements AgentIA {
   Map<String, dynamic> _methodes(Recette r) =>
       (_savoir['methodes'] as Map<String, dynamic>)[r.id] as Map<String, dynamic>? ?? const {};
 
-  Nutritionniste nutritionniste(ProfilNutritionnel p, int variante, List<Set<Recette>> historique) => Nutritionniste(
+  Nutritionniste nutritionniste(ProfilNutritionnel p, int variante, List<Set<Recette>> historique,
+          {List<Reserve> reserve = const [], int premierJour = 0}) =>
+      Nutritionniste(
         p,
         candidates(p),
         servie: (r, t) => depot.typesDe(r).contains(t),
         historique: historique,
         catalogue: p.enseigne?.catalogue,
         graine: Object.hash(variante, lundiDe(maintenant()).millisecondsSinceEpoch ~/ 86400000),
+        reserve: reserve,
+        premierJour: premierJour,
       );
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) async =>
-      enRepas(p, composer(nutritionniste(p, variante, historique)));
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p,
+          {int variante = 0, List<Set<Recette>> historique = const [], List<Reserve> reserve = const [], int premierJour = 0}) async =>
+      enRepas(p, composer(nutritionniste(p, variante, historique, reserve: reserve, premierJour: premierJour)));
 
   List<Menu> composer(Nutritionniste n, {List<Menu?>? souhaites}) {
     try {

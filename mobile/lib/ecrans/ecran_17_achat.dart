@@ -139,6 +139,18 @@ class EcranListePrete extends StatelessWidget {
             libelle: livraison ? 'Ouvrir $domaine' : 'Ouvrir la carte',
             onPressed: () => _ouvrir(context),
           ),
+          Bouton(
+            key: const Key('tout-ranger'),
+            libelle: 'J’ai tout acheté',
+            teinte: Teinte.blanc,
+            onPressed: () async {
+              final messager = ScaffoldMessenger.of(context);
+              final navigateur = Navigator.of(context);
+              final n = await context.read<ServiceCourses>().toutRanger();
+              navigateur.popUntil((r) => r.isFirst);
+              messager.showSnackBar(SnackBar(content: Text('$n article${n > 1 ? 's' : ''} rangé${n > 1 ? 's' : ''} dans votre frigo.')));
+            },
+          ),
           Lien(
             libelle: 'Retour aux courses',
             onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),

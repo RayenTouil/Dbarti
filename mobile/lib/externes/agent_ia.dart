@@ -3,6 +3,7 @@ import '../modeles/equipement.dart';
 import '../modeles/profil_nutritionnel.dart';
 import '../modeles/recette.dart';
 import '../modeles/repas.dart';
+import '../services/nutritionniste.dart' show Reserve;
 
 /// «système externe» AgentIA — compose les menus, adapte les recettes.
 ///
@@ -12,7 +13,10 @@ abstract class AgentIA {
   /// 21 repas (7 jours × 3) à partir du profil (séquence 3, message 5).
   /// [variante] change à chaque « Refaire la semaine » ; [historique] : les plats des semaines
   /// précédentes, de la plus ancienne à la plus récente, à ne pas resservir tout de suite.
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []});
+  /// [reserve] : ce qui attend dans le frigo, à placer avant sa date ; [premierJour] : premier jour
+  /// de la semaine qui peut encore l'utiliser (aujourd'hui).
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p,
+      {int variante = 0, List<Set<Recette>> historique = const [], List<Reserve> reserve = const [], int premierJour = 0});
 
   /// Vrai si la dernière semaine a été composée sans l'IA (serveur injoignable).
   bool get secours => false;

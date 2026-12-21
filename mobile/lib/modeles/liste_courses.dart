@@ -4,6 +4,7 @@ import '../outils/horloge.dart';
 import '../outils/securite.dart';
 import 'article_course.dart';
 import 'catalogue.dart';
+import 'frigo.dart';
 import 'ingredient.dart';
 import 'planning_semaine.dart';
 import 'referentiel.dart';
@@ -28,6 +29,10 @@ class ListeCourses {
   final List<ArticleCourse> _articles = [];
   final Catalogue _catalogue;
 
+  /// Les besoins repas par repas (pour savoir ce que le frigo couvre, et jusqu'à quand).
+  final List<Besoin> _besoins = [];
+  final Map<Ingredient, String> _unites = {};
+
   String get id => _id;
   DateTime get dateCreation => _dateCreation;
   double get totalDT => _totalDT;
@@ -37,15 +42,18 @@ class ListeCourses {
   /// Construit les articles à partir des 21 repas (séquence 5, messages 3 à 13) :
   /// les quantités d'un même ingrédient sont additionnées, puis chaque ingrédient est
   /// associé au produit du catalogue (sinon chiffré à son prix de référence, « au marché »).
-  /// Les articles déjà cochés « déjà à la maison » le restent.
-  void generer(PlanningSemaine planning) {
+  /// Les articles déjà cochés « déjà à la maison » le restent. Avec [frigo], ce qui attend à la
+  /// maison n'est plus acheté ; les repas déjà cuisinés ne comptent plus.
+  void generer(PlanningSemaine planning, {Frigo? frigo}) {
     final dejaALaMaison = {for (final a in _articles) if (a.dejaALaMaison) a.ingredient.id};
 
     // Additionner les quantités par ingrédient (message 5).
     final quantites = <Ingredient, double>{};
-    final unites = <Ingredient, String>{};
+    final unites = _unites..clear();
     final recettes = <Ingredient, int>{};
+    _besoins.clear();
     for (final repas in planning.repas) {
+      if (repas.cuisine) continue;
       for (final recette in repas.recettes) { // le plat et son accompagnement
         final facteur = repas.portions * repas.part / recette.portions;
         for (final ligne in recette.lignes) {
@@ -53,6 +61,7 @@ class ListeCourses {
           quantites[ing] = (quantites[ing] ?? 0) + ligne.quantite * facteur;
           unites[ing] = ligne.unite;
           recettes[ing] = (recettes[ing] ?? 0) + 1;
+          _besoins.add((jour: repas.jour, ingredient: ing, grammes: ing.grammes(ligne.quantite * facteur, ligne.unite)));
         }
       }
     }
@@ -63,28 +72,63 @@ class ListeCourses {
       final ingredient = entree.key;
       final besoin = entree.value;
       final produit = _catalogue.rechercherProduit(ingredient);
-      var prix = 0.0;
-      if (produit != null) {
-        final contenu = produit.contenu;
-        assert(contenu.unite == unites[ingredient],
-            'Unité incohérente pour ${ingredient.nom} : ${contenu.unite} / ${unites[ingredient]}');
-        final nb = (besoin / contenu.quantite - 1e-9).ceil().clamp(1, 1000);
-        prix = _arrondi(nb * produit.prixDT);
-      } else {
-        prix = _arrondi(ingredient.prixReference(besoin, unites[ingredient]!) ?? 0);
-      }
+      assert(produit == null || produit.contenu.unite == unites[ingredient],
+          'Unité incohérente pour ${ingredient.nom} : ${produit.contenu.unite} / ${unites[ingredient]}');
       _articles.add(ArticleCourse(
         quantite: besoin,
         unite: unites[ingredient]!,
-        prixDT: prix,
+        prixDT: prixDe(ingredient, besoin),
         ingredient: ingredient,
         produit: produit,
-        dejaALaMaison: dejaALaMaison.contains(ingredient.id),
+        dejaALaMaison: frigo == null && dejaALaMaison.contains(ingredient.id),
         nbRecettes: recettes[ingredient]!,
       ));
     }
     _dateCreation = maintenant();
+    if (frigo != null) couvrir(frigo);
     calculerTotal();
+  }
+
+  /// Prix de [quantite] d'un ingrédient : des conditionnements entiers de l'enseigne,
+  /// sinon le prix de référence (« au marché »).
+  double prixDe(Ingredient ingredient, double quantite) {
+    if (quantite <= 0) return 0;
+    final produit = _catalogue.rechercherProduit(ingredient);
+    if (produit != null) {
+      final nb = (quantite / produit.contenu.quantite - 1e-9).ceil().clamp(1, 1000);
+      return _arrondi(nb * produit.prixDT);
+    }
+    return _arrondi(ingredient.prixReference(quantite, _unites[ingredient] ?? 'g') ?? 0);
+  }
+
+  /// Ce que le frigo couvre, article par article ; il ne reste à acheter que le reste.
+  void couvrir(Frigo frigo) {
+    if (_besoins.isEmpty) return; // liste relue sans son planning : elle sera recalculée
+    final couvert = frigo.couverture(_besoins, maintenant());
+    for (final a in _articles) {
+      final g = couvert[a.ingredient] ?? 0;
+      final enStock = g <= 0 ? 0.0 : g / a.ingredient.grammes(1, a.unite);
+      final stock = enStock > a.quantite ? a.quantite : enStock;
+      a.couvrir(stock, prixDe(a.ingredient, a.quantite - stock));
+    }
+    calculerTotal();
+  }
+
+  /// Le dernier jour où la semaine utilise cet ingrédient (pour le ranger au bon endroit).
+  DateTime? derniereUtilisation(Ingredient i) {
+    DateTime? d;
+    for (final b in _besoins) {
+      if (b.ingredient == i && (d == null || b.jour.isAfter(d))) d = b.jour;
+    }
+    return d;
+  }
+
+  /// Ce qu'on rapporte du magasin pour cet article : des conditionnements entiers.
+  double quantiteAchetee(ArticleCourse a) {
+    final p = a.produit;
+    final manque = a.aAcheter > 0 ? a.aAcheter : a.quantite;
+    if (p == null) return manque;
+    return (manque / p.contenu.quantite - 1e-9).ceil().clamp(1, 1000) * p.contenu.quantite;
   }
 
   /// Somme des articles à acheter, sans ceux « déjà à la maison ».

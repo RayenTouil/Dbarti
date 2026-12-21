@@ -19,6 +19,9 @@ abstract class BaseDeDonnees {
   static const plannings = 'plannings';
   static const listes = 'listes';
   static const achats = 'achats';
+
+  /// Mon frigo : ce qu'il y a à la maison.
+  static const frigo = 'frigo';
   static const catalogues = 'catalogues';
 
   /// Copie locale des recettes, ingrédients et prix lus en ligne.
@@ -41,6 +44,7 @@ class BaseDeDonneesHive implements BaseDeDonnees {
       BaseDeDonnees.plannings,
       BaseDeDonnees.listes,
       BaseDeDonnees.achats,
+      BaseDeDonnees.frigo,
       BaseDeDonnees.catalogues,
       BaseDeDonnees.referentiel,
     ]) {

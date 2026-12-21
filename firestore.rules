@@ -39,7 +39,7 @@ service cloud.firestore {
       match /donnees/{boite} {
         allow read, delete: if estLeCompte(uid);
         allow write: if estLeCompte(uid)
-          && boite in ['plannings', 'listes', 'achats']
+          && boite in ['plannings', 'listes', 'achats', 'frigo']
           && request.resource.size() < 1000000;
       }
     }

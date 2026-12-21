@@ -78,11 +78,11 @@ class ServiceAuthentification extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Supprime le compte et toutes ses données : profil, plannings, liste et achats.
+  /// Supprime le compte et toutes ses données : profil, plannings, liste, achats et frigo.
   Future<void> supprimerCompte() async {
     final u = _courant;
     if (u == null) return;
-    for (final boite in [BaseDeDonnees.plannings, BaseDeDonnees.listes, BaseDeDonnees.achats, BaseDeDonnees.utilisateurs]) {
+    for (final boite in [BaseDeDonnees.plannings, BaseDeDonnees.listes, BaseDeDonnees.achats, BaseDeDonnees.frigo, BaseDeDonnees.utilisateurs]) {
       await _base.supprimer(boite, u.id);
     }
     await _appeler(_identite.supprimerCompte);

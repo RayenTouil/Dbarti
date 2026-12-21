@@ -1,5 +1,6 @@
 // Écran 16 — Liste de courses chiffrée (séquence 5) : total, reste du budget, articles par rayon.
-// « Déjà à la maison » : barré, retiré du total, réversible en un appui.
+// « Déjà à la maison » : barré, retiré du total, réversible en un appui. Cocher range l'article dans
+// « Mon frigo » ; ce que le frigo couvre déjà n'est plus à acheter.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -66,7 +67,7 @@ class _EcranListeCoursesState extends State<EcranListeCourses> {
                 spacing: 12,
                 children: [
                   _reste(liste.resteBudget(courses.budget), courses.budget),
-                  Text('Touchez ce que vous avez déjà.', style: Textes.aide),
+                  Text('Touchez ce que vous avez déjà ou venez d’acheter : il va dans votre frigo.', style: Textes.aide),
                   for (final MapEntry(key: rayon, value: articles) in liste.articlesParRayon().entries)
                     _rayon(rayon, articles, courses),
                 ],
@@ -154,12 +155,13 @@ class _LigneArticle extends StatelessWidget {
 
   String get _detail {
     final a = article;
-    if (a.dejaALaMaison) return 'Déjà à la maison';
-    if (a.aAcheterAilleurs()) return 'Au marché · ${formaterQuantite(a.quantite, a.unite)}';
+    if (a.dejaALaMaison) return a.enStock > 0 ? 'Dans votre frigo' : 'Déjà à la maison';
+    final frigo = a.enStock > 0 ? ' · ${formaterQuantite(a.enStock, a.unite)} au frigo' : '';
+    if (a.aAcheterAilleurs()) return 'Au marché · ${formaterQuantite(a.aAcheter, a.unite)}$frigo';
     final p = a.produit!, n = a.nbConditionnements;
-    if (n <= 1) return p.vendu;
-    if (p.vendu != p.conditionnement || !p.conditionnement.startsWith('1 ')) return '$n × ${p.vendu}';
-    return formaterQuantite(p.contenu.quantite * n, p.contenu.unite);
+    if (n <= 1) return '${p.vendu}$frigo';
+    if (p.vendu != p.conditionnement || !p.conditionnement.startsWith('1 ')) return '$n × ${p.vendu}$frigo';
+    return '${formaterQuantite(p.contenu.quantite * n, p.contenu.unite)}$frigo';
   }
 
   @override

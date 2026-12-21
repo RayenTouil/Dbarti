@@ -27,7 +27,7 @@ class AgentFixe extends AgentIALocal {
   ];
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) async =>
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const [], List<Reserve> reserve = const [], int premierJour = 0}) async =>
       enRepas(p, [for (final id in _plats) Menu(depot.recette(id))]);
 }
 

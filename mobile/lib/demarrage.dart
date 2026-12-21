@@ -12,11 +12,12 @@ import 'externes/service_livraison_enseigne.dart';
 import 'modeles/catalogue.dart';
 import 'services/service_authentification.dart';
 import 'services/service_courses.dart';
+import 'services/service_frigo.dart';
 import 'services/service_planning.dart';
 import 'services/service_profil.dart';
 
 /// Assemble l'application : données de démonstration, base locale, systèmes externes
-/// et les 4 contrôleurs. Utilisé par main.dart et par les tests (base en mémoire).
+/// et les 5 contrôleurs. Utilisé par main.dart et par les tests (base en mémoire).
 class Dependances {
   Dependances._({
     required this.depot,
@@ -26,6 +27,7 @@ class Dependances {
     required this.profil,
     required this.planning,
     required this.courses,
+    required this.frigo,
     required bool introVue,
   }) : _introVue = introVue;
 
@@ -36,6 +38,7 @@ class Dependances {
   final ServiceProfil profil;
   final ServicePlanning planning;
   final ServiceCourses courses;
+  final ServiceFrigo frigo;
 
   /// L'introduction (écran 00) ne s'affiche qu'au premier lancement.
   bool get introVue => _introVue;
@@ -76,13 +79,15 @@ class Dependances {
     final livraison = ServiceLivraisonEnseigneLocal(
       () => auth.utilisateurCourant?.profil?.enseigne?.siteWeb ?? depot.enseignes.first.siteWeb,
     );
-    final courses = ServiceCourses(base, auth, livraison, depot);
+    final frigo = ServiceFrigo(base, auth, depot);
+    final courses = ServiceCourses(base, auth, livraison, depot, frigo: frigo);
     // Agent IA : Gemini gratuit (Firebase AI Logic) ; sans lui, l'agent local.
     final agentIA = agent ?? (ia != null ? AgentIAGemini(depot, ia) : AgentIALocal(depot));
-    final planning = ServicePlanning(agentIA, auth, courses, depot);
+    final planning = ServicePlanning(agentIA, auth, courses, depot, frigo: frigo);
     final profil = ServiceProfil(auth, depot)..apresEnregistrement = planning.reverifier;
 
     final u = await auth.restaurerSession();
+    await frigo.pret;
     final courant = u?.planningCourant;
     if (courant != null) {
       await courses.restaurer(courant);
@@ -97,6 +102,7 @@ class Dependances {
       profil: profil,
       planning: planning,
       courses: courses,
+      frigo: frigo,
       introVue: await base.reglage(_cleIntro) != null,
     );
   }

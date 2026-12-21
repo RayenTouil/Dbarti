@@ -64,7 +64,7 @@ class _RacineDbartiState extends State<RacineDbarti> with WidgetsBindingObserver
   Widget build(BuildContext context) => AppDbarti(key: ObjectKey(_dependances), dependances: _dependances);
 }
 
-/// L'application : les écrans n'accèdent qu'aux 4 contrôleurs (et aux données de référence).
+/// L'application : les écrans n'accèdent qu'aux 5 contrôleurs (et aux données de référence).
 class AppDbarti extends StatelessWidget {
   const AppDbarti({super.key, required this.dependances});
   final Dependances dependances;
@@ -79,6 +79,7 @@ class AppDbarti extends StatelessWidget {
         ChangeNotifierProvider.value(value: d.profil),
         ChangeNotifierProvider.value(value: d.planning),
         ChangeNotifierProvider.value(value: d.courses),
+        ChangeNotifierProvider.value(value: d.frigo),
       ],
       child: MaterialApp(
         title: 'Dbarti',

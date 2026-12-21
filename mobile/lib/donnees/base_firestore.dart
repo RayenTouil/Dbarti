@@ -1,10 +1,13 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'base_de_donnees.dart';
 
 /// Données de chaque compte dans Cloud Firestore, sur tous ses téléphones :
 /// `utilisateurs/{uid}` (compte et profil) et `utilisateurs/{uid}/donnees/{boite}`
-/// (plannings, liste, achats). Les règles de sécurité ne laissent lire un compte qu'à lui-même.
+/// (plannings, liste, achats, frigo). Les règles de sécurité ne laissent lire un compte qu'à lui-même.
+/// Le frigo est aussi gardé sur le téléphone : il sert hors ligne et ne bloque jamais l'écran.
 /// Les réglages et la copie des recettes restent sur le téléphone ([local]).
 class BaseFirestore implements BaseDeDonnees {
   BaseFirestore(this._db, this._local);
@@ -12,7 +15,8 @@ class BaseFirestore implements BaseDeDonnees {
   final FirebaseFirestore _db;
   final BaseDeDonnees _local;
 
-  static const _parCompte = {BaseDeDonnees.plannings, BaseDeDonnees.listes, BaseDeDonnees.achats};
+  static const _parCompte = {BaseDeDonnees.plannings, BaseDeDonnees.listes, BaseDeDonnees.achats, BaseDeDonnees.frigo};
+  static const _aussiSurLeTelephone = {BaseDeDonnees.frigo};
 
   DocumentReference<Map<String, dynamic>>? _document(String boite, String cle) {
     if (boite == BaseDeDonnees.utilisateurs) return _db.collection('utilisateurs').doc(cle);
@@ -24,6 +28,15 @@ class BaseFirestore implements BaseDeDonnees {
   Future<Map<String, dynamic>?> lire(String boite, String cle) async {
     final doc = _document(boite, cle);
     if (doc == null) return _local.lire(boite, cle);
+    if (_aussiSurLeTelephone.contains(boite)) {
+      try {
+        final enLigne = (await doc.get()).data();
+        if (enLigne != null) return enLigne;
+      } on Object {
+        // hors ligne : la copie du téléphone
+      }
+      return _local.lire(boite, cle);
+    }
     return (await doc.get()).data();
   }
 
@@ -35,6 +48,12 @@ class BaseFirestore implements BaseDeDonnees {
   Future<void> enregistrer(String boite, String cle, Map<String, dynamic> valeur) async {
     final doc = _document(boite, cle);
     if (doc == null) return _local.enregistrer(boite, cle, valeur);
+    if (_aussiSurLeTelephone.contains(boite)) {
+      await _local.enregistrer(boite, cle, valeur);
+      // Envoyé en arrière-plan : sans réseau, Firestore l'enverra plus tard.
+      unawaited(doc.set(valeur).catchError((Object _) {}));
+      return;
+    }
     await doc.set(valeur);
   }
 
@@ -42,6 +61,7 @@ class BaseFirestore implements BaseDeDonnees {
   Future<void> supprimer(String boite, String cle) async {
     final doc = _document(boite, cle);
     if (doc == null) return _local.supprimer(boite, cle);
+    if (_aussiSurLeTelephone.contains(boite)) await _local.supprimer(boite, cle);
     await doc.delete();
   }
 

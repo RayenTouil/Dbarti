@@ -24,7 +24,13 @@ Dbarti est une application mobile Android, en français, qui prépare les repas 
 - la semaine est faite **comme par un nutritionniste** : les calories et les protéines de l'objectif chaque jour, des repas qui rassasient, au moins 60 % de plats du pays choisi (réglable), et rien qui se répète. Un plat complet reste seul ; un plat léger reçoit une salade, une soupe ou un féculent ;
 - chaque **recette** a ses ingrédients, ses étapes, ses valeurs caloriques, des portions ajustables et un **mode cuisine** pas à pas avec minuteur ;
 - la **liste de courses** additionne les 21 repas, associe chaque ingrédient à un produit de l'enseigne et affiche le **total en dinars** (3 décimales) et le reste du budget ;
-- les courses se font **en magasin** (itinéraire) ou **en livraison** sur le site de l'enseigne : la liste est copiée, le paiement se fait hors de l'application.
+- les courses se font **en magasin** (itinéraire) ou **en livraison** sur le site de l'enseigne : la liste est copiée, le paiement se fait hors de l'application ;
+- **Mon frigo** (5ᵉ onglet) garde ce qu'il y a à la maison, au frigo, au congélateur ou au placard, avec une date « à consommer avant » :
+  - cocher un article des courses (ou « J'ai tout acheté ») range les paquets achetés ; la liste n'achète plus que ce qui manque ;
+  - la viande, le poisson ou le pain prévus après leur date vont directement au congélateur ;
+  - « C'est prêt » en mode cuisine sort du frigo ce que le plat a utilisé, et le repas n'est plus sur la liste ;
+  - le nutritionniste (et Gemini) placent les aliments pressés avant leur date : un aliment jeté pèse lourd, ce qui est déjà payé allège le budget ;
+  - l'accueil prévient de ce qui est « à finir vite », le frigo propose des recettes faites avec ce qu'il y a, et un bilan du mois compte les dinars cuisinés et jetés.
 
 Les comptes et les données passent par **Firebase** (Authentication et Firestore, projet `dbari-8eb19`) : le même compte marche sur plusieurs téléphones, et une copie reste sur le téléphone pour le mode hors ligne. Plus de 750 recettes, avec leurs photos libres, et les prix de Carrefour sont mis à jour chaque nuit, gratuitement (voir [serveur/README.md](serveur/README.md)).
 
@@ -119,11 +125,11 @@ Le code suit le diagramme de classes et les 7 diagrammes de séquence du dossier
 
 ```
 lib/
-├─ modeles/      16 classes métier et 9 énumérations
-├─ services/     4 contrôleurs : ServiceAuthentification, ServiceProfil, ServicePlanning, ServiceCourses
+├─ modeles/      16 classes métier et 9 énumérations, plus Frigo (Mon frigo)
+├─ services/     5 contrôleurs : ServiceAuthentification, ServiceProfil, ServicePlanning, ServiceCourses, ServiceFrigo
 ├─ externes/     3 systèmes externes (classes abstraites) : AgentIA, ServiceLivraisonEnseigne, OutilCollecte
 ├─ donnees/      BaseDeDonnees (Firestore + copie Hive), synchronisation des recettes et des prix
-├─ ecrans/       un fichier par écran (00 introduction, 01 à 19, 02E, 17D), numéro en commentaire
+├─ ecrans/       un fichier par écran (00 introduction, 01 à 20, 02E, 17D), numéro en commentaire
 ├─ composants/   éléments réutilisés : assiettes et vignettes, coulée d'émail, logo, mouvements, boutons
 ├─ theme/        charte Glaçure : émaux (miel, vert cuivre, cobalt, piment), Bagel Fat One et Rubik
 └─ main.dart
@@ -165,7 +171,7 @@ assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJo
 - **Données** : les règles Firestore (`firestore.rules`) ne laissent lire un compte qu'à lui-même ; recettes et prix sont en lecture seule.
 - **Un nutritionniste, pas une semaine type** (`services/nutritionniste.dart`) : chaque semaine possible reçoit une note (énergie et protéines du jour, satiété de chaque repas, fibres, part du pays, variété des plats, des viandes et des féculents, goûts, temps, budget) et la recherche garde la meilleure. La proposition de Gemini est le point de départ ; le code ne change que ce qui s'éloigne des besoins. « Prendre du muscle » : 1,8 g de protéines par kg et +250 kcal ; « perdre du poids » : 1,6 g par kg et −400 kcal. Le cœur d'une recette et les plats remplacés apprennent les goûts. Porc et alcool ne sont jamais mis d'office.
 - **Catalogue** : les prix de Carrefour sont lus chaque nuit sur carrefour.tn par le serveur et publiés dans Firestore ; l'application garde la dernière copie pour le mode hors ligne.
-- **Ergonomie** : les 8 critères de Bastien et Scapin (guidage, charge de travail, contrôle explicite, adaptabilité, gestion des erreurs, homogénéité, signifiance des codes, compatibilité), trois onglets fixes, un seul bouton principal par écran, cibles tactiles d'au moins 48 dp.
+- **Ergonomie** : les 8 critères de Bastien et Scapin (guidage, charge de travail, contrôle explicite, adaptabilité, gestion des erreurs, homogénéité, signifiance des codes, compatibilité), cinq onglets fixes, un seul bouton principal par écran, cibles tactiles d'au moins 48 dp.
 
 ### Écarts techniques avec le diagramme de classes
 
@@ -175,7 +181,8 @@ Les noms du diagramme sont tous conservés. Quelques membres ont été ajoutés 
 - `ArticleCourse._nbRecettes` : le nombre de repas qui utilisent l'ingrédient (« 1 kg · 9 recettes ») ;
 - `PlanningSemaine` et `ListeCourses` gardent une référence privée vers le catalogue de l'enseigne, pour chiffrer `coutEstime()` et `generer()` ;
 - les types de repas (petit-déjeuner, déjeuner, dîner) sont dans la base de connaissances de l'agent ; `Recette` a en plus un `role` (plat, accompagnement…), un `pays` et ses nutriments ;
-- `Repas` peut porter un accompagnement (association 0..1 vers `Recette`) et une taille d'assiette (`part`), comptés dans les calories, le coût et la liste de courses ;
+- `Repas` peut porter un accompagnement (association 0..1 vers `Recette`) et une taille d'assiette (`part`), comptés dans les calories, le coût et la liste de courses ; `cuisine` le marque comme déjà préparé ;
+- `Frigo` (articles, date limite, rangement) est un ajout au diagramme ; `ArticleCourse` sait ce que le frigo couvre (`enStock`) et ce qui reste à acheter (`aAcheter`) ;
 - méthodes de lecture et d'écriture JSON pour la persistance.
 
 Les choix et les points ambigus sont détaillés dans [PLAN.md](PLAN.md).
@@ -191,6 +198,7 @@ Les choix et les points ambigus sont détaillés dans [PLAN.md](PLAN.md).
 - `intro_test.dart` : les six pages, « Passer » et « Commencer », animations réduites et texte agrandi ;
 - `ton_test.dart` : aucun message qui doute (« prix estimé », « indicatif », « démonstration ») dans les écrans ;
 - `authentification_test.dart` : mot de passe haché et salé, connexion, formats, suppression du compte ;
+- `frigo_test.dart` : cocher range le paquet acheté, poisson au congélateur, la liste n'achète que le manque, un lot ne sert qu'avant sa date, « J'ai tout acheté », cuisiner vide le frigo et retire le repas de la liste, bilan du mois, dates de conservation, le nutritionniste cuisine le poulet pressé, consigne de Gemini, ajout depuis l'onglet ;
 - `parcours_test.dart` (widgets) : introduction → inscription → questionnaire → analyse → profil → planning, puis liste de courses.
 
 La CI (`.github/workflows/build-apk.yml`) lance `flutter analyze`, `flutter test` et les tests du serveur. Sur `main`, si tout est vert, Shorebird publie un APK (nouvelle `version`) ou une mise à jour (même `version`) ; si l'application n'a pas changé, rien n'est envoyé. La clé est dans le secret GitHub `SHOREBIRD_TOKEN`.

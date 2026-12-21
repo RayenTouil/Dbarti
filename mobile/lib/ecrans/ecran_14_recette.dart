@@ -13,10 +13,12 @@ import '../composants/formulaire.dart';
 import '../composants/mouvement.dart';
 import '../donnees/depot_donnees.dart';
 import '../modeles/adaptation.dart';
+import '../modeles/ingredient.dart';
 import '../modeles/recette.dart';
 import '../modeles/repas.dart';
 import '../outils/format.dart';
 import '../services/service_authentification.dart';
+import '../services/service_frigo.dart';
 import '../services/service_planning.dart';
 import '../theme/couleurs.dart';
 import '../theme/theme.dart';
@@ -25,9 +27,12 @@ import 'ecran_02_inscription.dart';
 import 'ecran_15_mode_cuisine.dart';
 
 class EcranRecette extends StatefulWidget {
-  const EcranRecette({super.key, required this.recette, this.portions, this.part = 1, this.visiteur = false});
+  const EcranRecette({super.key, required this.recette, this.portions, this.part = 1, this.visiteur = false, this.repas});
 
-  EcranRecette.duRepas(Repas r, {Key? key}) : this(key: key, recette: r.recette, portions: r.portions, part: r.part);
+  EcranRecette.duRepas(Repas r, {Key? key}) : this(key: key, recette: r.recette, portions: r.portions, part: r.part, repas: r);
+
+  /// Le repas de la semaine qu'on cuisine (il sera marqué « cuisiné »), ou null.
+  final Repas? repas;
 
   final Recette recette;
   final int? portions;
@@ -236,6 +241,11 @@ class _EcranRecetteState extends State<EcranRecette> {
                   children: [
                     PhotoIngredient(l.ingredient, taille: 36),
                     Expanded(child: Text(l.ingredient.nom, style: Textes.corps)),
+                    if (!widget.visiteur && _auFrigo(l.ingredient, l.ingredient.grammes(l.quantite, l.unite)))
+                      Semantics(
+                        label: 'À la maison',
+                        child: const Icon(LucideIcons.refrigerator, size: 18, color: Couleurs.vert),
+                      ),
                     Text(formaterQuantite(l.quantite, l.unite), style: Textes.corpsFort),
                   ],
                 ),
@@ -243,6 +253,8 @@ class _EcranRecetteState extends State<EcranRecette> {
           ],
         ),
       );
+
+  bool _auFrigo(Ingredient i, double grammes) => context.watch<ServiceFrigo>().grammesDe(i) >= grammes * .99;
 
   List<Widget> _listeEtapes() => [
         for (final e in _recette.etapes)
@@ -273,7 +285,7 @@ class _EcranRecetteState extends State<EcranRecette> {
       libelle: 'Commencer',
       onPressed: _refus != null
           ? null
-          : () => _ouvrir(EcranModeCuisine(recette: widget.recette, adaptations: _adaptations)),
+          : () => _ouvrir(EcranModeCuisine(recette: widget.recette, adaptations: _adaptations, lignes: _recette.lignes, repas: widget.repas)),
     );
   }
 }

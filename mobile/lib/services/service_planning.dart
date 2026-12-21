@@ -14,17 +14,19 @@ import '../outils/horloge.dart';
 import 'nutritionniste.dart';
 import 'service_authentification.dart';
 import 'service_courses.dart';
+import 'service_frigo.dart';
 
 /// «contrôleur» ServicePlanning — cas « Générer le planning » (séquence 3) et
 /// « Remplacer un repas » (séquence 4). Il utilise l'agent IA, mais c'est lui seul
 /// qui décide qu'une recette est sûre : « l'IA propose, le code vérifie ».
 class ServicePlanning extends ChangeNotifier {
-  ServicePlanning(this._agent, this._auth, this._courses, this._referentiel);
+  ServicePlanning(this._agent, this._auth, this._courses, this._referentiel, {ServiceFrigo? frigo}) : _frigo = frigo;
 
   final AgentIA _agent;
   final ServiceAuthentification _auth;
   final ServiceCourses _courses;
   final Referentiel _referentiel;
+  final ServiceFrigo? _frigo;
 
   bool _enCours = false;
   String? _erreur;
@@ -66,10 +68,13 @@ class ServicePlanning extends ChangeNotifier {
     _erreur = null;
     notifyListeners();
     try {
+      await _frigo?.pret;
       final menus = await _agent.composerMenus( // 5 : composerMenus(profil)
         p,
         variante: u.plannings.length + _variante++,
         historique: [for (final s in u.plannings) {for (final r in s.repas) r.recette}],
+        reserve: _frigo?.reserve(lundiDe(maintenant())) ?? const [],
+        premierJour: maintenant().weekday - 1,
       );
       if (menus.length != PlanningSemaine.nombreDeRepas) {
         throw ErreurAgentIA('L’agent IA n’a pas proposé 21 repas.');
@@ -110,7 +115,14 @@ class ServicePlanning extends ChangeNotifier {
     if (u == null || p == null || ancien == null) return notifyListeners();
     final repas = [
       for (final r in ancien.repas)
-        Repas(jour: r.jour, type: r.type, portions: p.nbPersonnes, recette: r.recette, accompagnement: r.accompagnement, part: r.part),
+        Repas(
+            jour: r.jour,
+            type: r.type,
+            portions: p.nbPersonnes,
+            recette: r.recette,
+            accompagnement: r.accompagnement,
+            part: r.part,
+            cuisine: r.cuisine),
     ];
     try {
       final n = await _rendreSurs(repas, p);
@@ -173,12 +185,18 @@ class ServicePlanning extends ChangeNotifier {
 
   Nutritionniste? _nutritionniste;
 
-  Future<Nutritionniste> _preparer(ProfilNutritionnel p) async => _nutritionniste = Nutritionniste(
-        p,
-        await recettesSures(p),
-        servie: (r, t) => _referentiel.typesDe(r).contains(t),
-        catalogue: p.enseigne?.catalogue,
-      );
+  Future<Nutritionniste> _preparer(ProfilNutritionnel p) async {
+    final lundi = planning?.dateDebut ?? lundiDe(maintenant());
+    final ecart = jourSeul(maintenant()).difference(lundi).inDays;
+    return _nutritionniste = Nutritionniste(
+      p,
+      await recettesSures(p),
+      servie: (r, t) => _referentiel.typesDe(r).contains(t),
+      catalogue: p.enseigne?.catalogue,
+      reserve: _frigo?.reserve(lundi) ?? const [],
+      premierJour: ecart.clamp(0, 7),
+    );
+  }
 
   static List<Menu> _menus(List<Repas> repas) =>
       [for (final r in repas) Menu(r.recette, complement: r.accompagnement, part: r.part)];
@@ -280,6 +298,17 @@ class ServicePlanning extends ChangeNotifier {
       if (plusChers.length == 3) break;
     }
     _depassement = Depassement(ecart: ((cout - budget) * 1000).round() / 1000, plusChers: plusChers);
+  }
+
+  /// Le plat de ce repas est cuisiné : il n'est plus à acheter (ses ingrédients sont sortis du frigo).
+  Future<void> marquerCuisine(Repas repas) async {
+    final u = _auth.utilisateurCourant;
+    if (u == null || repas.cuisine) return;
+    repas.cuisine = true;
+    await _auth.enregistrer(u);
+    final p = planning;
+    if (_courses.liste != null && p != null) await _courses.genererListe(p);
+    notifyListeners();
   }
 
   /// Le cœur d'une recette : aimée, elle revient plus souvent dans les semaines suivantes.

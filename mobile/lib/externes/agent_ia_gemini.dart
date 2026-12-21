@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../modeles/enumerations.dart';
+import '../outils/format.dart';
 import '../modeles/profil_nutritionnel.dart';
 import '../modeles/recette.dart';
 import '../modeles/repas.dart';
@@ -52,6 +53,13 @@ class AgentIAGemini extends AgentIALocal {
     }
 
     String liste(Iterable<Fiche> l) => l.map(ligne).join('\n');
+    // Le frigo : d'abord ce qui doit être cuisiné cette semaine, avec son dernier jour.
+    final presses = [
+      for (final r in n.reserve.where((r) => r.jourLimite != null && r.jourLimite! <= 6).toList()
+        ..sort((a, b) => a.jourLimite!.compareTo(b.jourLimite!)))
+        '${r.ingredient.nom} (${formaterQuantite(r.grammes, 'g')}, au plus tard ${joursLongs[r.jourLimite!.clamp(0, 6)]})',
+    ].take(15);
+    final autres = {for (final r in n.reserve) if (r.jourLimite == null || r.jourLimite! > 6) r.ingredient.nom}.take(15);
     return '''
 Tu es nutritionniste et tu aimes la bonne cuisine. Compose la semaine d'une personne (7 jours, du lundi au dimanche).
 Elle doit atteindre son objectif, ne jamais avoir faim, et avoir envie de chaque repas.
@@ -61,7 +69,7 @@ Elle doit atteindre son objectif, ne jamais avoir faim, et avoir envie de chaque
 - Budget : ${p.budgetHebdoDT?.round() ?? '?'} DT par semaine pour ${p.nbPersonnes} personne(s).
 - Pas de schéma répété : un plat complet reste seul ; ajoute une salade, une soupe ou un féculent (« avec ») seulement quand le repas en a besoin.
 - Change de viande, de féculent et de style d'un repas à l'autre. Du poisson et des légumes secs au moins deux fois. Aucun plat principal deux fois.
-- Version ${variante + 1} : une semaine différente des précédentes.
+${presses.isEmpty ? '' : '- Dans le frigo, à cuisiner avant la date (sinon c\'est jeté) : ${presses.join(' ; ')}. Place des plats qui les utilisent avant ces jours.\n'}${autres.isEmpty ? '' : '- Aussi à la maison : ${autres.join(', ')}.\n'}- Version ${variante + 1} : une semaine différente des précédentes.
 Utilise seulement ces identifiants, chacun dans sa liste.
 PETITS-DÉJEUNERS
 ${liste(n.selection(n.plats[TypeRepas.petitDejeuner]!, 35))}
@@ -72,8 +80,9 @@ ${liste(n.selection(n.complements, 35))}''';
   }
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) async {
-    final n = nutritionniste(p, variante, historique);
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p,
+      {int variante = 0, List<Set<Recette>> historique = const [], List<Reserve> reserve = const [], int premierJour = 0}) async {
+    final n = nutritionniste(p, variante, historique, reserve: reserve, premierJour: premierJour);
     List<Menu?>? souhaites;
     try {
       final texte = await _demander(consigne(p, n, variante), schema).timeout(const Duration(seconds: 40));

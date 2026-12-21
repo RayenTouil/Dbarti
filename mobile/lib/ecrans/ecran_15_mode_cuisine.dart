@@ -13,15 +13,25 @@ import '../composants/elements.dart';
 import '../donnees/depot_donnees.dart';
 import '../modeles/adaptation.dart';
 import '../modeles/enumerations.dart';
+import '../modeles/ligne_ingredient.dart';
 import '../modeles/recette.dart';
+import '../modeles/repas.dart';
 import '../outils/format.dart';
+import '../services/service_frigo.dart';
+import '../services/service_planning.dart';
 import '../theme/couleurs.dart';
 import '../theme/typographie.dart';
 
 class EcranModeCuisine extends StatefulWidget {
-  const EcranModeCuisine({super.key, required this.recette, this.adaptations = const []});
+  const EcranModeCuisine({super.key, required this.recette, this.adaptations = const [], this.lignes, this.repas});
   final Recette recette;
   final List<Adaptation> adaptations;
+
+  /// Les quantités cuisinées (portions de la fiche) ; par défaut celles de la recette.
+  final List<LigneIngredient>? lignes;
+
+  /// Le repas de la semaine, marqué « cuisiné » à la fin.
+  final Repas? repas;
 
   @override
   State<EcranModeCuisine> createState() => _EcranModeCuisineState();
@@ -68,11 +78,29 @@ class _EcranModeCuisineState extends State<EcranModeCuisine> {
 
   void _aller(int delta) {
     final suivant = _index + delta;
-    if (suivant < 0 || suivant >= widget.recette.etapes.length) {
+    if (suivant >= widget.recette.etapes.length) {
+      _terminer();
+      return;
+    }
+    if (suivant < 0) {
       Navigator.of(context).pop();
       return;
     }
     setState(() => _index = suivant);
+  }
+
+  /// « C'est prêt » : ce que le plat a utilisé sort du frigo, et le repas est cuisiné.
+  Future<void> _terminer() async {
+    final messager = ScaffoldMessenger.of(context);
+    final navigateur = Navigator.of(context);
+    final frigo = context.read<ServiceFrigo>();
+    final planning = context.read<ServicePlanning>();
+    final pris = await frigo.cuisiner(widget.lignes ?? widget.recette.lignes);
+    if (widget.repas case final r?) await planning.marquerCuisine(r);
+    navigateur.pop();
+    messager.showSnackBar(SnackBar(
+      content: Text(pris == 0 ? 'Bon appétit !' : 'Bon appétit ! $pris ingrédient${pris > 1 ? 's' : ''} sorti${pris > 1 ? 's' : ''} du frigo.'),
+    ));
   }
 
   @override

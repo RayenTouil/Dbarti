@@ -62,7 +62,7 @@ class Achat {
         }
       }
       for (final a in aAcheter.where((a) => a.aAcheterAilleurs())) {
-        ailleurs.add('- ${a.ingredient.nom} · ${formaterQuantite(a.quantite, a.unite)}'
+        ailleurs.add('- ${a.ingredient.nom} · ${formaterQuantite(a.aAcheter, a.unite)}'
             '${a.auMarche ? ' · ${formaterDT(a.prixDT)}' : ''}');
       }
     });

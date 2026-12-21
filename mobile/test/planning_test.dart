@@ -18,7 +18,7 @@ class AgentDangereux extends AgentFixe {
   AgentDangereux(super.depot);
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) async => enRepas(p, [
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const [], List<Reserve> reserve = const [], int premierJour = 0}) async => enRepas(p, [
         for (var i = 0; i < 21; i++)
           Menu(depot.recette(i % 3 == 0 ? 'r-tartine-cacahuete' : 'r-nouilles-cacahuete'), complement: i % 3 == 1 ? depot.recette('r-mechouia') : null),
       ]);
@@ -33,7 +33,7 @@ class AgentEnPanne implements AgentIA {
   AgentIALocal get _local => AgentIALocal(_depot);
 
   @override
-  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const []}) =>
+  Future<List<Repas>> composerMenus(ProfilNutritionnel p, {int variante = 0, List<Set<Recette>> historique = const [], List<Reserve> reserve = const [], int premierJour = 0}) =>
       enPanne ? Future.error(ErreurAgentIA('Pas de réponse de l’agent IA.')) : _local.composerMenus(p, variante: variante);
 
   @override

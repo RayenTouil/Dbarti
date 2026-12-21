@@ -17,7 +17,9 @@ class ArticleCourse {
     Produit? produit,
     bool dejaALaMaison = false,
     int nbRecettes = 1,
+    double enStock = 0,
   })  : _quantite = quantite,
+        _enStock = enStock,
         _unite = unite,
         _prixDT = prixDT,
         _ingredient = ingredient,
@@ -27,13 +29,21 @@ class ArticleCourse {
 
   final double _quantite;
   final String _unite;
-  final double _prixDT;
+  double _prixDT;
+  double _enStock;
   bool _dejaALaMaison;
   final Ingredient _ingredient;
   final Produit? _produit;
   final int _nbRecettes;
 
+  /// Ce qu'il faut pour la semaine (repas déjà cuisinés exclus).
   double get quantite => _quantite;
+
+  /// La part que le frigo couvre déjà.
+  double get enStock => _enStock;
+
+  /// Ce qui reste à acheter.
+  double get aAcheter => _quantite - _enStock > 1e-6 ? _quantite - _enStock : 0;
   String get unite => _unite;
   double get prixDT => _prixDT;
   bool get dejaALaMaison => _dejaALaMaison;
@@ -48,6 +58,13 @@ class ArticleCourse {
   /// Coche ou décoche « déjà à la maison » : l'article est barré et retiré du total.
   /// Un nouvel appui annule le choix (écran 16 : « réversible en un appui »).
   void marquerDejaALaMaison() => _dejaALaMaison = !_dejaALaMaison;
+
+  /// Le frigo couvre [enStock] : il reste [aAcheter] au prix [prixDT].
+  void couvrir(double enStock, double prixDT) {
+    _enStock = enStock;
+    _prixDT = prixDT;
+    _dejaALaMaison = aAcheter == 0;
+  }
 
   /// Vrai si aucun produit de l'enseigne ne correspond à l'ingrédient.
   bool aAcheterAilleurs() => _produit == null;
@@ -67,6 +84,7 @@ class ArticleCourse {
         produit: j['produit'] == null ? null : produit(j['produit'] as String),
         dejaALaMaison: j['dejaALaMaison'] as bool? ?? false,
         nbRecettes: j['nbRecettes'] as int? ?? 1,
+        enStock: (j['enStock'] as num?)?.toDouble() ?? 0,
       );
 
   Map<String, dynamic> versJson() => {
@@ -77,5 +95,6 @@ class ArticleCourse {
         'produit': _produit?.reference,
         'dejaALaMaison': _dejaALaMaison,
         'nbRecettes': _nbRecettes,
+        if (_enStock > 0) 'enStock': _enStock,
       };
 }

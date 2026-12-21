@@ -15,6 +15,7 @@ import '../modeles/repas.dart';
 import '../outils/format.dart';
 import '../outils/horloge.dart';
 import '../services/service_authentification.dart';
+import '../services/service_frigo.dart';
 import '../services/service_planning.dart';
 import '../theme/couleurs.dart';
 import '../theme/theme.dart';
@@ -24,6 +25,7 @@ import 'ecran_12_generation.dart';
 import 'ecran_12_semaine.dart';
 import 'ecran_13_remplacer_repas.dart';
 import 'ecran_14_recette.dart';
+import 'ecran_20_frigo.dart' show libelleLimite;
 
 /// Matin avant 11 h, midi avant 16 h, puis soir.
 TypeRepas momentDe(DateTime t) =>
@@ -87,6 +89,7 @@ class _EcranAujourdhuiState extends State<EcranAujourdhui> {
               _titre(choisi),
               _actions(choisi),
               _moments(repas),
+              _aFinir(),
               if (ecart >= 7)
                 Info(
                   ton: TonInfo.attention,
@@ -251,6 +254,21 @@ class _EcranAujourdhuiState extends State<EcranAujourdhui> {
           ),
         ),
       );
+
+  /// Ce qui doit être fini vite : un appui ouvre le frigo.
+  Widget _aFinir() {
+    final presses = context.watch<ServiceFrigo>().aFinirVite();
+    if (presses.isEmpty) return const SizedBox.shrink();
+    final jour = maintenant();
+    return Info(
+      key: const Key('alerte-frigo'),
+      ton: TonInfo.attention,
+      icone: LucideIcons.refrigerator,
+      action: Lien(libelle: 'Voir mon frigo', onPressed: () => context.read<NavigationOnglets>().aller(Onglet.frigo)),
+      child: Text('À finir vite : ${presses.take(3).map((a) => '${a.ingredient.nom.toLowerCase()} (${libelleLimite(a, jour).toLowerCase()})').join(', ')}'
+          '${presses.length > 3 ? '…' : '.'}'),
+    );
+  }
 
   /// Ce que la journée apporte, face aux besoins du profil.
   Widget _journee(PlanningSemaine p, DateTime jour) {

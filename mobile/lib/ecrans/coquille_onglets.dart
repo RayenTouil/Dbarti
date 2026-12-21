@@ -1,4 +1,4 @@
-// Navigation principale : quatre onglets dans une barre flottante — Recettes, Semaine, Courses, Profil.
+// Navigation principale : cinq onglets dans une barre flottante — Recettes, Semaine, Courses, Frigo, Profil.
 // Un visiteur voit les mêmes onglets ; tout sauf les recettes demande un compte.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +9,7 @@ import 'ecran_12_aujourdhui.dart';
 import 'ecran_16_liste_courses.dart';
 import 'ecran_18_profil.dart';
 import 'ecran_19_recettes.dart';
+import 'ecran_20_frigo.dart';
 import 'feuille_compte.dart';
 
 export '../composants/barre_navigation.dart' show Onglet;
@@ -52,6 +53,7 @@ class CoquilleOnglets extends StatelessWidget {
                 Onglet.recettes => const EcranRecettes(),
                 Onglet.semaine => const EcranAujourdhui(),
                 Onglet.courses => const EcranListeCourses(),
+                Onglet.frigo => const EcranFrigo(),
                 Onglet.profil => const EcranProfil(),
               },
             ),

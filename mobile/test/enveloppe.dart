@@ -15,6 +15,7 @@ Widget enveloppe(Dependances d, Widget ecran) => MultiProvider(
         ChangeNotifierProvider.value(value: d.profil),
         ChangeNotifierProvider.value(value: d.planning),
         ChangeNotifierProvider.value(value: d.courses),
+        ChangeNotifierProvider.value(value: d.frigo),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
