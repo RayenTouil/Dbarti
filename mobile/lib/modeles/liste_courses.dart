@@ -7,6 +7,7 @@ import 'catalogue.dart';
 import 'frigo.dart';
 import 'ingredient.dart';
 import 'planning_semaine.dart';
+import 'produit.dart';
 import 'referentiel.dart';
 
 /// ListeCourses — la liste chiffrée créée depuis le planning.
@@ -21,7 +22,9 @@ class ListeCourses {
         _dateCreation = dateCreation ?? maintenant();
 
   /// Ordre des rayons, celui d'un parcours en magasin (écran 16).
-  static const ordreRayons = ['Fruits et légumes', 'Épicerie', 'Crèmerie, viande', 'Boulangerie', 'Surgelés'];
+  static const ordreRayons = [
+    'Fruits et légumes', 'Épicerie', 'Crèmerie, viande', 'Crèmerie', 'Boucherie', 'Poissonnerie', 'Boulangerie', 'Boissons', 'Surgelés', //
+  ];
 
   final String _id;
   DateTime _dateCreation;
@@ -32,6 +35,9 @@ class ListeCourses {
   /// Les besoins repas par repas (pour savoir ce que le frigo couvre, et jusqu'à quand).
   final List<Besoin> _besoins = [];
   final Map<Ingredient, String> _unites = {};
+
+  /// Le produit de l'enseigne choisi pour chaque ingrédient.
+  final Map<Ingredient, Produit?> _produits = {};
 
   String get id => _id;
   DateTime get dateCreation => _dateCreation;
@@ -47,9 +53,12 @@ class ListeCourses {
   void generer(PlanningSemaine planning, {Frigo? frigo}) {
     final dejaALaMaison = {for (final a in _articles) if (a.dejaALaMaison) a.ingredient.id};
 
-    // Additionner les quantités par ingrédient (message 5).
+    // Additionner les quantités par ingrédient (message 5), dans une seule unité : une recette compte
+    // les tomates en pièces, une autre en grammes.
+    _choisirLesUnites(planning);
+    final grammes = <Ingredient, double>{};
     final quantites = <Ingredient, double>{};
-    final unites = _unites..clear();
+    final unites = _unites;
     final recettes = <Ingredient, int>{};
     _besoins.clear();
     for (final repas in planning.repas) {
@@ -58,9 +67,9 @@ class ListeCourses {
         final facteur = repas.portions * repas.part / recette.portions;
         for (final ligne in recette.lignes) {
           final ing = ligne.ingredient;
-          quantites[ing] = (quantites[ing] ?? 0) + ligne.quantite * facteur;
-          unites[ing] = ligne.unite;
+          quantites[ing] = (quantites[ing] ?? 0) + ing.convertir(ligne.quantite * facteur, ligne.unite, unites[ing]!);
           recettes[ing] = (recettes[ing] ?? 0) + 1;
+          grammes[ing] = (grammes[ing] ?? 0) + ing.grammes(ligne.quantite * facteur, ligne.unite);
           _besoins.add((jour: repas.jour, ingredient: ing, grammes: ing.grammes(ligne.quantite * facteur, ligne.unite)));
         }
       }
@@ -68,10 +77,11 @@ class ListeCourses {
 
     // Un produit par ingrédient, sinon le prix de référence de l'ingrédient (« au marché »).
     _articles.clear();
+    _produits.clear();
     for (final entree in quantites.entries) {
       final ingredient = entree.key;
       final besoin = entree.value;
-      final produit = _catalogue.rechercherProduit(ingredient);
+      final produit = _produits[ingredient] = _catalogue.rechercherProduit(ingredient, grammes: grammes[ingredient]);
       assert(produit == null || produit.contenu.unite == unites[ingredient],
           'Unité incohérente pour ${ingredient.nom} : ${produit.contenu.unite} / ${unites[ingredient]}');
       _articles.add(ArticleCourse(
@@ -89,16 +99,43 @@ class ListeCourses {
     calculerTotal();
   }
 
+  /// L'unité de chaque article : celle du produit de l'enseigne ; sinon celle des recettes,
+  /// et en grammes quand elles n'ont pas toutes la même.
+  void _choisirLesUnites(PlanningSemaine planning) {
+    final vues = <Ingredient, Set<String>>{};
+    for (final repas in planning.repas) {
+      if (repas.cuisine) continue;
+      for (final recette in repas.recettes) {
+        for (final ligne in recette.lignes) {
+          vues.putIfAbsent(ligne.ingredient, () => {}).add(ligne.unite);
+        }
+      }
+    }
+    _unites.clear();
+    vues.forEach((ing, unites) {
+      final produit = _catalogue.rechercherProduit(ing);
+      _unites[ing] = produit?.contenu.unite ??
+          (unites.length == 1 || ing.prixReference(1, 'g') == null
+              ? unites.firstWhere((u) => ing.prixReference(1, u) != null, orElse: () => unites.first)
+              : 'g');
+    });
+  }
+
+  /// Au marché, on n'achète pas 6,5 citrons : les pièces et les pots sont entiers.
+  static double aPrendre(double quantite, String unite) =>
+      unite == 'pièce' || unite == 'pot' ? (quantite - 1e-6).ceilToDouble() : quantite;
+
   /// Prix de [quantite] d'un ingrédient : des conditionnements entiers de l'enseigne,
   /// sinon le prix de référence (« au marché »).
   double prixDe(Ingredient ingredient, double quantite) {
     if (quantite <= 0) return 0;
-    final produit = _catalogue.rechercherProduit(ingredient);
+    final produit = _produits[ingredient] ?? _catalogue.rechercherProduit(ingredient);
     if (produit != null) {
       final nb = (quantite / produit.contenu.quantite - 1e-9).ceil().clamp(1, 1000);
       return _arrondi(nb * produit.prixDT);
     }
-    return _arrondi(ingredient.prixReference(quantite, _unites[ingredient] ?? 'g') ?? 0);
+    final unite = _unites[ingredient] ?? 'g';
+    return _arrondi(ingredient.prixReference(aPrendre(quantite, unite), unite) ?? 0);
   }
 
   /// Ce que le frigo couvre, article par article ; il ne reste à acheter que le reste.
@@ -127,7 +164,7 @@ class ListeCourses {
   double quantiteAchetee(ArticleCourse a) {
     final p = a.produit;
     final manque = a.aAcheter > 0 ? a.aAcheter : a.quantite;
-    if (p == null) return manque;
+    if (p == null) return aPrendre(manque, a.unite);
     return (manque / p.contenu.quantite - 1e-9).ceil().clamp(1, 1000) * p.contenu.quantite;
   }
 
@@ -144,7 +181,7 @@ class ListeCourses {
   Map<String, List<ArticleCourse>> articlesParRayon() {
     final groupes = <String, List<ArticleCourse>>{};
     for (final a in _articles) {
-      groupes.putIfAbsent(a.produit?.rayon ?? a.ingredient.rayon, () => []).add(a);
+      groupes.putIfAbsent(a.ingredient.rayon, () => []).add(a);
     }
     int rang(String rayon) {
       final i = ordreRayons.indexOf(rayon);

@@ -18,6 +18,16 @@ export function normaliser(t: string): string {
 const TRANSFORMES =
   /\b(sauce|concentr|jus\b|chips|biscuit|gateau|bonbon|chocolat|aromatis|soupe|pret a|ketchup|confiture|sirop|boisson|nectar|glace|creme dessert|pizza|surgel|pane|cordon|nugget|bebe|chat\b|chien)/;
 
+/** Un autre produit qui porte le même mot : « eau de géranium » n'est pas de l'eau à boire. */
+const INTRUS = /\b(energisant|energetique|energy|geranium|fleur|parfum|a boire|vapeur)/;
+
+/** Premiers mots trop larges pour reconnaître un aliment seuls : « boisson » n'est pas « boisson au soja ». */
+const GENERIQUES = new Set([
+  'boisson', 'sauce', 'fromage', 'pate', 'creme', 'huile', 'farine', 'pain', 'graine', 'graines', 'poudre', 'feuille',
+  'feuilles', 'filet', 'filets', 'vinaigre', 'noix', 'lait', 'beurre', 'haricot', 'haricots', 'fruit', 'fruits', 'steak',
+  'viande', 'sucre', 'melange', 'bouillon', 'sirop', 'extrait', 'flocons', 'fecule', 'galette', 'galettes', 'cuisse', 'cuisses',
+]);
+
 /** Noms de rayon qui ne contiennent pas d'aliments. */
 const NON_ALIMENTAIRE = /entretien|hygiene|beaute|maison|animal|bebe|electro|textile|jardin|high tech|services|livraison/;
 
@@ -43,6 +53,7 @@ const EQUIVALENTS: Record<string, string[]> = {
   'chocolat-noir': ['chocolat noir', 'chocolat patissier'],
   avoine: ['flocons d avoine'],
   datte: ['dattes', 'deglet'],
+  dorade: ['dorade', 'daurade'],
   oeuf: ['oeufs', 'oeuf'],
   lait: ['lait demi ecreme', 'lait entier', 'lait'],
   yaourt: ['yaourt nature', 'yaourt'],
@@ -60,7 +71,25 @@ const PREFIXES = /^((carrefour|bio|mini|maxi|extra|super|petit|petite|gros|gross
 function motsCles(i: Ingredient): string[] {
   const nom = normaliser(i.nom);
   const premier = nom.split(' ')[0] ?? nom;
-  return [...(EQUIVALENTS[i.id] ?? []), nom, normaliser(i.id.replace(/-/g, ' ')), premier.length > 3 ? premier : nom].map(singulier);
+  const seul = premier.length > 3 && !GENERIQUES.has(premier) ? premier : nom;
+  return [...(EQUIVALENTS[i.id] ?? []), nom, normaliser(i.id.replace(/-/g, ' ')), seul].map(singulier);
+}
+
+const MOTS_VIDES = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'au', 'aux', 'en', 'et', 'l', 'd', 'a']);
+
+/**
+ * L'IA propose un lien, le code le vérifie : tous les mots d'un nom de l'ingrédient doivent être dans
+ * celui du produit, et le produit ne doit pas être transformé (sauf si l'ingrédient l'est lui-même).
+ */
+export function lienPlausible(nom: string, ingredient: Ingredient, marque?: string): boolean {
+  const n = nomUtile(nom, marque);
+  const mots = new Set(n.split(' '));
+  return motsCles(ingredient).some((cle) => {
+    const attendus = cle.split(' ').filter((m) => !MOTS_VIDES.has(m));
+    if (!attendus.length || !attendus.every((m) => mots.has(m))) return false;
+    const reste = n.split(' ').filter((m) => !attendus.includes(m)).join(' ');
+    return !TRANSFORMES.test(reste) && !INTRUS.test(reste);
+  });
 }
 
 /** Unité de l'ingrédient dans les recettes : le contenu du produit doit être dans la même. */
@@ -118,7 +147,8 @@ export function trouverIngredient(
   }
   if (!meilleur) return null;
   // Le reste du nom ne doit pas dire « sauce », « chips »… ; le mot-clé lui-même peut le dire.
-  if (TRANSFORMES.test(n.slice(meilleur.mot.length))) return null;
+  const reste = n.slice(meilleur.mot.length);
+  if (TRANSFORMES.test(reste) || INTRUS.test(reste)) return null;
   // Le meilleur nom ne s'achète pas dans cette unité : pas de repli sur un nom plus court
   // (« pomme de terre » ne devient pas « pomme »).
   if (!contenuPourRecette(contenu, unites.get(meilleur.i.id), meilleur.i)) return null;

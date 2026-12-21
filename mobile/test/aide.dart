@@ -1,6 +1,7 @@
 import 'package:dbarti/demarrage.dart';
 import 'package:dbarti/donnees/base_de_donnees.dart';
 import 'package:dbarti/donnees/depot_donnees.dart';
+import 'package:dbarti/donnees/source_donnees.dart';
 import 'package:dbarti/externes/agent_ia.dart';
 import 'package:dbarti/externes/agent_ia_local.dart';
 import 'package:dbarti/externes/identite.dart';
@@ -32,11 +33,11 @@ class AgentFixe extends AgentIALocal {
 }
 
 /// Prépare l'application avec une base en mémoire et l'horloge fixée.
-Future<Dependances> preparer({bool semaineFixe = false, AgentIA? agent, bool collecter = false, BaseDeDonnees? base, Identite? identite}) async {
+Future<Dependances> preparer({bool semaineFixe = false, AgentIA? agent, bool collecter = false, BaseDeDonnees? base, Identite? identite, SourceDonnees? source}) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   maintenant = () => aujourdhuiDesTests;
   final choisi = agent ?? (semaineFixe ? AgentFixe(await DepotDonnees.charger()) : null);
-  return Dependances.creer(base: base ?? BaseDeDonneesMemoire(), agent: choisi, collecter: collecter, identite: identite);
+  return Dependances.creer(base: base ?? BaseDeDonneesMemoire(), agent: choisi, collecter: collecter, identite: identite, source: source);
 }
 
 /// Crée le compte de Yasmine et remplit les 6 étapes du questionnaire (persona de la semaine 2).

@@ -337,7 +337,7 @@ class ServicePlanning extends ChangeNotifier {
         final produit = catalogue.rechercherProduit(l.ingredient);
         total += produit == null
             ? l.ingredient.prixReference(l.quantite * facteur, l.unite) ?? 0
-            : l.quantite * facteur * produit.prixDT / produit.contenu.quantite;
+            : l.ingredient.convertir(l.quantite * facteur, l.unite, produit.contenu.unite) * produit.prixDT / produit.contenu.quantite;
       }
     }
     return total;

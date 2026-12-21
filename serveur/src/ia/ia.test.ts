@@ -53,7 +53,30 @@ describe('IA gratuite (API compatible OpenAI)', () => {
   it('relier des produits : seulement les identifiants connus, et seulement les produits du lot', async () => {
     const relier = relierParIA(async () => ({ liens: [{ reference: '1', ingredient: 'riz' }, { reference: '2', ingredient: 'inconnu' }, { reference: '9', ingredient: 'riz' }] }) as never,
       [{ id: 'riz', nom: 'Riz', rayon: 'Épicerie', kcalPour100g: 350 }]);
-    const l = await relier([1, 2].map((i) => ({ reference: `${i}`, libelle: 'x', conditionnement: '1 kg', prixDT: 1, rayon: 'r', categories: [], disponible: true, ingredient: null })));
+    const l = await relier([1, 2].map((i) => ({ reference: `${i}`, libelle: 'Riz basmati', conditionnement: '1 kg', prixDT: 1, rayon: 'r', categories: [], disponible: true, ingredient: null })));
     assert.deepEqual([...l], [['1', 'riz']]);
+  });
+
+  it('relier des produits : l’IA propose, le code refuse un lien qui ne tient pas', async () => {
+    const liste = [
+      { id: 'lait-soja', nom: 'Boisson au soja' }, { id: 'eau', nom: 'eau' }, { id: 'sauce-d-huitres', nom: "sauce d'huîtres" },
+      { id: 'fromage-bleu-emiette', nom: 'Fromage bleu émietté' }, { id: 'yaourt', nom: 'Yaourt nature' },
+      { id: 'dinde', nom: 'Escalope de dinde' }, { id: 'vermicelle', nom: 'Vermicelles' },
+    ].map((i) => ({ ...i, rayon: 'Épicerie', kcalPour100g: 50 }));
+    const cas: [string, string, boolean][] = [
+      ['Boisson Énergisante RED BULL 250ml', 'lait-soja', false],
+      ['Eau de géranium 250 ml', 'eau', false],
+      ['Eau de fleur d’Oranger 250 ml', 'eau', false],
+      ['Sauce à l’ail 230 ml', 'sauce-d-huitres', false],
+      ['Fromage crémeux et léger Mon Carré Fraîcheur', 'fromage-bleu-emiette', false],
+      ['Yaourt à boire protéiné chocolat Yopro', 'yaourt', false],
+      ['Vermicelle chocolat 25gr', 'vermicelle', false],
+      ['Boisson au soja nature 1L', 'lait-soja', true],
+      ['Eau minérale Délice 1L', 'eau', true],
+      ['Escalope de dinde', 'dinde', true],
+    ];
+    const relier = relierParIA(async () => ({ liens: cas.map(([, ingredient], k) => ({ reference: `${k}`, ingredient })) }) as never, liste);
+    const l = await relier(cas.map(([libelle], k) => ({ reference: `${k}`, libelle, conditionnement: '1 kg', prixDT: 1, rayon: 'r', categories: [], disponible: true, ingredient: null })));
+    assert.deepEqual(cas.map((_, k) => l.has(`${k}`)), cas.map((c) => c[2]));
   });
 });

@@ -29,7 +29,8 @@ String _milliers(int n) {
 /// Quantité lisible : 1000 g → « 1 kg », 250 g → « 250 g », 1.5 pièce → « 1,5 pièce ».
 String formaterQuantite(double quantite, String unite) {
   String nombre(double v) {
-    final arrondi = (v * 10).round() / 10;
+    // 148,8 g → 149 g : le dixième ne sert qu'aux kilos, aux litres et aux petites quantités.
+    final arrondi = v >= 20 ? v.roundToDouble() : (v * 10).round() / 10;
     return arrondi == arrondi.roundToDouble()
         ? arrondi.toInt().toString()
         : arrondi.toString().replaceAll('.', ',');

@@ -52,6 +52,9 @@ class Ingredient {
         _ => quantite,
       };
 
+  /// La même quantité dans une autre unité : 360 g de tomates → 3 pièces.
+  double convertir(double quantite, String de, String vers) => de == vers ? quantite : grammes(quantite, de) / grammes(1, vers);
+
   /// Prix de référence en dinars pour 1 g, 1 ml, 1 pièce ou 1 pot (serveur/donnees/monde/prix.txt) :
   /// il chiffre l'ingrédient quand le catalogue de l'enseigne ne le vend pas.
   final Map<String, double> _prixParUnite;
@@ -67,10 +70,26 @@ class Ingredient {
   List<Allergene> get allergenes => _allergenes;
   bool get estLocal => _estLocal;
 
+  /// Le même rayon sous un seul nom : « épicerie », « Épicerie asiatique » et « épices » → « Épicerie ».
+  static String rayonCommun(String rayon) {
+    if (rayon == 'Crèmerie, viande') return rayon; // les données livrées avec l'application
+    final r = rayon.toLowerCase();
+    bool a(String mots) => RegExp(mots).hasMatch(r);
+    if (a('mer|poisson')) return 'Poissonnerie';
+    if (a('légumes secs|légumineuse')) return 'Épicerie';
+    if (a('légume|fruit|herbe')) return 'Fruits et légumes';
+    if (a('crèm|lait')) return 'Crèmerie';
+    if (a('bouch|viande|charcut|volaille')) return 'Boucherie';
+    if (a('boulang|pâtiss')) return 'Boulangerie';
+    if (a('surgel')) return 'Surgelés';
+    if (a('boisson')) return 'Boissons';
+    return 'Épicerie';
+  }
+
   factory Ingredient.depuisJson(Map<String, dynamic> j) => Ingredient(
         id: j['id'] as String,
         nom: j['nom'] as String,
-        rayon: j['rayon'] as String,
+        rayon: rayonCommun(j['rayon'] as String),
         kcalPour100g: (j['kcalPour100g'] as num).toDouble(),
         allergenes: [
           for (final a in (j['allergenes'] as List? ?? const []))

@@ -47,6 +47,12 @@ class Produit {
   /// Contenu d'un conditionnement, dans l'unité des recettes : « 1 kg » → 1000 g.
   ({double quantite, String unite}) get contenu => contenuDuConditionnement(_conditionnement);
 
+  /// Ce qu'on paie pour [grammes] de l'ingrédient : des conditionnements entiers.
+  double coutPour(double grammes) {
+    final g = _ingredient.grammes(contenu.quantite, contenu.unite);
+    return (grammes / g - 1e-9).ceil().clamp(1, 1000) * _prixDT;
+  }
+
   factory Produit.depuisJson(Map<String, dynamic> j, Referentiel r) => Produit(
         reference: j['reference'] as String,
         libelle: j['libelle'] as String,

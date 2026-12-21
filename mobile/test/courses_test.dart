@@ -1,6 +1,14 @@
 import 'package:dbarti/donnees/base_de_donnees.dart';
 import 'package:dbarti/externes/outil_collecte.dart';
+import 'package:dbarti/modeles/catalogue.dart';
 import 'package:dbarti/modeles/enumerations.dart';
+import 'package:dbarti/modeles/ingredient.dart';
+import 'package:dbarti/modeles/ligne_ingredient.dart';
+import 'package:dbarti/modeles/liste_courses.dart';
+import 'package:dbarti/modeles/planning_semaine.dart';
+import 'package:dbarti/modeles/produit.dart';
+import 'package:dbarti/modeles/recette.dart';
+import 'package:dbarti/modeles/repas.dart';
 import 'package:dbarti/outils/format.dart';
 import 'package:dbarti/outils/horloge.dart';
 import 'package:flutter/services.dart';
@@ -26,6 +34,63 @@ void main() {
       expect(parIngredient['thon']!.nbConditionnements, 2);
       // 19 produits de l'enseigne + l'huile d'olive au marché
       expect(liste.articles, hasLength(20));
+    });
+
+    test('une recette compte en grammes, une autre en pièces : une seule unité, le bon prix', () async {
+      final d = await preparer();
+      final nav = Ingredient(id: 'navet', nom: 'Navet', rayon: 'légumes', kcalPour100g: 28, grammesParPiece: 100, prixParUnite: {'g': 0.002, 'pièce': 0.2});
+      Recette plat(String id, double q, String unite) => Recette(
+            id: id, titre: id, photoUrl: '', cuisine: 'Tunisienne', tempsPreparationMin: 20, portions: 1, kcalParPortion: 400,
+            regimesCompatibles: const [], lignes: [LigneIngredient(ingredient: nav, quantite: q, unite: unite)],
+            etapes: d.depot.recettes.first.etapes,
+          );
+      final jour = DateTime(2026, 11, 24);
+      final liste = ListeCourses(catalogue: d.depot.enseigne('carrefour').catalogue);
+      liste.generer(PlanningSemaine(dateDebut: jour, cibleKcalJour: 2000, repas: [
+        Repas(jour: jour, type: TypeRepas.dejeuner, portions: 1, recette: plat('a', 300, 'g')),
+        Repas(jour: jour, type: TypeRepas.diner, portions: 1, recette: plat('b', 2, 'pièce')),
+        // Le reste de la semaine est déjà cuisiné : il ne compte plus.
+        for (var i = 0; i < 19; i++) Repas(jour: jour, type: TypeRepas.diner, portions: 1, recette: plat('c$i', 50, 'g'), cuisine: true),
+      ]));
+      final a = liste.articles.single;
+      // 300 g + 2 pièces de 100 g = 500 g, et non « 302 pièces ».
+      expect((a.quantite, a.unite), (500, 'g'));
+      expect(a.prixDT, closeTo(1, 1e-9));
+    });
+
+    test('la semaine composée tient dans le budget, avec les paquets entiers de la liste', () async {
+      for (final graine in [1, 2, 3]) {
+        final d = await preparer();
+        final u = await inscrireYasmine(d);
+        for (var i = 0; i < graine; i++) {
+          await d.planning.genererSemaine(u);
+        }
+        final liste = await d.courses.genererListe(d.planning.planning!);
+        expect(liste.totalDT, lessThanOrEqualTo(u.profil!.budgetHebdoDT!));
+      }
+    });
+
+    test('pour un petit besoin, le petit pot ; pour un grand, le moins cher au poids', () async {
+      final d = await preparer();
+      final riz = d.depot.ingredient('riz');
+      Produit pot(String c, double prix) => Produit(reference: c, libelle: c, conditionnement: c, prixDT: prix, rayon: 'Épicerie', ingredient: riz);
+      final c = Catalogue(dateMiseAJour: DateTime(2026, 11, 24), produits: [pot('1 kg', 5), pot('250 g', 2)]);
+      expect(c.rechercherProduit(riz, grammes: 30)!.libelle, '250 g');
+      expect(c.rechercherProduit(riz, grammes: 900)!.libelle, '1 kg');
+      expect(c.rechercherProduit(riz)!.libelle, '1 kg');
+    });
+
+    test('au marché, les pièces sont entières : 6,5 citrons → 7', () {
+      expect(ListeCourses.aPrendre(6.5, 'pièce'), 7);
+      expect(ListeCourses.aPrendre(7, 'pièce'), 7);
+      expect(ListeCourses.aPrendre(350.5, 'g'), 350.5);
+    });
+
+    test('un rayon n’apparaît qu’une fois, quel que soit son nom d’origine', () {
+      expect({for (final r in ['Épicerie', 'épicerie', 'Épicerie asiatique', 'épices', 'Légumineuses']) Ingredient.rayonCommun(r)}, {'Épicerie'});
+      expect(Ingredient.rayonCommun('laitier'), 'Crèmerie');
+      expect(Ingredient.rayonCommun('Fruits de mer'), 'Poissonnerie');
+      expect(Ingredient.rayonCommun('Légumes'), 'Fruits et légumes');
     });
 
     test('ingrédient absent du catalogue : « au marché », au prix de référence, compté dans le total', () async {

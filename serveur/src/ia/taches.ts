@@ -1,4 +1,5 @@
 // Ce que l'IA fait pour le serveur : lire une recette, relier des produits aux ingrédients.
+import { lienPlausible } from '../commun/correspondance.js';
 import * as z from 'zod/v4';
 
 import type { Ingredient, Produit } from '../commun/types.js';
@@ -15,7 +16,7 @@ const SchemaLiens = z.object({
 
 /** Relie par lots les produits que les règles n'ont pas reconnus. Un identifiant inconnu est ignoré. */
 export function relierParIA(demander: DemandeJson, ingredients: Ingredient[], taille = 60) {
-  const ids = new Set(ingredients.map((i) => i.id));
+  const parId = new Map(ingredients.map((i) => [i.id, i]));
   const systeme = `Pour chaque produit de supermarché, donne l'identifiant de l'ingrédient de cuisine qu'il est,
 ou null s'il n'en est pas un (produit transformé, mélange, dessert, boisson, ou ingrédient absent de la liste).
 Ingrédients :\n${ingredients.map((i) => `${i.id} : ${i.nom}`).join('\n')}`;
@@ -25,7 +26,9 @@ Ingrédients :\n${ingredients.map((i) => `${i.id} : ${i.nom}`).join('\n')}`;
       const lot = produits.slice(i, i + taille);
       const r = await demander(systeme, lot.map((p) => `${p.reference} | ${p.libelle} | ${p.rayon}`).join('\n'), SchemaLiens).catch(() => null);
       for (const l of r?.liens ?? []) {
-        if (l.ingredient && ids.has(l.ingredient) && lot.some((p) => p.reference === l.reference)) liens.set(l.reference, l.ingredient);
+        const produit = lot.find((p) => p.reference === l.reference);
+        const ingredient = l.ingredient ? parId.get(l.ingredient) : undefined;
+        if (produit && ingredient && lienPlausible(produit.libelle, ingredient, produit.marque)) liens.set(produit.reference, ingredient.id);
       }
     }
     return liens;

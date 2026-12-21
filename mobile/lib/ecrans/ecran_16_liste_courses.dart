@@ -157,7 +157,7 @@ class _LigneArticle extends StatelessWidget {
     final a = article;
     if (a.dejaALaMaison) return a.enStock > 0 ? 'Dans votre frigo' : 'Déjà à la maison';
     final frigo = a.enStock > 0 ? ' · ${formaterQuantite(a.enStock, a.unite)} au frigo' : '';
-    if (a.aAcheterAilleurs()) return 'Au marché · ${formaterQuantite(a.aAcheter, a.unite)}$frigo';
+    if (a.aAcheterAilleurs()) return 'Au marché · ${formaterQuantite(ListeCourses.aPrendre(a.aAcheter, a.unite), a.unite)}$frigo';
     final p = a.produit!, n = a.nbConditionnements;
     if (n <= 1) return '${p.vendu}$frigo';
     if (p.vendu != p.conditionnement || !p.conditionnement.startsWith('1 ')) return '$n × ${p.vendu}$frigo';

@@ -19,12 +19,18 @@ class Catalogue {
   DateTime get dateMiseAJour => _dateMiseAJour;
   List<Produit> get produits => List.unmodifiable(_produits);
 
-  /// Le produit du catalogue qui correspond à l'ingrédient (le moins cher à l'unité),
-  /// ou null : l'ingrédient est alors chiffré à son prix de référence (« au marché »).
-  Produit? rechercherProduit(Ingredient ingredient) {
+  /// Le produit du catalogue qui correspond à l'ingrédient, ou null : l'ingrédient est alors chiffré
+  /// à son prix de référence (« au marché »). Avec [grammes], celui qui coûte le moins pour ce besoin
+  /// (pour 3 ml de moutarde, le petit pot) ; sinon, le moins cher à l'unité.
+  Produit? rechercherProduit(Ingredient ingredient, {double? grammes}) {
     final candidats = _produits.where((p) => p.ingredient == ingredient).toList();
     if (candidats.isEmpty) return null;
-    candidats.sort((a, b) => (a.prixDT / a.contenu.quantite).compareTo(b.prixDT / b.contenu.quantite));
+    double aLUnite(Produit p) => p.prixDT / p.contenu.quantite;
+    double cout(Produit p) => grammes == null ? 0 : p.coutPour(grammes);
+    candidats.sort((a, b) {
+      final c = cout(a).compareTo(cout(b));
+      return c != 0 ? c : aLUnite(a).compareTo(aLUnite(b));
+    });
     return candidats.first;
   }
 

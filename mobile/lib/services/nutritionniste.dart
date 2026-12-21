@@ -4,7 +4,10 @@ import '../modeles/catalogue.dart';
 import '../modeles/enumerations.dart';
 import '../modeles/frigo.dart';
 import '../modeles/ingredient.dart';
+import '../modeles/ligne_ingredient.dart';
+import '../modeles/liste_courses.dart';
 import '../modeles/nutriments.dart';
+import '../modeles/produit.dart';
 import '../modeles/profil_nutritionnel.dart';
 import '../modeles/recette.dart';
 
@@ -84,6 +87,12 @@ class Nutritionniste {
   final int _premierJour;
   final _lots = <Ingredient, List<int>>{};
   final _valeurs = <double>[];
+  late final _sortis = List<double>.filled(reserve.length, 0);
+
+  /// Les ingrédients de toutes les recettes, numérotés, et ce que coûtent tant de grammes de chacun.
+  final _rangs = <Ingredient, int>{};
+  final _tarifs = <double Function(double)>[];
+  final _besoins = <double>[];
 
   final plats = {for (final t in TypeRepas.values) t: <Fiche>[]};
   final complements = <Fiche>[];
@@ -109,7 +118,7 @@ class Nutritionniste {
 
   Fiche _fiche(Recette r, List<Set<Recette>> historique) => _fiches[r] ??= Fiche(
         r,
-        prix: _prix(r),
+        achats: _achats(r),
         duPays: profil.pays.isNotEmpty && r.pays == profil.pays,
         agrement: _agrement(r, historique),
         usages: [
@@ -131,15 +140,27 @@ class Nutritionniste {
     return points;
   }
 
-  double _prix(Recette r) {
-    var total = 0.0;
-    for (final l in r.lignes) {
-      final p = _catalogue?.rechercherProduit(l.ingredient);
-      total += p == null
-          ? l.ingredient.prixReference(l.quantite, l.unite) ?? 0
-          : l.quantite * p.prixDT / p.contenu.quantite;
+  /// Ce qu'une portion demande d'acheter : (rang de l'ingrédient, grammes).
+  List<(int, double)> _achats(Recette r) => [
+        for (final l in r.lignes) (_rang(l), l.ingredient.grammes(l.quantite, l.unite) / r.portions),
+      ];
+
+  int _rang(LigneIngredient l) => _rangs.putIfAbsent(l.ingredient, () {
+        _tarifs.add(_tarif(l.ingredient, l.unite));
+        _besoins.add(0);
+        return _tarifs.length - 1;
+      });
+
+  double Function(double) _tarif(Ingredient i, String unite) {
+    final offres = [
+      for (final p in _catalogue?.produits ?? const <Produit>[])
+        if (p.ingredient == i) (i.grammes(p.contenu.quantite, p.contenu.unite), p.prixDT),
+    ];
+    if (offres.isNotEmpty) {
+      return (g) => offres.map((o) => (g / o.$1 - 1e-9).ceil() * o.$2).reduce(math.min);
     }
-    return total / r.portions;
+    final parUnite = i.prixReference(1, unite) ?? 0, grammes = i.grammes(1, unite);
+    return (g) => ListeCourses.aPrendre(g / grammes, unite) * parUnite;
   }
 
   // ---------------------------------------------------------------- La note d'une semaine
@@ -235,9 +256,9 @@ class Nutritionniste {
   }
 
   /// Le frigo, repas par repas : chaque plat prend ce qu'il faut dans le lot le plus pressé encore bon.
-  /// Renvoie la note (un aliment jeté coûte cher, un aliment utilisé rapporte) et les dinars déjà payés.
-  (double, double) _frigo(List<_Choix> s) {
-    if (reserve.isEmpty) return (0, 0);
+  /// Un aliment jeté coûte cher, un aliment utilisé rapporte. Ce qu'il a donné est noté dans [_sortis].
+  double _frigo(List<_Choix> s) {
+    if (reserve.isEmpty) return 0;
     final reste = [for (final r in reserve) r.grammes];
     var utilise = 0.0;
     for (var i = _premierJour * 3; i < s.length; i++) {
@@ -260,18 +281,41 @@ class Nutritionniste {
     var jete = 0.0;
     for (var k = 0; k < reserve.length; k++) {
       if (reserve[k].jourLimite case final l? when l <= 6) jete += reste[k] * _valeurs[k];
+      _sortis[k] = reserve[k].grammes - reste[k];
     }
-    return (8 * jete - 1.5 * utilise, utilise);
+    return 8 * jete - 1.5 * utilise;
+  }
+
+  /// Le ticket de caisse de la semaine, comme la liste de courses le calcule : les besoins des 21 repas
+  /// additionnés, moins ce qui sort du frigo, en conditionnements entiers (3 ml de moutarde = un pot).
+  double _panier(List<_Choix> s) {
+    _besoins.fillRange(0, _besoins.length, 0);
+    for (final m in s) {
+      final n = m.part * profil.nbPersonnes;
+      for (final (k, g) in m.plat.achats) {
+        _besoins[k] += g * n;
+      }
+      for (final (k, g) in m.complement?.achats ?? const <(int, double)>[]) {
+        _besoins[k] += g * n;
+      }
+    }
+    for (var k = 0; k < reserve.length; k++) {
+      if (_rangs[reserve[k].ingredient] case final rang?) _besoins[rang] -= _sortis[k];
+    }
+    var total = 0.0;
+    for (var k = 0; k < _besoins.length; k++) {
+      if (_besoins[k] > 1e-6) total += _tarifs[k](_besoins[k]);
+    }
+    return total;
   }
 
   double _coutDeLaSemaine(List<_Choix> s) {
-    var pays = 0, desserts = 0, prix = 0.0;
+    var pays = 0, desserts = 0;
     final familles = <String, int>{};
     for (var i = 0; i < s.length; i++) {
       final m = s[i];
       if (m.plat.duPays) pays++;
       if (m.complement?.recette.role == RoleRecette.dessert) desserts++;
-      prix += m.prix;
       final f = m.plat.famille;
       if (i % 3 != 0 && f != null) familles[f] = (familles[f] ?? 0) + 1;
     }
@@ -284,11 +328,9 @@ class Nutritionniste {
     for (final n in familles.values) {
       if (n > 4) c += 5 * (n - 4);
     }
-    final (frigo, dejaPaye) = _frigo(s);
-    c += frigo;
+    c += _frigo(s);
     final budget = profil.budgetHebdoDT ?? 0;
-    // Marge : on achète des paquets entiers. Ce qui est déjà à la maison n'est pas à payer.
-    if (budget > 0) c += 400 * _exces(prix * profil.nbPersonnes - dejaPaye, budget * .92);
+    if (budget > 0) c += 1000 * _exces(_panier(s), budget * .98);
     return c;
   }
 
@@ -412,7 +454,7 @@ class AucunPlat implements Exception {
 
 /// Ce que le nutritionniste regarde dans une recette, calculé une fois.
 class Fiche {
-  Fiche(this.recette, {required this.prix, required this.duPays, required this.agrement, this.usages = const [], this.presse = false})
+  Fiche(this.recette, {this.achats = const [], required this.duPays, required this.agrement, this.usages = const [], this.presse = false})
       : kcal = recette.kcalParPortion.toDouble(),
         nutriments = recette.nutriments,
         legumes = _grammes(recette, (i) => i.rayon == 'Fruits et légumes' && !_pasUnLegume.hasMatch(i.id)),
@@ -421,7 +463,8 @@ class Fiche {
         style = _style(recette);
 
   final Recette recette;
-  final double prix;
+  /// Ce qu'une portion demande d'acheter : (rang de l'ingrédient, grammes).
+  final List<(int, double)> achats;
   final bool duPays;
   final double agrement;
 
@@ -511,13 +554,12 @@ class _Choix {
         lipides = (plat.nutriments.lipides + (complement?.nutriments.lipides ?? 0)) * part,
         fibres = (plat.nutriments.fibres + (complement?.nutriments.fibres ?? 0)) * part,
         legumes = (plat.legumes + (complement?.legumes ?? 0)) * part,
-        prix = (plat.prix + (complement?.prix ?? 0)) * part,
         minutes = plat.recette.tempsPreparationMin + (complement?.recette.tempsPreparationMin ?? 0) * .5;
 
   final Fiche plat;
   final Fiche? complement;
   final double part;
-  final double kcal, proteines, glucides, lipides, fibres, legumes, prix, minutes;
+  final double kcal, proteines, glucides, lipides, fibres, legumes, minutes;
 
   /// La forme du repas : seul, avec une salade, avec une soupe…
   RoleRecette? get forme => complement?.recette.role;
