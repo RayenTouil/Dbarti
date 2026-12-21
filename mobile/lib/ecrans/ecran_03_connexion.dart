@@ -1,4 +1,4 @@
-// Écran 03 — Se connecter (séquence 1).
+// Écran 03 — Se connecter.
 // verifierFormat() sur le téléphone avant tout envoi ; si les identifiants sont corrects :
 // planning (profil complet) ou questionnaire (écran 04) ; sinon « E-mail ou mot de passe incorrect ».
 import 'package:flutter/material.dart';

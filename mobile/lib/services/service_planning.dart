@@ -16,8 +16,8 @@ import 'service_authentification.dart';
 import 'service_courses.dart';
 import 'service_frigo.dart';
 
-/// «contrôleur» ServicePlanning — cas « Générer le planning » (séquence 3) et
-/// « Remplacer un repas » (séquence 4). Il utilise l'agent IA, mais c'est lui seul
+/// «contrôleur» ServicePlanning — cas « Générer le planning » et
+/// « Remplacer un repas ». Il utilise l'agent IA, mais c'est lui seul
 /// qui décide qu'une recette est sûre : « l'IA propose, le code vérifie ».
 class ServicePlanning extends ChangeNotifier {
   ServicePlanning(this._agent, this._auth, this._courses, this._referentiel, {ServiceFrigo? frigo}) : _frigo = frigo;
@@ -55,7 +55,7 @@ class ServicePlanning extends ChangeNotifier {
 
   PlanningSemaine? get planning => _auth.utilisateurCourant?.planningCourant;
 
-  /// Séquence 3. En cas d'erreur de l'agent, l'ancien planning reste en place
+  /// En cas d'erreur de l'agent, l'ancien planning reste en place
   /// et [erreur] est rempli (alt « pas de réponse »).
   /// Un deuxième appui pendant la génération attend la même semaine : il n'en crée pas une autre.
   Future<PlanningSemaine> genererSemaine(Utilisateur u) =>
@@ -236,7 +236,7 @@ class ServicePlanning extends ChangeNotifier {
   Future<List<Adaptation>> adaptationsPour(Recette r, ProfilNutritionnel p) =>
       _agent.adapterRecette(r, r.equipementsManquants(p.equipements));
 
-  /// Séquence 4, messages 2 à 6 : les 3 plats sûrs qui vont le mieux à cette place de la semaine
+  /// Les 3 plats sûrs qui vont le mieux à cette place de la semaine
   /// (besoins du jour, pays, variété), différents des autres repas du même jour.
   Future<List<Recette>> proposerRemplacements(Repas repas) async {
     final p = _auth.utilisateurCourant!.profil!;
@@ -263,7 +263,7 @@ class ServicePlanning extends ChangeNotifier {
     return ((copie.coutEstime() - planning.coutEstime()) * 1000).round() / 1000;
   }
 
-  /// Séquence 4, messages 9 à 15 : remplace le repas, recalcule le coût et,
+  /// Remplace le repas, recalcule le coût et,
   /// si la liste de courses existe déjà, la génère de nouveau.
   Future<void> remplacer(Repas repas, Recette choix) async {
     final u = _auth.utilisateurCourant!;

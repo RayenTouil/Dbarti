@@ -37,7 +37,7 @@ class Catalogue {
   /// Vrai si la dernière mise à jour date de 7 jours ou moins.
   bool estAJour() => maintenant().difference(_dateMiseAJour) <= dureeValidite;
 
-  /// Remplace les produits et les prix par ceux de la collecte (séquence 7, message 6).
+  /// Remplace les produits et les prix par ceux de la collecte.
   void mettreAJour(List<Produit> produits) {
     _produits
       ..clear()

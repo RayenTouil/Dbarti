@@ -15,5 +15,5 @@ magick $C/00_intro_{1,2,3,4,5,6}.png -resize 300x -background '#F1F6F0' -splice 
 
 # Démonstration : les écrans dans l'ordre d'une semaine.
 magick -delay 170 $C/00_intro_1.png $C/01_bienvenue.png $C/12g_generation.png $C/12_aujourdhui.png \
-  $C/12s_semaine.png $C/14_recette.png $C/15_cuisine.png $C/16_courses.png \
+  $C/12s_semaine.png $C/14_recette.png $C/15_cuisine.png $C/16_courses.png $C/20_frigo.png \
   -resize 300x -layers optimize -loop 0 demo.gif

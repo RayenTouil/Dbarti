@@ -1,4 +1,4 @@
-// Vérifications de format faites sur le téléphone, avant tout envoi (séquence 1, message 3).
+// Vérifications de format faites sur le téléphone, avant tout envoi.
 // Chaque message dit ce qui ne va pas et comment corriger (critère « gestion des erreurs »).
 
 final _email = RegExp(r'^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$');

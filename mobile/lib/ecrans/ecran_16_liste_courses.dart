@@ -1,4 +1,4 @@
-// Écran 16 — Liste de courses chiffrée (séquence 5) : total, reste du budget, articles par rayon.
+// Écran 16 — Liste de courses chiffrée : total, reste du budget, articles par rayon.
 // « Déjà à la maison » : barré, retiré du total, réversible en un appui. Cocher range l'article dans
 // « Mon frigo » ; ce que le frigo couvre déjà n'est plus à acheter.
 import 'package:flutter/material.dart';

@@ -23,7 +23,8 @@ Dbarti est une application mobile Android, en français, qui prépare les repas 
 - un **planning de 7 jours** (21 repas) est composé par un agent IA, puis **vérifié par le code** : aucune recette avec un allergène ou un aliment exclu, et une méthode adaptée quand un appareil manque (« Sans mixeur ») ;
 - la semaine est faite **comme par un nutritionniste** : les calories et les protéines de l'objectif chaque jour, des repas qui rassasient, au moins 60 % de plats du pays choisi (réglable), et rien qui se répète. Un plat complet reste seul ; un plat léger reçoit une salade, une soupe ou un féculent ;
 - chaque **recette** a ses ingrédients, ses étapes, ses valeurs caloriques, des portions ajustables et un **mode cuisine** pas à pas avec minuteur ;
-- la **liste de courses** additionne les 21 repas, associe chaque ingrédient à un produit de l'enseigne et affiche le **total en dinars** (3 décimales) et le reste du budget ;
+- une recette peut se lire **sans compte** ; la semaine, les courses et le frigo demandent une inscription ;
+- la **liste de courses** additionne les 21 repas, associe chaque ingrédient à un produit de l'enseigne et affiche le **total en dinars** (3 décimales) et le reste du budget, en paquets entiers comme à la caisse ;
 - les courses se font **en magasin** (itinéraire) ou **en livraison** sur le site de l'enseigne : la liste est copiée, le paiement se fait hors de l'application ;
 - **Mon frigo** (5ᵉ onglet) garde ce qu'il y a à la maison, au frigo, au congélateur ou au placard, avec une date « à consommer avant » :
   - cocher un article des courses (ou « J'ai tout acheté ») range les paquets achetés ; la liste n'achète plus que ce qui manque ;
@@ -32,7 +33,7 @@ Dbarti est une application mobile Android, en français, qui prépare les repas 
   - le nutritionniste (et Gemini) placent les aliments pressés avant leur date : un aliment jeté pèse lourd, ce qui est déjà payé allège le budget ;
   - l'accueil prévient de ce qui est « à finir vite », le frigo propose des recettes faites avec ce qu'il y a, et un bilan du mois compte les dinars cuisinés et jetés.
 
-Les comptes et les données passent par **Firebase** (Authentication et Firestore, projet `dbari-8eb19`) : le même compte marche sur plusieurs téléphones, et une copie reste sur le téléphone pour le mode hors ligne. Plus de 750 recettes, avec leurs photos libres, et les prix de Carrefour sont mis à jour chaque nuit, gratuitement (voir [serveur/README.md](serveur/README.md)).
+Les comptes et les données passent par **Firebase** (Authentication et Firestore, projet `dbari-8eb19`) : le même compte marche sur plusieurs téléphones, et une copie reste sur le téléphone pour le mode hors ligne. Plus de 800 recettes de 97 pays, dont 80 tunisiennes, avec leurs photos libres. Les recettes et les prix lus chez Carrefour sont mis à jour chaque nuit, gratuitement (voir [serveur/README.md](serveur/README.md)).
 
 Le style **Glaçure** vient de la poterie émaillée de Nabeul : un émail qui coule du haut de l'écran (miel le matin, vert cuivre à midi, cobalt le soir), des assiettes au filet peint, le fond blanc émail, les titres en Bagel Fat One et le texte en Rubik.
 
@@ -46,28 +47,28 @@ Le style **Glaçure** vient de la poterie émaillée de Nabeul : un émail qui c
 ## 📱 Démonstration
 
 <p align="center">
-  <img src="docs/readme/demo.gif" alt="Démonstration du prototype" width="260">
+  <img src="docs/readme/demo.gif" alt="Une semaine avec Dbarti : introduction, semaine, recette, cuisine, courses, frigo" width="260">
 </p>
 
 ## Captures
 
-Écrans dessinés par Flutter en 360 × 800 dp, avec la famille de Leïla (4 personnes, 260 DT par semaine chez Carrefour, allergie aux arachides, sans four ni mixeur).
+Écrans dessinés par Flutter en 360 × 800 dp avec les vraies recettes et les vrais prix en ligne, pour la famille de Sonia (Sfax, 4 personnes, 260 DT par semaine chez Carrefour, sans four ni mixeur).
 
-| Bienvenue (01) | La semaine se remplit (12g) | Aujourd'hui (12) | Les 7 jours (12s) |
-|---|---|---|---|
-| ![01](docs/captures/01_bienvenue.png) | ![12g](docs/captures/12g_generation.png) | ![12](docs/captures/12_aujourdhui.png) | ![12s](docs/captures/12s_semaine.png) |
+Les cinq onglets :
 
-| Profil nutritionnel (11) | Remplacer un repas (13) | Recettes (19) | Profil (18) |
-|---|---|---|---|
-| ![11](docs/captures/11_besoin.png) | ![13](docs/captures/13_remplacer.png) | ![19](docs/captures/19_recettes.png) | ![18](docs/captures/18_profil.png) |
+| Recettes | Semaine | Courses | Frigo | Profil |
+|---|---|---|---|---|
+| ![Recettes](docs/captures/19_recettes.png) | ![Semaine](docs/captures/12_aujourdhui.png) | ![Courses](docs/captures/16_courses.png) | ![Frigo](docs/captures/20_frigo.png) | ![Profil](docs/captures/18_profil.png) |
 
-| Recette (14) | Mode cuisine (15) | Liste de courses (16) | Faire ses courses (17) |
-|---|---|---|---|
-| ![14](docs/captures/14_recette.png) | ![15](docs/captures/15_cuisine.png) | ![16](docs/captures/16_courses.png) | ![17](docs/captures/17_achat.png) |
+Du questionnaire à l'assiette :
 
-| Inscription, erreur (02E) | Questionnaire 1/6 (04) | Questionnaire 6/6 (09) | Logo |
-|---|---|---|---|
-| ![02E](docs/captures/02E_inscription_erreur.png) | ![04](docs/captures/04_corps.png) | ![09](docs/captures/09_cuisine.png) | ![Logo](docs/logo/logo.png) |
+| Bienvenue | Questionnaire | Besoin en calories | La semaine se remplit | Les 7 jours |
+|---|---|---|---|---|
+| ![Bienvenue](docs/captures/01_bienvenue.png) | ![Questionnaire](docs/captures/06_contraintes.png) | ![Besoin en calories](docs/captures/11_besoin.png) | ![La semaine se remplit](docs/captures/12g_generation.png) | ![Les 7 jours](docs/captures/12s_semaine.png) |
+
+| Changer un plat | Recette | Mode cuisine | Faire ses courses | Un aliment du frigo |
+|---|---|---|---|---|
+| ![Changer un plat](docs/captures/13_remplacer.png) | ![Recette](docs/captures/14_recette.png) | ![Mode cuisine](docs/captures/15_cuisine.png) | ![Faire ses courses](docs/captures/17_achat.png) | ![Un aliment du frigo](docs/captures/20a_frigo_aliment.png) |
 
 ## Installer l'APK
 
@@ -79,32 +80,44 @@ Le style **Glaçure** vient de la poterie émaillée de Nabeul : un émail qui c
 
 L'APK est signé avec la clé de debug : il convient pour une démonstration, pas pour une publication sur un store. Cette clé change à chaque APK : désinstallez l'ancienne version avant d'en installer une nouvelle.
 
-## Lancer et tester
+## Frontend : installer et lancer
 
-Prérequis : Flutter 3.47.9 (canal stable), JDK 17 et le SDK Android.
+Il faut Flutter 3.47.9 (canal stable), JDK 17, le SDK Android, et un téléphone (Android 7.0 ou plus) ou un émulateur.
+Aucune clé n'est à ajouter : la configuration publique de Firebase est dans le projet.
 
 ```bash
+git clone https://github.com/RayenTouil/Dbarti.git
+cd Dbarti/mobile
 flutter pub get
 flutter run                     # sur un téléphone branché en USB ou un émulateur
+```
+
+Vérifier et construire, toujours dans `mobile/` :
+
+```bash
 flutter analyze                 # analyse statique
 flutter test                    # tests unitaires et tests de widget
 flutter build apk --release     # APK dans build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Régénérer les captures de ce README :
+## Backend : installer et lancer
+
+Le backend, ce sont Firebase (Authentication, Firestore et ses règles, AI Logic) et les tâches de `serveur/`. Firebase
+tourne déjà en ligne : il n'y a **rien à démarrer** pour utiliser l'application. Il faut Node.js 22 pour les tâches.
 
 ```bash
-flutter test --dart-define=CAPTURES=true --update-goldens test/captures_test.dart
+cd Dbarti/serveur
+npm ci
+npm run verifier                # types TypeScript et tests, sans réseau ni clé
+npm run preuve                  # interroge la vraie base, en lecture seule, sans clé secrète
 ```
 
-Régénérer le logo et l'icône de l'application, puis les images de ce README :
+`npm run preuve` montre une lecture publique acceptée (200) et une lecture des comptes refusée par les règles de sécurité (403).
+Avec un compte de démonstration dans `DBARTI_DEMO_EMAIL` et `DBARTI_DEMO_MDP`, il suit aussi le frigo en direct :
+un article coché sur le téléphone apparaît dans le terminal.
 
-```bash
-flutter test --dart-define=LOGO=true --update-goldens test/logo_test.dart
-dart run flutter_launcher_icons
-flutter test --dart-define=README=true --update-goldens test/readme_test.dart
-bash ../docs/readme/fabriquer.sh
-```
+Les tâches qui **écrivent** dans la base (`npm run prix`, `npm run recettes:du-jour`…) demandent un compte de service
+Firebase, qui n'est jamais dans le dépôt. GitHub Actions les lance chaque nuit. Détails : [serveur/README.md](serveur/README.md).
 
 ### Agent IA (gratuit)
 
@@ -121,19 +134,24 @@ Tout est gratuit : Firebase formule **Spark**, aucune Cloud Function, aucune cl�
 
 ## Architecture
 
-Le code suit le diagramme de classes et les 7 diagrammes de séquence du dossier de conception, avec les mêmes noms.
+Le schéma complet, les documents Firestore, les API et la communication entre le téléphone et le backend sont dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```
-lib/
-├─ modeles/      16 classes métier et 9 énumérations, plus Frigo (Mon frigo)
+mobile/          application Flutter
+serveur/         tâches de la nuit (TypeScript)
+docs/            architecture, diagrammes UML, captures
+firestore.rules  règles de sécurité de la base
+
+mobile/lib/
+├─ modeles/      classes métier et énumérations du diagramme, avec Frigo (Mon frigo)
 ├─ services/     5 contrôleurs : ServiceAuthentification, ServiceProfil, ServicePlanning, ServiceCourses, ServiceFrigo
-├─ externes/     3 systèmes externes (classes abstraites) : AgentIA, ServiceLivraisonEnseigne, OutilCollecte
+├─ externes/     systèmes externes (classes abstraites) : AgentIA, ServiceLivraisonEnseigne, OutilCollecte ; et Identite (Firebase)
 ├─ donnees/      BaseDeDonnees (Firestore + copie Hive), synchronisation des recettes et des prix
 ├─ ecrans/       un fichier par écran (00 introduction, 01 à 20, 02E, 17D), numéro en commentaire
 ├─ composants/   éléments réutilisés : assiettes et vignettes, coulée d'émail, logo, mouvements, boutons
 ├─ theme/        charte Glaçure : émaux (miel, vert cuivre, cobalt, piment), Bagel Fat One et Rubik
 └─ main.dart
-assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJour), agent IA, collecte simulée
+mobile/assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJour), agent IA, collecte simulée
 ```
 
 | UML | Dart |
@@ -146,23 +164,13 @@ assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJo
 | association | référence vers l'autre objet |
 | « − » privé | membre préfixé par `_` |
 
-**Diagrammes** (dans [docs/diagrammes](docs/diagrammes)) :
-[cas d'utilisation](docs/diagrammes/v1/cas_utilisation.png) ·
-[classes, vue d'ensemble](docs/diagrammes/v1/classes_vue_ensemble.png) ·
-[classes, diagramme complet](docs/diagrammes/v1/diagramme_classes_complet.png) ·
-[compte et profil](docs/diagrammes/v1/classes_compte_profil.png) ·
-[recettes et planning](docs/diagrammes/v1/classes_recettes_planning.png) ·
-[courses et achat](docs/diagrammes/v1/classes_courses_achat.png) ·
-[services et systèmes externes](docs/diagrammes/v1/classes_services_externes.png)
-
-**Séquences** :
-[1 S'authentifier](docs/diagrammes/v1/sequence_1_authentification.png) ·
-[2 Questionnaire](docs/diagrammes/v1/sequence_2_questionnaire.png) ·
-[3 Générer le planning](docs/diagrammes/v1/sequence_3_planning.png) ·
-[4 Remplacer un repas](docs/diagrammes/v1/sequence_4_remplacer_repas.png) ·
-[5 Liste de courses](docs/diagrammes/v1/sequence_5_liste_courses.png) ·
-[6 Faire ses courses](docs/diagrammes/v1/sequence_6_faire_courses.png) ·
-[7 Mise à jour du catalogue](docs/diagrammes/v1/sequence_7_catalogue.png)
+**Diagrammes** :
+[cas d'utilisation](docs/diagrammes/v3/cas_utilisation.png) ·
+[classes](docs/diagrammes/v3/classes.png) ·
+[s'authentifier](docs/diagrammes/v3/sequence_1_authentification.png) ·
+[générer la semaine](docs/diagrammes/v3/sequence_2_generer_la_semaine.png) ·
+[courses, frigo, cuisine](docs/diagrammes/v3/sequence_3_courses_frigo_cuisine.png) ·
+[collecte de la nuit](docs/diagrammes/v3/sequence_4_collecte_de_nuit.png)
 
 ### Principes
 
@@ -173,35 +181,39 @@ assets/donnees/  recettes, ingrédients, enseignes, catalogues (avec dateMiseAJo
 - **Catalogue** : les prix de Carrefour sont lus chaque nuit sur carrefour.tn par le serveur et publiés dans Firestore ; l'application garde la dernière copie pour le mode hors ligne.
 - **Ergonomie** : les 8 critères de Bastien et Scapin (guidage, charge de travail, contrôle explicite, adaptabilité, gestion des erreurs, homogénéité, signifiance des codes, compatibilité), cinq onglets fixes, un seul bouton principal par écran, cibles tactiles d'au moins 48 dp.
 
-### Écarts techniques avec le diagramme de classes
+### Le code et le diagramme
 
-Les noms du diagramme sont tous conservés. Quelques membres ont été ajoutés pour que le code fonctionne ; ils sont signalés dans le code :
-
-- `Adaptation` : trois attributs privés facultatifs (`_ordreEtape`, `_instruction`, `_conseil`) pour afficher la consigne adaptée dans le mode cuisine ;
-- `ArticleCourse._nbRecettes` : le nombre de repas qui utilisent l'ingrédient (« 1 kg · 9 recettes ») ;
-- `PlanningSemaine` et `ListeCourses` gardent une référence privée vers le catalogue de l'enseigne, pour chiffrer `coutEstime()` et `generer()` ;
-- les types de repas (petit-déjeuner, déjeuner, dîner) sont dans la base de connaissances de l'agent ; `Recette` a en plus un `role` (plat, accompagnement…), un `pays` et ses nutriments ;
-- `Repas` peut porter un accompagnement (association 0..1 vers `Recette`) et une taille d'assiette (`part`), comptés dans les calories, le coût et la liste de courses ; `cuisine` le marque comme déjà préparé ;
-- `Frigo` (articles, date limite, rangement) est un ajout au diagramme ; `ArticleCourse` sait ce que le frigo couvre (`enStock`) et ce qui reste à acheter (`aAcheter`) ;
-- méthodes de lecture et d'écriture JSON pour la persistance.
-
-Les choix et les points ambigus sont détaillés dans [PLAN.md](PLAN.md).
+Les noms sont les mêmes. Le diagramme montre les 13 classes principales ; le code ajoute des classes de détail
+(`EtapeRecette`, `Adaptation`, `Nutriments`, `Achat`) et les méthodes de lecture et d'écriture JSON.
+Les anciens plans et diagrammes sont dans [docs/archives](docs/archives/README.md).
 
 ## Tests
 
-`flutter test` lance :
+Dans `mobile/`, `flutter test` lance 333 tests (ceux qui dessinent les captures et le logo sont ignorés par défaut). Dans `serveur/`, `npm run verifier` en lance 107. Les principaux fichiers :
 
 - `profil_test.dart` : `calculerBesoin()` (2 090 kcal pour le persona), facteurs d'activité, macros, limites du poids (30 à 250 kg), valeurs par défaut de l'étape Préférences ;
 - `planning_test.dart` : 21 repas exactement, filtre des allergènes (arachides) et des exclusions, adaptation « Sans mixeur », recette au four retirée, coût de 85,400 DT pour un budget de 90 DT, dépassement du budget, agent en panne (l'ancien planning reste), remplacement d'un repas ;
 - `nutritionniste_test.dart` : calories et protéines de chaque jour selon l'objectif, 60 % de plats du pays, aucun plat principal deux fois, deux semaines différentes, goûts appris, proposition de l'IA gardée ou corrigée, taille des assiettes ;
-- `courses_test.dart` : agrégation des quantités, l'huile d'olive chiffrée au prix de référence (« au marché »), total de 85,400 DT et reste de 4,600 DT, « déjà à la maison », collecte, achat en livraison ou en magasin ;
+- `courses_test.dart` : agrégation des quantités, l'huile d'olive chiffrée au prix de référence (« au marché »), total de 85,400 DT et reste de 4,600 DT, « déjà à la maison », collecte, achat en livraison ou en magasin, unités mélangées (pièces et grammes), paquet le moins cher pour le besoin ;
 - `intro_test.dart` : les six pages, « Passer » et « Commencer », animations réduites et texte agrandi ;
 - `ton_test.dart` : aucun message qui doute (« prix estimé », « indicatif », « démonstration ») dans les écrans ;
-- `authentification_test.dart` : mot de passe haché et salé, connexion, formats, suppression du compte ;
+- `authentification_test.dart` : connexion, formats, suppression du compte ;
 - `frigo_test.dart` : cocher range le paquet acheté, poisson au congélateur, la liste n'achète que le manque, un lot ne sert qu'avant sa date, « J'ai tout acheté », cuisiner vide le frigo et retire le repas de la liste, bilan du mois, dates de conservation, le nutritionniste cuisine le poulet pressé, consigne de Gemini, ajout depuis l'onglet ;
 - `parcours_test.dart` (widgets) : introduction → inscription → questionnaire → analyse → profil → planning, puis liste de courses.
 
 La CI (`.github/workflows/build-apk.yml`) lance `flutter analyze`, `flutter test` et les tests du serveur. Sur `main`, si tout est vert, Shorebird publie un APK (nouvelle `version`) ou une mise à jour (même `version`) ; si l'application n'a pas changé, rien n'est envoyé. La clé est dans le secret GitHub `SHOREBIRD_TOKEN`.
+
+## Régénérer les images de ce README
+
+Dans `mobile/` (les captures ont besoin d'Internet une fois, pour les recettes et les photos) :
+
+```bash
+python outils/donnees_en_ligne.py
+flutter test --dart-define=CAPTURES=true --update-goldens test/captures_test.dart
+flutter test --dart-define=README=true --update-goldens test/readme_test.dart
+flutter test --dart-define=LOGO=true --update-goldens test/logo_test.dart
+bash ../docs/readme/fabriquer.sh      # ImageMagick 7
+```
 
 ## Crédits
 

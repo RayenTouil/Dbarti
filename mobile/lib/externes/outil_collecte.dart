@@ -39,7 +39,7 @@ class OutilCollecteLocal implements OutilCollecte {
   }
 }
 
-/// Séquence 7 — mise à jour des catalogues, sans écran. Dans l'application, elle est lancée
+/// Mise à jour des catalogues, sans écran. Dans l'application, elle est lancée
 /// au démarrage, au plus une fois par jour (simule le passage « chaque nuit »).
 /// Les catalogues mis à jour sont enregistrés ; un catalogue non mis à jour est gardé tel quel.
 Future<Map<String, bool>> mettreAJourLesCatalogues({

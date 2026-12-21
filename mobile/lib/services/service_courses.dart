@@ -13,8 +13,8 @@ import '../modeles/referentiel.dart';
 import 'service_authentification.dart';
 import 'service_frigo.dart';
 
-/// «contrôleur» ServiceCourses — cas « Générer la liste de courses chiffrée » (séquence 5)
-/// et « Faire ses courses » (séquence 6).
+/// «contrôleur» ServiceCourses — cas « Générer la liste de courses chiffrée »
+/// et « Faire ses courses ».
 class ServiceCourses extends ChangeNotifier {
   ServiceCourses(this._base, this._auth, this._livraison, this._referentiel, {ServiceFrigo? frigo}) : _frigo = frigo {
     // Le frigo change (ajout à la main, plat cuisiné) : la liste n'achète que ce qui manque.
@@ -51,7 +51,7 @@ class ServiceCourses extends ChangeNotifier {
 
   double get budget => _auth.utilisateurCourant?.profil?.budgetHebdoDT ?? 0;
 
-  /// Séquence 5 : additionne les quantités des 21 repas, associe les produits du catalogue
+  /// Additionne les quantités des 21 repas, associe les produits du catalogue
   /// de l'enseigne, calcule le total et le reste du budget.
   Future<ListeCourses> genererListe(PlanningSemaine p) async {
     final enseigne = _auth.utilisateurCourant?.profil?.enseigne;
@@ -113,7 +113,7 @@ class ServiceCourses extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// « Déjà à la maison » (séquence 5, messages 19 à 22) : l'article est barré et retiré du total.
+  /// « Déjà à la maison » : l'article est barré et retiré du total.
   /// Avec « Mon frigo », cocher range ce qu'on rapporte (des paquets entiers) dans le frigo,
   /// et décocher l'en retire : la liste suit le frigo.
   Future<void> marquerArticle(ArticleCourse a) async {
@@ -138,7 +138,7 @@ class ServiceCourses extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Séquence 6 : crée l'achat ; en LIVRAISON, copie la liste et prépare le lien vers le site
+  /// Crée l'achat ; en LIVRAISON, copie la liste et prépare le lien vers le site
   /// de l'enseigne ; en MAGASIN, prépare le lien d'itinéraire.
   Future<Achat> acheter(ListeCourses l, ModeAchat mode) async {
     final u = _auth.utilisateurCourant!;

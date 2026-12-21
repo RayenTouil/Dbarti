@@ -9,7 +9,7 @@ import '../modeles/referentiel.dart';
 import '../modeles/utilisateur.dart';
 import 'service_authentification.dart';
 
-/// «contrôleur» ServiceProfil — cas « Remplir le questionnaire de profil » (séquence 2)
+/// «contrôleur» ServiceProfil — cas « Remplir le questionnaire de profil »
 /// et « Gérer son profil » (écran 18).
 class ServiceProfil extends ChangeNotifier {
   ServiceProfil(this._auth, this._referentiel);
@@ -31,7 +31,7 @@ class ServiceProfil extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Enregistre les réponses d'une étape puis la valide (séquence 2, messages 3 à 9).
+  /// Enregistre les réponses d'une étape puis la valide.
   /// Faux si une valeur est hors limites : le message est dans [erreurs].
   /// Étape 4 passée (`{'passer': true}`) : valeurs par défaut.
   bool enregistrerEtape(int etape, Map<String, dynamic> reponses) {
@@ -89,7 +89,7 @@ class ServiceProfil extends ChangeNotifier {
   /// Appelé après chaque enregistrement du profil : la semaine est revérifiée (voir demarrage.dart).
   Future<void> Function()? apresEnregistrement;
 
-  /// « Créer mon profil » (séquence 2, messages 12 à 17) : calcule le besoin et les macros,
+  /// « Créer mon profil » : calcule le besoin et les macros,
   /// rattache le profil à l'utilisateur et l'enregistre.
   Future<ProfilNutritionnel> finaliserProfil(Utilisateur u) async {
     final p = _brouillon;

@@ -3,7 +3,7 @@ import '../modeles/liste_courses.dart';
 /// «système externe» ServiceLivraisonEnseigne — le site de l'enseigne reçoit l'utilisateur
 /// redirigé depuis Dbarti. Le panier, le paiement et la livraison se font sur ce site.
 abstract class ServiceLivraisonEnseigne {
-  /// Renvoie le lien à ouvrir pour remplir le panier (séquence 6, messages 10 et 11).
+  /// Renvoie le lien à ouvrir pour remplir le panier.
   Future<String> ouvrirPanier(ListeCourses l);
 }
 

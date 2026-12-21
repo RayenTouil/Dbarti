@@ -17,7 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'aide.dart';
 
 void main() {
-  group('Liste de courses chiffrée (séquence 5)', () {
+  group('Liste de courses chiffrée', () {
     test('agrégation des quantités sur les 21 repas', () async {
       final d = await preparer(semaineFixe: true);
       final liste = await d.courses.genererListe(await d.planning.genererSemaine(await inscrireYasmine(d)));
@@ -166,7 +166,7 @@ void main() {
     });
   });
 
-  group('Mettre à jour le catalogue (séquence 7)', () {
+  group('Mettre à jour le catalogue', () {
     test('Carrefour collecté (nouvelle date et nouveaux prix), Monoprix inaccessible (ancien gardé)', () async {
       final d = await preparer(semaineFixe: true);
       final carrefour = d.depot.enseigne('carrefour');
@@ -188,7 +188,7 @@ void main() {
     });
   });
 
-  group('Faire ses courses (séquence 6)', () {
+  group('Faire ses courses', () {
     test('LIVRAISON : achat créé, liste copiée, lien vers le site de l’enseigne', () async {
       final d = await preparer(semaineFixe: true);
       String? pressePapiers;

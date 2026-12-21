@@ -64,7 +64,7 @@ class PlanningSemaine {
   /// Combien des 21 repas viennent de ce pays.
   int repasDuPays(String pays) => _repas.where((r) => r.recette.pays == pays).length;
 
-  /// Change la recette d'un repas du planning (séquence 4, message 10).
+  /// Change la recette d'un repas du planning.
   void remplacerRepas(Repas repas, Recette recette) {
     if (!_repas.contains(repas)) throw ArgumentError('Ce repas n’appartient pas au planning.');
     repas.changerRecette(recette);

@@ -1,4 +1,4 @@
-// Écran 13 — Remplacer un repas (séquence 4) : trois plats sûrs, avec l'effet sur le prix de la semaine.
+// Écran 13 — Remplacer un repas : trois plats sûrs, avec l'effet sur le prix de la semaine.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

@@ -1,230 +1,134 @@
-# Dbarti v2 : architecture
-
-Ce document dit comment Dbarti v2 sera construite. Il est écrit avant le code.
-
-**Référence** : le diagramme de classes et les 7 séquences de `Dbarti_Semaine4_Presentation_v2.pdf` (3 décembre 2026).
-L'archive `Dbarti_Semaine4_Diagrammes.zip` (26 novembre) est l'ancienne version : elle n'est plus utilisée.
+# Architecture de Dbarti
 
 ## 1. Vue d'ensemble
 
+Dbarti n'a **pas de serveur permanent**. Le jour, le téléphone parle directement à Firebase. La nuit, des tâches
+écrites en TypeScript mettent la base à jour, puis s'arrêtent.
+
 ```mermaid
 flowchart LR
-  M["Application Flutter<br/>(téléphone Android)"] -- "HTTPS, JSON" --> A["API FastAPI"]
-  A --> P[("PostgreSQL 16<br/>données")]
-  A --> R[("Redis<br/>cache, limites de débit")]
-  A -- "clé gardée sur le serveur" --> C["API Claude"]
-  A --> O["OpenStreetMap Overpass<br/>restaurants, marchés"]
-  M --> T["Tuiles OpenStreetMap<br/>fond de carte"]
-  F["Fichiers CSV / JSON<br/>des enseignes"] -- "chaque nuit" --> A
+  subgraph Telephone["Téléphone : application Flutter"]
+    E["Écrans"] --> S["5 services"]
+    S --> N["Nutritionniste"]
+    S --> H[("Copie locale Hive")]
+  end
+  subgraph Firebase["Firebase, formule gratuite"]
+    A["Authentication"]
+    F[("Cloud Firestore<br/>+ firestore.rules")]
+    L["AI Logic"]
+  end
+  subgraph Nuit["GitHub Actions, 2 h UTC"]
+    T["Tâches Node.js<br/>prix, recettes, ménage, rôles, photos"]
+  end
+  S -- "HTTPS" --> A
+  S -- "HTTPS + jeton" --> F
+  S -- "HTTPS" --> L
+  L --> G["Gemini"]
+  C["carrefour.tn<br/>Wikibooks, Wikimedia"] --> T
+  Q["Modèle libre<br/>Groq ou Ollama"] --> T
+  T -- "Admin SDK" --> F
 ```
 
-- Le téléphone affiche et garde une copie hors ligne. Il ne décide jamais si une recette est sûre.
-- Le serveur calcule, vérifie et enregistre. Lui seul connaît la clé Claude.
-- **L'IA propose, le code vérifie** : rien n'est enregistré sans passer par `verifierRecette()`.
+Pourquoi ce choix : aucun serveur à payer ni à surveiller, le mode hors ligne est fourni par Firestore, et la
+sécurité est dans la base, pas dans le téléphone.
 
-## 2. Le dépôt
+## 2. Le frontend (`mobile/`)
 
-```
-mobile/    l'application Flutter (déplacée avec git mv, l'historique est gardé)
-backend/   l'API Python
-docs/      architecture, charte, diagrammes, images du README
-.github/   tests et livraisons automatiques
-```
-
-```
-backend/app/
-├─ api/        les routes HTTP, sans règle métier
-├─ services/   ServiceAuthentification, ServiceProfil, ServicePlanning, ServiceCourses
-├─ modeles/    les 12 classes du diagramme
-├─ depots/     lecture et écriture en base
-├─ externes/   AgentIA, ServiceLivraisonEnseigne, OutilCollecte, prompts/
-├─ schemas/    formes des requêtes et réponses (Pydantic)
-└─ noyau/      configuration, sécurité, journaux, erreurs
-
-mobile/lib/
-├─ core/             configuration, thème, réseau
-├─ modeles/          mêmes formes que les schémas Pydantic
-├─ depots/           appels à l'API et cache hors ligne
-└─ fonctionnalites/<fonction>/   ecrans/, widgets/, etat/
-```
-
-## 3. Les 12 classes
-
-Utilisateur, ProfilNutritionnel, PlanningSemaine, Repas, Recette, Ingredient, EtapeRecette, ListeCourses, Achat, Produit, Catalogue, Enseigne.
-
-Les noms des classes, attributs et opérations sont **exactement** ceux du diagramme v2. Les 4 anciennes classes Adaptation, LigneIngredient, Equipement et ArticleCourse disparaissent.
-
-Le diagramme ne dit pas tout ce qu'une base de données doit stocker. Voici les seuls ajouts :
-
-| Ajout | Pourquoi |
-|---|---|
-| Table technique `recette_ingredient` (quantité, unité) | savoir combien de chaque ingrédient il faut |
-| Table technique `liste_produit` (quantité) | savoir combien de paquets acheter |
-| `ProfilNutritionnel.cuisinesPreferees` | réponse de l'étape 4 |
-| `ProfilNutritionnel` : protéines, glucides, lipides | résultat de `calculerMacros()`, qui ne renvoie rien |
-| `Recette` : portions, cuisine, types de repas, macros | filtres et fiche recette |
-| `Ingredient` : macros pour 100 g | valeurs Ciqual |
-| `Produit.codeIngredient` (simple texte) | `rechercherProduit()`, sans nouvelle association, donc sans boucle |
-| `Repas.id` | adresse `/repas/{rid}` de l'API |
-| Tables `jeton_rafraichissement`, `code_reinitialisation`, `tache`, `usage_ia` | connexion, mot de passe oublié, suivi des tâches, coût de l'IA |
-
-### Listes de valeurs
-
-| Liste | Diagramme v2 | Ajouts prévus | Raison |
-|---|---|---|---|
-| Objectif | EQUILIBRE, PERTE_DE_POIDS, PRISE_DE_MUSCLE, GLYCEMIE | PRISE_DE_POIDS, RENFORCEMENT, SPORT | 7 modes demandés par la mission |
-| Allergene | 6 valeurs | FRUITS_A_COQUE, SESAME | sécurité : ils existent déjà dans l'application |
-| TypeEquipement | 5 valeurs | CASSEROLE, POELE, ROBOT_CUISEUR, COCOTTE_MINUTE | l'écran 09 du prototype en montre 9 |
-
-Ces ajouts ont été acceptés le 3 décembre 2026.
-
-## 4. Les 7 séquences
-
-| Séquence | Écrans | Route principale | Service |
-|---|---|---|---|
-| 1 Accéder à Dbarti | 01, 02, 02E, 03 | `GET /recettes`, `POST /auth/inscription`, `POST /auth/connexion` | ServiceAuthentification |
-| 2 Questionnaire | 04 à 11 | `POST /profil/etapes/{n}`, `GET /profil/besoin` | ServiceProfil |
-| 3 Générer le planning | 12 | `POST /plannings` | ServicePlanning, AgentIA |
-| 4 Remplacer un repas | 13 | `POST …/propositions`, `PUT …/repas/{rid}` | ServicePlanning, AgentIA |
-| 5 Liste de courses | 16 | `POST /listes`, `PATCH …/produits/{pid}` | ServiceCourses |
-| 6 Faire ses courses | 17, 17D | `POST /listes/{id}/achats` | ServiceCourses, ServiceLivraisonEnseigne |
-| 7 Mettre à jour les prix | aucun | tâche de nuit | OutilCollecte |
-
-**Séquence 1** : sans compte, on consulte seulement les recettes. Toute génération ouvre « Créez un compte pour continuer ». L'action demandée est gardée, puis reprise après l'inscription.
-
-**Séquence 7** : le diagramme parle du « site de l'enseigne ». Ici, l'outil lit un fichier fourni par le partenaire. Il ne lit jamais les pages du site.
-
-## 5. Les routes `/api/v1`
-
-« Public » : sans compte. « Compte » : jeton obligatoire.
-
-| Méthode et chemin | Accès | Rôle |
+| Couche | Dossier | Rôle |
 |---|---|---|
-| POST /auth/inscription, /auth/connexion, /auth/rafraichir | public | ouvrir ou prolonger une session |
-| POST /auth/deconnexion | compte | fermer la session |
-| POST /auth/mot-de-passe-oublie, /auth/reinitialiser | public | nouveau mot de passe par code e-mail |
-| GET /moi/export, DELETE /moi | compte | exporter ou effacer ses données |
-| GET, PUT /profil ; POST /profil/etapes/{n} ; GET /profil/besoin | compte | questionnaire et calories |
-| GET /recettes, /recettes/{id}, /ingredients, /enseignes | public | consulter |
-| POST /recettes/{id}/reecrire ; POST /recettes/avec-ce-que-jai | compte | IA, réponse 202 |
-| POST /plannings | compte | IA, réponse 202 |
-| GET /plannings/courant | compte | dernier planning |
-| POST /plannings/{id}/repas/{rid}/propositions | compte | IA, réponse 202 |
-| PUT /plannings/{id}/repas/{rid} | compte | choisir une recette |
-| POST /listes ; GET /listes/{id} | compte | liste de courses |
-| PATCH /listes/{id}/produits/{pid} | compte | déjà à la maison |
-| POST /listes/{id}/achats | compte | magasin ou livraison |
-| GET /lieux?type=&lat=&lon= | public | restaurants et marchés |
-| GET /taches/{id} | compte | suivre une génération |
-| GET /sante | public | l'API répond-elle ? |
+| Écrans | `lib/ecrans/` | Un fichier par écran. Un écran appelle un service, jamais la base. |
+| Composants, thème | `lib/composants/`, `lib/theme/` | Assiettes, émail, boutons, couleurs, polices |
+| Services | `lib/services/` | La logique métier (`ChangeNotifier`, partagés avec `provider`) |
+| Modèles | `lib/modeles/` | Les classes du diagramme : calories, prix, quantités |
+| Systèmes externes | `lib/externes/` | Interfaces `AgentIA`, `Identite`… et leur version Firebase, Gemini ou locale |
+| Données | `lib/donnees/` | Lecture et écriture Firestore, copie Hive |
 
-- **Réponse 202** : « c'est en cours ». Le téléphone demande ensuite `/taches/{id}` toutes les 2 secondes.
-- **Erreurs** : format RFC 7807, message en français.
-- Un utilisateur ne peut lire que ses propres plannings, listes et tâches.
+Les interfaces permettent de tester sans réseau : les tests remplacent Firebase et Gemini par des versions locales.
 
-## 6. L'agent IA
+### Les services : l'API interne de l'application
 
-### Modèles (vérifiés le 3 décembre 2026 sur platform.claude.com)
-
-| Tâche | Modèle | Prix par million de tokens (entrée / sortie) |
-|---|---|---|
-| Planning, remplacements | `claude-sonnet-5-5` | 2 $ / 10 $ |
-| Réécriture, adaptation, « avec ce que j'ai » | `claude-haiku-5-5` | 0,10 $ / 0,50 $ (jusqu'à 100 000 tokens d'entrée) |
-
-Les noms sont dans la configuration : `MODELE_PLANNING`, `MODELE_COURT`.
-
-### La boucle
-
-1. Le code envoie le profil **sans nom, sans e-mail, sans identifiant**.
-2. Claude appelle les outils : `rechercher_recettes`, `verifier_recette`, `calculer_kcal_jour`, `calculer_cout`, `equipements_manquants`.
-3. Claude rend un JSON. Pydantic vérifie sa forme : 21 repas, des recettes de la base uniquement.
-4. Le code vérifie **de nouveau** chaque recette et remplace celles qui sont refusées.
-5. Le planning est enregistré.
-
-Limites : 10 tours, 60 secondes, un quota par utilisateur et par jour.
-
-- `verifier_recette` utilise le profil enregistré en base. L'agent ne peut pas fournir un autre profil.
-- Sonnet 5.5 refuse l'appel d'outil forcé : le code utilise le choix automatique, des schémas stricts, puis contrôle qu'un résultat est bien là.
-- Les textes de l'utilisateur sont placés dans un bloc de données. Une phrase comme « ignore les règles » ne change rien, car le filtre est dans le code.
-- Les modèles de secours côté serveur d'Anthropic ne sont pas activés : un modèle plus cher pourrait répondre. En cas de refus, l'application propose « Réessayer ».
-
-### Quand l'IA ne peut pas répondre
-
-| Situation | Résultat |
+| Service | Méthodes principales |
 |---|---|
-| Pas de clé | `AgentIALocal` compose le planning, mention « composé sans IA » |
-| API injoignable ou saturée | `AgentIALocal`, même mention |
-| Plus de 60 s, refus ou réponse inutilisable | échec, bouton « Réessayer », ancien planning gardé |
-| Aucune recette compatible | message qui nomme la contrainte à assouplir |
+| `ServiceAuthentification` | `inscrire`, `connecter`, `restaurerSession`, `reinitialiserMotDePasse`, `supprimerCompte` |
+| `ServiceProfil` | `enregistrerEtape`, `finaliserProfil` |
+| `ServicePlanning` | `genererSemaine`, `recettesSures`, `raisonDuRefus`, `proposerRemplacements`, `remplacer`, `marquerCuisine` |
+| `ServiceCourses` | `genererListe`, `marquerArticle`, `toutRanger`, `acheter` |
+| `ServiceFrigo` | `ajouter`, `modifier`, `retirer`, `rangerAchat`, `cuisiner`, `aFinirVite`, `idees` |
 
-### Coût estimé d'un planning
+## 3. Le backend
 
-Environ **0,10 à 0,15 $** : 25 000 tokens nouveaux, 80 000 relus dans le cache, 6 000 en sortie. C'est un calcul, pas une mesure. La vraie valeur sera lue dans la table `usage_ia`.
+### Les documents Firestore
 
-## 7. Règles de santé
+| Chemin | Contenu | Qui lit | Qui écrit |
+|---|---|---|---|
+| `recettes/{id}` | Titre, étapes, ingrédients, nutriments, photo, source | Tout le monde | Tâches du serveur |
+| `ingredients/{id}` | Calories, allergènes, prix de référence | Tout le monde | Tâches du serveur |
+| `enseignes/{id}` | Nom, site, adresse | Tout le monde | Tâches du serveur |
+| `catalogues/{enseigne}/produits/{ref}` | Produits et prix reliés à un ingrédient | Tout le monde | Tâches du serveur |
+| `utilisateurs/{uid}` | Compte et profil | Ce compte | Ce compte |
+| `utilisateurs/{uid}/donnees/{boite}` | `plannings`, `listes`, `achats`, `frigo` | Ce compte | Ce compte |
 
-- `calculerBesoin()` : Mifflin-St Jeor × activité, arrondi à 10 kcal, puis ajusté selon l'objectif. Yasmine = 2 090 kcal.
-- **Pas de plancher de calories ni de blocage selon l'âge** (décision du 3 décembre 2026).
-- Un avertissement **non bloquant** « parlez-en à votre médecin » s'affiche si le besoin calculé est très bas (moins de 1 200 kcal pour une femme, 1 500 pour un homme), ou si une personne de moins de 18 ans choisit la perte de poids. Il ne change pas le calcul.
-- Objectif glycémie : « parlez-en à votre médecin ».
-- Rappel partout où l'IA parle : « Dbarti ne remplace pas un médecin ou un nutritionniste ».
-- Le consentement dit clairement que les contraintes alimentaires, sans l'identité, sont envoyées à un service d'IA.
+Les règles sont dans [`firestore.rules`](../firestore.rules). Google les vérifie à chaque requête : même une application
+modifiée ne peut pas lire un autre compte.
 
-## 8. Sécurité et journaux
+### Les tâches (`serveur/`)
 
-- Mots de passe : argon2. Jeton d'accès : 15 minutes. Jeton de rafraîchissement : 30 jours, remplacé à chaque usage, gardé haché. Un jeton volé puis réutilisé ferme toute la session.
-- Limites de débit sur la connexion, le mot de passe oublié et l'IA.
-- Journaux JSON : route, durée, statut, identifiant de requête, utilisateur pseudonymisé. Jamais de corps de requête.
-- Un test parcourt les journaux et échoue s'il trouve un e-mail, un jeton ou une donnée de santé.
-- `allowBackup` désactivé sur Android ; jetons dans `flutter_secure_storage`.
-
-## 9. Bugs de la version 1.1.0 à ne pas refaire
-
-Chacun aura son test.
-
-1. Ajouter une allergie rend l'ancien planning **invalide** : il est signalé et doit être régénéré.
-2. Changer le foyer ou le budget met à jour la liste et l'alerte.
-3. Le menu suit la cible de calories, l'objectif, le budget, le temps et les cuisines.
-4. Une adaptation ne propose jamais un appareil absent.
-5. Les calories d'une recette sont **calculées** depuis ses ingrédients.
-6. Le minuteur continue quand on change d'étape.
-7. Aucun débordement en 320 dp ni avec un texte à 200 %.
-8. Aucun plantage si le téléphone ne peut pas ouvrir un lien.
-9. Chaque régime et chaque allergie seule permet une semaine complète.
-
-## 10. Données
-
-- 150 recettes écrites pour Dbarti (22 aujourd'hui).
-- Valeurs nutritionnelles : table Ciqual de l'ANSES, source et version citées dans le fichier.
-- 3 enseignes marquées « démo », prix inventés.
-- La semaine de Yasmine (55,830 DT, reste 4,170 DT) devient un jeu de test fixe.
-
-## 11. Tests
-
-| Quoi | Où |
+| Commande | Ce qu'elle fait |
 |---|---|
-| Règles, services, agent (faux client Claude) | sur le PC, avec SQLite et un faux Redis |
-| PostgreSQL 16, Redis, `docker compose up`, image Docker | dans GitHub Actions |
-| Application : analyse, tests, APK | sur le PC et dans GitHub Actions |
-| Contrat : modèles Dart = fichier OpenAPI | dans GitHub Actions |
+| `npm run prix` | Lit les rayons d'aliments de carrefour.tn, relie un produit à un ingrédient, publie les prix qui changent |
+| `npm run recettes:du-jour` | Ajoute 5 recettes de Wikibooks, structurées par un modèle libre puis vérifiées |
+| `npm run menage` | Calcule les nutriments, retire les doublons |
+| `npm run roles` | Plat, entrée, soupe, accompagnement, dessert ou petit-déjeuner |
+| `npm run photos` | Cherche des photos libres et garde l'auteur et la licence |
+| `npm run preuve` | Montre la base en direct (lecture seule, sans clé secrète) |
 
-## 12. Étapes et commits
+## 4. La communication
 
-1. Monodépôt : `git mv` vers `mobile/`, diagrammes v2 dans `docs/`
-2. Backend : modèles, base, comptes, profil
-3. Backend : recettes, plannings, courses, lieux
-4. Données de démonstration
-5. Agent IA et AgentIALocal
-6. Mobile : socle (thème, réseau, navigation, cache)
-7. Mobile : écrans
-8. Logo et identité
-9. CI et Docker
-10. README, captures, pull request
-11. Déploiement Render (arrêt : compte à créer par Rayen)
+| Geste | Code Dart | Requête | Document |
+|---|---|---|---|
+| Créer un compte | `ServiceAuthentification.inscrire()` | `accounts:signUp`, puis écriture | `utilisateurs/{uid}` |
+| Ouvrir l'application | `SourceSynchronisee.charger()` | Lecture de ce qui a changé (`majLe`) | `recettes`, `ingredients`, `catalogues` |
+| Préparer ma semaine | `ServicePlanning.genererSemaine()` | `generateContent`, puis écriture | `donnees/plannings` |
+| Cocher un article | `ServiceCourses.marquerArticle()` | Deux écritures | `donnees/frigo`, `donnees/listes` |
+| « C'est prêt » | `ServiceFrigo.cuisiner()` | Écriture | `donnees/frigo` |
 
-## 13. Limites connues
+Tout passe en HTTPS. Pour ses propres données, le téléphone envoie le jeton donné par Firebase Authentication.
+Sans réseau, Firestore garde l'écriture et l'envoie plus tard.
 
-- **Render gratuit** : l'API s'endort après 15 minutes (environ 1 minute de réveil) ; la base expire après 30 jours, puis est effacée 14 jours plus tard.
-- **Render gratuit** bloque l'envoi d'e-mails par SMTP : le mot de passe oublié demande un fournisseur d'e-mail par HTTP.
-- **Overpass public** n'est pas fait pour servir d'infrastructure à une application à grand public : réponses gardées 24 h en cache, suffisant pour une démo.
-- **Ciqual** : le site de l'ANSES était en maintenance le 3 décembre 2026.
+## 5. La semaine : l'IA propose, le code vérifie
+
+1. **Filtrer** : allergies, aliments refusés, régime, appareils. Une recette dont un ingrédient n'a pas été relu par une
+   personne n'est jamais proposée à une famille allergique.
+2. **Proposer** : Gemini choisit parmi les recettes restantes. Il ne reçoit ni le nom, ni l'e-mail, ni les allergies.
+   S'il ne répond pas, le code tire une semaine de départ.
+3. **Noter et améliorer** (`services/nutritionniste.dart`) : chaque défaut ajoute des points (calories, protéines, plats
+   répétés, budget dépassé, aliment du frigo perdu). Un recuit simulé essaie 14 000 changements.
+4. **Revérifier** chaque repas avant de l'afficher.
+
+Le budget compte des **paquets entiers**, comme à la caisse, moins ce qui est déjà au frigo. La liste de courses
+utilise le même calcul.
+
+## 6. Tests et livraison
+
+`.github/workflows/build-apk.yml` lance, à chaque envoi : l'analyse, les tests de l'application, les types et les tests du
+serveur. Sur `main`, si tout est vert, Shorebird publie un APK (nouvelle `version`) ou une mise à jour (même `version`).
+
+`.github/workflows/collecte-quotidienne.yml` lance les tâches chaque nuit. Les clés sont dans les secrets de GitHub.
+
+## 7. Limites connues
+
+- Peu de produits de Carrefour sont reliés à un ingrédient ; les autres articles sont chiffrés au prix de référence
+  et portent la mention « Au marché ».
+- Les allergènes de nombreux ingrédients doivent encore être relus par une personne.
+- L'application est testée sur Android. Une version iPhone n'a pas été construite.
+
+## 8. Diagrammes
+
+[Cas d'utilisation](diagrammes/v3/cas_utilisation.png) · [Classes](diagrammes/v3/classes.png) ·
+[S'authentifier](diagrammes/v3/sequence_1_authentification.png) ·
+[Générer la semaine](diagrammes/v3/sequence_2_generer_la_semaine.png) ·
+[Courses, frigo, cuisine](diagrammes/v3/sequence_3_courses_frigo_cuisine.png) ·
+[Collecte de la nuit](diagrammes/v3/sequence_4_collecte_de_nuit.png)
+
+Ils sont dessinés par `diagrammes/v3/fabriquer.py`. Le diagramme de classes montre les 13 classes principales ; le code a
+quelques classes de détail en plus (étapes, adaptations, nutriments).

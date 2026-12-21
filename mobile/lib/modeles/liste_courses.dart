@@ -45,7 +45,7 @@ class ListeCourses {
   List<ArticleCourse> get articles => List.unmodifiable(_articles);
   Catalogue get catalogue => _catalogue;
 
-  /// Construit les articles à partir des 21 repas (séquence 5, messages 3 à 13) :
+  /// Construit les articles à partir des 21 repas :
   /// les quantités d'un même ingrédient sont additionnées, puis chaque ingrédient est
   /// associé au produit du catalogue (sinon chiffré à son prix de référence, « au marché »).
   /// Les articles déjà cochés « déjà à la maison » le restent. Avec [frigo], ce qui attend à la

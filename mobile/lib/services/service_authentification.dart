@@ -8,7 +8,7 @@ import '../modeles/referentiel.dart';
 import '../modeles/utilisateur.dart';
 import '../outils/validation.dart';
 
-/// «contrôleur» ServiceAuthentification — cas « Créer un compte » et « S'authentifier » (séquence 1).
+/// «contrôleur» ServiceAuthentification — cas « Créer un compte » et « S'authentifier ».
 /// Le mot de passe est confié au service d'identité (Firebase) ; la base ne garde que le compte et le profil.
 class ServiceAuthentification extends ChangeNotifier {
   ServiceAuthentification(this._base, this._referentiel, this._identite);
@@ -40,7 +40,7 @@ class ServiceAuthentification extends ChangeNotifier {
     return u;
   }
 
-  /// Séquence 1, messages 5 à 13. Renvoie null si les identifiants sont incorrects.
+  /// Renvoie null si les identifiants sont incorrects.
   Future<Utilisateur?> connecter(String email, String motDePasse) async {
     final uid = await _appeler(() => _identite.connecter(_normaliser(email), motDePasse));
     if (uid == null) return null; // 13 : « E-mail ou mot de passe incorrect »

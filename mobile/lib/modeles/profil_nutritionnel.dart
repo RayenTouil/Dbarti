@@ -114,7 +114,7 @@ class ProfilNutritionnel {
   set equipements(List<Equipement> v) => _equipements = List.of(v);
 
   /// Valide une étape du questionnaire (1 à 6). Faux si une valeur est hors limites :
-  /// le message est alors disponible dans [erreurs] (séquence 2, messages 4 à 8).
+  /// le message est alors disponible dans [erreurs].
   bool valider(int etape) {
     _erreurs = _erreursEtape(etape);
     return _erreurs.isEmpty;

@@ -66,7 +66,7 @@ class Dependances {
       final j = await base.lire(BaseDeDonnees.catalogues, e.id);
       if (j != null) e.catalogue.restaurer(Catalogue.depuisJson(j, depot));
     }
-    // Séquence 7 : mise à jour des catalogues, au plus une fois par jour.
+    // Mise à jour des catalogues, au plus une fois par jour.
     if (collecter) {
       await mettreAJourLesCatalogues(
         outil: OutilCollecteLocal(depot, bundle: bundle),

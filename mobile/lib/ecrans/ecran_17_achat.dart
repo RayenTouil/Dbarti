@@ -1,4 +1,4 @@
-// Écran 17 — Faire ses courses (séquence 6) : livraison ou magasin. Dbarti ne prend aucun paiement.
+// Écran 17 — Faire ses courses : livraison ou magasin. Dbarti ne prend aucun paiement.
 // Si le téléphone ne peut pas ouvrir le lien, un message le dit et la liste reste dans Courses.
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';

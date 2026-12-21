@@ -1,4 +1,4 @@
-// Écrans 04 à 09 — Questionnaire de profil en 6 étapes (séquence 2).
+// Écrans 04 à 09 — Questionnaire de profil en 6 étapes.
 // Ce fichier porte ce qui est commun aux 6 étapes : barre « Étape i sur 6 », retour,
 // « Passer » (étape 4 seulement), bouton « Continuer » puis « Créer mon profil ».
 // Il sert aussi à modifier une rubrique depuis l'écran 18 (mode modification).

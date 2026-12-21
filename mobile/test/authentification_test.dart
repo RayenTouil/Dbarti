@@ -33,7 +33,7 @@ void main() {
     });
   });
 
-  group('S’authentifier (séquence 1)', () {
+  group('S’authentifier', () {
     test('identifiants corrects : utilisateur et profil complet', () async {
       final d = await preparer();
       await inscrireYasmine(d);

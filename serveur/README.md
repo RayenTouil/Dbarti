@@ -7,10 +7,11 @@ Pas de serveur à payer : Firebase reste en formule **Spark**, les tâches tourn
 |---|---|---|
 | Envoyer les ingrédients et les recettes (22 de départ + celles du monde) | `npm run semer` | une fois, puis après chaque modification des fichiers |
 | Donner une photo libre à chaque ingrédient et à chaque recette | `npm run photos -- --max=2000` | une fois, puis 80 recherches par nuit |
-| Lire les prix de carrefour.tn | `npm run prix` | chaque nuit à 3 h |
+| Lire les prix de carrefour.tn | `npm run prix` | chaque nuit à 2 h UTC (3 h à Tunis) |
 | Ajouter 5 recettes du monde (Wikibooks) | `npm run recettes:du-jour` | chaque nuit, après les prix |
 | Écrire le rôle de chaque recette (plat, accompagnement, entrée, soupe, dessert, petit-déjeuner) | `npm run roles` | chaque nuit, après les recettes |
 | Nutriments, pays d'origine, retrait des doublons et des recettes qui ne sont pas un repas (`retirees.txt`) | `npm run menage` | chaque nuit, avant les rôles |
+| Voir la base en direct (lecture seule, sans clé secrète) | `npm run preuve` | pour une démonstration |
 | Remplir la base au début (Wikibooks) | `npm run recettes:initiales -- --max=300` | à la main, autant de fois qu'on veut |
 
 ## Les recettes du monde (`donnees/monde/`)
@@ -83,6 +84,17 @@ fichier `.github/workflows/collecte-quotidienne.yml` installe Ollama et un modè
 
 ```powershell
 npm run verifier    # types TypeScript + tests (aucun appel réseau, aucune clé)
+```
+
+## La preuve en direct
+
+`npm run preuve` lit une recette sans compte (200), puis essaie de lire les comptes (403, refusé par `firestore.rules`).
+Avec un compte de démonstration, il se connecte et affiche chaque changement du frigo en direct :
+
+```powershell
+$env:DBARTI_DEMO_EMAIL = "le compte de démonstration"
+$env:DBARTI_DEMO_MDP = "son mot de passe"
+npm run preuve
 ```
 
 ## Ce qui reste gratuit, et jusqu'où

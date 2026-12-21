@@ -24,7 +24,7 @@ class AgentDangereux extends AgentFixe {
       ]);
 }
 
-/// Agent qui ne répond pas (connexion perdue) — séquence 3, alt « pas de réponse ».
+/// Agent qui ne répond pas (connexion perdue).
 class AgentEnPanne implements AgentIA {
   AgentEnPanne(this._depot);
   final DepotDonnees _depot;
@@ -44,7 +44,7 @@ class AgentEnPanne implements AgentIA {
 }
 
 void main() {
-  group('Générer le planning (séquence 3)', () {
+  group('Générer le planning', () {
     test('le planning contient exactement 21 repas : 7 jours × 3 repas', () async {
       final d = await preparer();
       final planning = await d.planning.genererSemaine(await inscrireYasmine(d));
@@ -141,7 +141,7 @@ void main() {
     });
   });
 
-  group('Remplacer un repas (séquence 4)', () {
+  group('Remplacer un repas', () {
     test('3 recettes compatibles, différentes des autres repas du jour, avec l’écart de prix', () async {
       final d = await preparer();
       final planning = await d.planning.genererSemaine(await inscrireYasmine(d));

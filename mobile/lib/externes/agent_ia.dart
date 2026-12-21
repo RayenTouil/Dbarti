@@ -10,7 +10,7 @@ import '../services/nutritionniste.dart' show Reserve;
 /// Principe de Dbarti : « l'IA propose, le code vérifie ». Même si l'agent évite
 /// déjà les allergies, ServicePlanning vérifie chaque plat après lui, dans le code.
 abstract class AgentIA {
-  /// 21 repas (7 jours × 3) à partir du profil (séquence 3, message 5).
+  /// 21 repas (7 jours × 3) à partir du profil.
   /// [variante] change à chaque « Refaire la semaine » ; [historique] : les plats des semaines
   /// précédentes, de la plus ancienne à la plus récente, à ne pas resservir tout de suite.
   /// [reserve] : ce qui attend dans le frigo, à placer avant sa date ; [premierJour] : premier jour
